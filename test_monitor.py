@@ -74,3 +74,13 @@ class TestMatch(unittest.TestCase):
         self.assertTrue(scan(feed, state, lambda msg: 1 / 0)[1])
         scan(feed, state, sent.append)
         self.assertEqual(len(sent), 1)
+
+    def test_index_only(self):
+        sent = []
+        row = vacancy("", "Industrial Engineering")
+        row["index_only"] = True
+        report, errors = scan({"Flex": lambda: [row]}, {}, sent.append)
+        self.assertFalse(errors)
+        self.assertIn("eligibility unknown", report)
+        self.assertIn("Unverified links · 1", report)
+        self.assertFalse(sent)

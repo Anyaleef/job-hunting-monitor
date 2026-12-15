@@ -1,6 +1,6 @@
 # Job Hunting Monitor
 
-Personal daily scan of Israeli vacancies at Tower Semiconductor and Flex. Flex is experimental. [Rafael](https://career.rafael.co.il/) denied access from GitHub and is paused. Check the [latest Actions run](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/daily.yml) for coverage and results. A red run can still have useful results. An empty or failed source never closes existing jobs.
+Personal daily scan of Israeli vacancies at Tower Semiconductor and Flex. Flex publishes links in the report only. Its detail pages require browser verification, so all its links remain unverified regardless of title. Only Tower has automated eligibility checks and alerts. [Rafael](https://career.rafael.co.il/) denied access from GitHub and is paused. Check the [latest Actions run](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/daily.yml) for coverage and results. A red run can still have useful results. An empty or failed source never closes existing jobs.
 
 ## How to read the report
 

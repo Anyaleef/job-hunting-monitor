@@ -32,18 +32,29 @@ def scan(sources, state, send=None):
         "- [Rafael](https://career.rafael.co.il/) · paused after site denied GitHub access. Check manually.",
     ]
     errors = []
-    groups = {k: [] for k in ["Strong", "Potential", "Borderline", "Review"]}
+    groups = {
+        k: []
+        for k in ["Strong", "Potential", "Borderline", "Review", "Unverified links"]
+    }
     for name, reader in sources.items():
         records = state.setdefault(name, {})
         seen = set()
         count = 0
+        unverified = 0
         try:
             for j in reader():
                 key = j["id"]
                 if key in seen:
                     continue
                 seen.add(key)
-                grade, why = rate(j)
+                if j.get("index_only"):
+                    unverified += 1
+                    grade, why = (
+                        "Unverified links",
+                        "Description unavailable. Check workdays and degree requirements.",
+                    )
+                else:
+                    grade, why = rate(j)
                 fingerprint = hashlib.sha256(
                     json.dumps([j, grade, why], sort_keys=True).encode()
                 ).hexdigest()
@@ -77,7 +88,7 @@ def scan(sources, state, send=None):
                 groups[grade].append(
                     f"- {label} · {name} · [{html.escape(title)}]({j['url']}) · {html.escape(loc)}  \n  {html.escape(why)}"
                 )
-                if grade != "Review":
+                if grade not in ("Review", "Unverified links"):
                     count += 1
                     if send and not item.get("sent"):
                         try:
@@ -97,7 +108,11 @@ def scan(sources, state, send=None):
                 if key not in seen and row.get("miss_date") != today:
                     row["miss"] += 1
                     row["miss_date"] = today
-            summary.append(f"- {name} · {len(seen)} checked · {count} matches")
+            summary.append(
+                f"- {name} · {unverified} links only · eligibility unknown"
+                if unverified
+                else f"- {name} · {len(seen)} checked · {count} matches"
+            )
         except Exception as exc:
             errors.append(
                 f"{name} incomplete after {len(seen)} listings ({type(exc).__name__})"

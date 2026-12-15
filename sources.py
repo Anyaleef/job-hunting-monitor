@@ -100,56 +100,16 @@ def flex():
             page.wait_for_timeout(2000)
         else:
             raise ValueError("Incomplete list")
-        print("Flex index size", len(links))
-        failures = 0
         for path, title in links.items():
-            url = root + path
-            try:
-                time.sleep(1)
-                page.goto(url, wait_until="domcontentloaded", timeout=25000)
-                page.wait_for_selector(
-                    'script[type="application/ld+json"],[data-automation-id="jobPostingDescription"],[data-automation-id="jobPostingPage"]',
-                    state="attached",
-                    timeout=12000,
-                )
-                d = soup(page.content())
-                info = {}
-                for tag in d.select('script[type="application/ld+json"]'):
-                    try:
-                        data = json.loads(tag.get_text())
-                    except ValueError:
-                        continue
-                    if isinstance(data, dict) and data.get("@type") == "JobPosting":
-                        info = data
-                if info.get("description"):
-                    desc = soup(info["description"]).get_text(" ", strip=True)
-                    hours = str(info.get("employmentType", "")).replace("_", " ")
-                    location = json.dumps(
-                        info.get("jobLocation", {}), ensure_ascii=False
-                    )
-                    location = ", ".join(
-                        re.findall(r'"addressLocality": "([^"]+)"', location)
-                    ) or path.split("/")[-2].replace("-", " ")
-                else:
-                    page.wait_for_timeout(1400)
-                    desc = page.locator("body").inner_text(timeout=4000)
-                    if not re.search(
-                        r"job summary|job description|תיאור המשרה|what a typical|job category",
-                        desc,
-                        re.I,
-                    ):
-                        raise ValueError("Job content unavailable")
-                    location = path.split("/")[-2].replace("-", " ")
-                    hours = ""
-                yield job(path.split("_")[-1], title, location, url, hours + " " + desc)
-            except Exception as exc:
-                print("Flex detail unavailable", type(exc).__name__, page.title()[:80])
-                failures += 1
-                if failures >= 2:
-                    break
+            yield dict(
+                id=path.split("_")[-1],
+                title=title,
+                location=path.split("/")[-2].replace("-", " "),
+                url=root + path,
+                description="",
+                index_only=True,
+            )
         browser.close()
-        if failures:
-            raise ValueError("Incomplete job details")
 
 
 def rafael():
