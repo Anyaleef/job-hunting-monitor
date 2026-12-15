@@ -220,3 +220,55 @@ class TestMatch(unittest.TestCase):
         self.assertEqual(len(sent), 2)
         self.assertIn("career.rafael.co.il/", sent[0])
         self.assertIn("myworkdayjobs.com", sent[0])
+
+    def test_ranked_messages(self):
+        rows = [
+            dict(
+                vacancy(desc, "Analyst R&D <Ops>"),
+                id=str(i),
+                url=f"https://example.org/{i}?a=1&b=2",
+            )
+            for i, desc in enumerate(
+                [
+                    "Student",
+                    "2 days per week, 18 months remaining",
+                    "50% position",
+                    "Part-time",
+                    "2 days per week",
+                ]
+            )
+        ]
+        feed = {"Tower": lambda: rows}
+        sent, state = [], {}
+        scan(feed, state, sent.append)
+        self.assertEqual(len(sent), 5)
+        for i, emoji in enumerate(["🥰", "😊", "🧐", "🫪", "😶‍🌫️"], 1):
+            msg = sent[i - 1]
+            self.assertTrue(msg.startswith(emoji))
+            self.assertIn(f"<b>{i}/5", msg)
+            self.assertIn("• Related title", msg)
+            self.assertIn("R&amp;D &lt;Ops&gt;", msg)
+            self.assertIn("a=1&amp;b=2", msg)
+        for item in state["Tower"].values():
+            item["shown_date"] = "2020-01-01"
+        scan(feed, state, sent.append)
+        scan(feed, state, sent.append)
+        self.assertEqual(len(sent), 6)
+        self.assertTrue(sent[-1].startswith("🤖 <b>Previously Notified</b>"))
+        self.assertEqual(sent[-1].count("<a href="), 5)
+        rows[0]["description"] = "2 days a week"
+        scan(feed, state, sent.append)
+        self.assertEqual(len(sent), 7)
+        self.assertTrue(sent[-1].startswith("🥰"))
+
+    def test_reminder_and_failure_styles(self):
+        from monitor import reminder
+        from alerts import failure_message
+
+        sent = []
+        reminder({}, "2026-12-15", sent.append)
+        self.assertTrue(sent[0].startswith("<b>👀 Daily job check Reminder</b>"))
+        self.assertEqual(sent[0].count("• "), 2)
+        warning = failure_message("Tower & test\nOne unchecked", "https://example.org/")
+        self.assertTrue(warning.startswith("🔴 <b>"))
+        self.assertIn("• Tower &amp; test\n• One unchecked", warning)

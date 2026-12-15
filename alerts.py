@@ -1,5 +1,6 @@
 import json, os, urllib.request
 from pathlib import Path
+from html import escape
 
 
 def notify(message):
@@ -8,6 +9,7 @@ def notify(message):
         dict(
             chat_id=os.environ["TELEGRAM_CHAT_ID"],
             text=message,
+            parse_mode="HTML",
             disable_web_page_preview=True,
         )
     ).encode()
@@ -21,14 +23,38 @@ def notify(message):
             raise ValueError("Delivery failed")
 
 
-def send_digest(pending, send):
-    header = f"Manual review · {len(pending)} new or updated positions"
+def rating(grade, why):
+    if grade == "Strong":
+        return 1, "🥰", "Strong"
+    if grade == "Potential":
+        if "% workload" in why:
+            return 3, "🧐", "Potential · Percentage-based"
+        return 2, "😊", "Potential"
+    if grade == "Borderline":
+        return 4, "🫪", "Borderline"
+    return 5, "😶‍🌫️", "Manual review"
+
+
+def card(rank, emoji, kind, name, title, loc, why, url, previous=False):
+    heading = f"{emoji} <b>{rank}/5 · {kind} · {escape(name)} · {escape(loc)}</b>"
+    position = f'<a href="{escape(url)}">{escape(title)}</a>'
+    notes = "".join("\n• " + escape(note) for note in why.split(" · ") if note)
+    return heading + "\n" + position + ("" if previous else notes)
+
+
+def send_digest(pending, send, today, previous=False):
+    header = (
+        "🤖 <b>Previously Notified</b>"
+        if previous
+        else f"😶‍🌫️ <b>Manual review · {len(pending)} new or updated positions</b>"
+    )
     batch = []
 
     def flush():
         send(header + "\n\n" + "\n\n".join(text for _, text in batch))
         for item, _ in batch:
             item["sent"] = True
+            item["shown_date"] = today
 
     for item, text in pending:
         if (
@@ -44,10 +70,33 @@ def send_digest(pending, send):
         flush()
 
 
+def deliver(pending, send, today, errors):
+    review, previous = [], []
+    for rank, item, text in sorted(pending, key=lambda row: row[0]):
+        if item.get("sent"):
+            previous.append((item, text))
+        elif rank == 5:
+            review.append((item, text))
+        else:
+            try:
+                send(text)
+                item["sent"] = True
+                item["shown_date"] = today
+            except Exception:
+                errors.append("Telegram delivery failed for " + item["url"])
+    for group, old in [(review, False), (previous, True)]:
+        if group:
+            try:
+                send_digest(group, send, today, old)
+            except Exception:
+                errors.append("Telegram digest delivery failed")
+
+
 def failure_message(details, run):
     if len(details) > 1550:
         details = details[:1550].rsplit("\n", 1)[0] + "\nMore details in the report."
-    return f"Job monitor failed or incomplete\n{details}\n{run}"
+    notes = "\n".join("• " + escape(line) for line in details.splitlines())
+    return f'🔴 <b>Job monitor failed or incomplete</b>\n{notes}\n<a href="{escape(run)}">View workflow run</a>'
 
 
 if __name__ == "__main__":

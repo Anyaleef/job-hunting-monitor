@@ -40,3 +40,9 @@ The first configured run each Israel calendar day sends a separate Telegram remi
 The keyword filter accepts an Industrial Engineering mention in the title or description regardless of job title. Preferred location aliases in profile.toml are matched as words after normalizing punctuation and common Kiryat variants.
 
 Employment percentages describe workload. With no explicit workdays, up to 60% counts as a potential match, above 60% goes to review and a 100% requirement is excluded. Explicit weekly attendance overrides estimates. Four or more required days are always excluded when recognized. A percentage alone never establishes how many days you must attend. Review other eligibility requirements separately.
+
+## Telegram layout
+
+The fixed scale runs from 1 (best) to 5 (needs review). New alerts are sorted by tier. 🥰 1 is Strong, 😊 2 is Potential, 🧐 3 is Potential with a percentage, 🫪 4 is Borderline and 😶‍🌫️ 5 is Manual review. This affects presentation only. Tap the job title for its listing.
+
+🤖 Previously Notified collects still-open, unchanged listings once per Israel calendar day. Only listings actually seen in the current scan qualify. Updated or reopened positions return to regular alerts. 🔴 indicates a workflow failure or incomplete scan.

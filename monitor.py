@@ -6,7 +6,7 @@ from match import rate
 from sources import SOURCES, PAGES
 
 
-from alerts import notify, send_digest
+from alerts import notify, rating, card, deliver
 
 
 def scan(sources, state, send=None):
@@ -65,6 +65,7 @@ def scan(sources, state, send=None):
                 records[key] = item
                 if not changed and "sent" in old:
                     item["sent"] = old["sent"]
+                    item["shown_date"] = old.get("shown_date")
                 if grade == "Excluded":
                     continue
                 label = (
@@ -81,24 +82,22 @@ def scan(sources, state, send=None):
                 groups[grade].append(
                     f"- {label} · {name} · [{html.escape(title)}]({j['url']}) · {html.escape(loc)}  \n  {html.escape(why)}"
                 )
-                if grade in ("Review", "Unverified links"):
-                    if send and not item.get("sent"):
-                        reason = why if grade == "Review" else "Description unavailable"
-                        pending.append(
-                            (item, f"{name} · {title}\n{reason}\n{j['url']}")
-                        )
-                else:
+                rank, emoji, kind = rating(grade, why)
+                if rank != 5:
                     count += 1
-                    if send and not item.get("sent"):
-                        try:
-                            send(
-                                f"{grade} · {name} · {loc}\n{title}\n{why}\n{j['url']}"
-                            )
-                            item["sent"] = True
-                        except Exception:
-                            errors.append(
-                                "Telegram delivery failed for " + name + " " + key
-                            )
+                if send and item.get("shown_date") != today:
+                    text = card(
+                        rank,
+                        emoji,
+                        kind,
+                        name,
+                        title,
+                        loc,
+                        why,
+                        j["url"],
+                        previous=item.get("sent", False),
+                    )
+                    pending.append((rank, item, text))
             if failed:
                 continue
             if not seen:
@@ -127,10 +126,7 @@ def scan(sources, state, send=None):
                     f"{name} #{j['id']} ({j['failed']}) {j['url']}" for j in failed
                 )
     if pending:
-        try:
-            send_digest(pending, send)
-        except Exception:
-            errors.append("Telegram manual review delivery failed")
+        deliver(pending, send, today, errors)
     for grade, rows in groups.items():
         summary += ["\n## " + grade + " · " + str(len(rows)), *rows]
     if errors:
@@ -141,10 +137,12 @@ def scan(sources, state, send=None):
 def reminder(state, today, send):
     if state.get("_reminder_date") == today:
         return
+    flex = html.escape(PAGES["Flex"])
+    rafael = "https://career.rafael.co.il/"
     send(
-        "Daily job check · Flex and Rafael\n\nFlex · Israel openings\n"
-        + PAGES["Flex"]
-        + "\n\nRafael · Careers\nhttps://career.rafael.co.il/"
+        "<b>👀 Daily job check Reminder</b>\n\n"
+        f'• Flex · Israel openings\n<a href="{flex}">{flex}</a>\n\n'
+        f'• Rafael · Careers\n<a href="{rafael}">{rafael}</a>'
     )
     state["_reminder_date"] = today
 
