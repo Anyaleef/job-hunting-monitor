@@ -1,28 +1,12 @@
-import hashlib, json, os, sys, urllib.request, html
+import hashlib, json, os, sys, html
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from match import rate
-from sources import SOURCES
+from sources import SOURCES, PAGES
 
 
-def notify(message):
-    token = os.environ["TELEGRAM_BOT_TOKEN"]
-    payload = json.dumps(
-        dict(
-            chat_id=os.environ["TELEGRAM_CHAT_ID"],
-            text=message,
-            disable_web_page_preview=True,
-        )
-    ).encode()
-    req = urllib.request.Request(
-        "https://api.telegram.org/bot" + token + "/sendMessage",
-        payload,
-        {"Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req, timeout=20) as r:
-        if not json.load(r)["ok"]:
-            raise ValueError("Delivery failed")
+from alerts import notify, send_digest
 
 
 def scan(sources, state, send=None):
@@ -32,6 +16,7 @@ def scan(sources, state, send=None):
         "- [Rafael](https://career.rafael.co.il/) · paused after site denied GitHub access. Check manually.",
     ]
     errors = []
+    pending = []
     groups = {
         k: []
         for k in ["Strong", "Potential", "Borderline", "Review", "Unverified links"]
@@ -41,12 +26,16 @@ def scan(sources, state, send=None):
         seen = set()
         count = 0
         unverified = 0
+        failed = []
         try:
             for j in reader():
                 key = j["id"]
                 if key in seen:
                     continue
                 seen.add(key)
+                if j.get("failed"):
+                    failed.append(j)
+                    continue
                 if j.get("index_only"):
                     unverified += 1
                     grade, why = (
@@ -54,7 +43,11 @@ def scan(sources, state, send=None):
                         "Description unavailable. Check workdays and degree requirements.",
                     )
                 else:
-                    grade, why = rate(j)
+                    try:
+                        grade, why = rate(j)
+                    except Exception as exc:
+                        failed.append(dict(j, failed=type(exc).__name__))
+                        continue
                 fingerprint = hashlib.sha256(
                     json.dumps([j, grade, why], sort_keys=True).encode()
                 ).hexdigest()
@@ -88,7 +81,13 @@ def scan(sources, state, send=None):
                 groups[grade].append(
                     f"- {label} · {name} · [{html.escape(title)}]({j['url']}) · {html.escape(loc)}  \n  {html.escape(why)}"
                 )
-                if grade not in ("Review", "Unverified links"):
+                if grade in ("Review", "Unverified links"):
+                    if send and not item.get("sent"):
+                        reason = why if grade == "Review" else "Description unavailable"
+                        pending.append(
+                            (item, f"{name} · {title}\n{reason}\n{j['url']}")
+                        )
+                else:
                     count += 1
                     if send and not item.get("sent"):
                         try:
@@ -100,6 +99,8 @@ def scan(sources, state, send=None):
                             errors.append(
                                 "Telegram delivery failed for " + name + " " + key
                             )
+            if failed:
+                continue
             if not seen:
                 raise ValueError("Empty index")
             if len(seen) < sum(x["miss"] == 0 for x in records.values()) * 0.5:
@@ -115,8 +116,21 @@ def scan(sources, state, send=None):
             )
         except Exception as exc:
             errors.append(
-                f"{name} incomplete after {len(seen)} listings ({type(exc).__name__})"
+                f"{name} · {len(seen)-len(failed)} processed · remaining count unknown ({type(exc).__name__}) {PAGES.get(name, '')}"
             )
+        finally:
+            if failed:
+                errors.append(
+                    f"{name} · {len(seen)-len(failed)} processed · {len(failed)} unchecked · {PAGES.get(name,'')}"
+                )
+                errors.extend(
+                    f"{name} #{j['id']} ({j['failed']}) {j['url']}" for j in failed
+                )
+    if pending:
+        try:
+            send_digest(pending, send)
+        except Exception:
+            errors.append("Telegram manual review delivery failed")
     for grade, rows in groups.items():
         summary += ["\n## " + grade + " · " + str(len(rows)), *rows]
     if errors:
@@ -131,6 +145,10 @@ if __name__ == "__main__":
     report, errors = scan(SOURCES, state, notify if configured else None)
     if not configured:
         report += "\nTelegram disabled. See README.\n"
+    if os.getenv("GITHUB_ACTIONS") and errors:
+        Path(os.environ["RUNNER_TEMP"], "job-errors.txt").write_text(
+            "\n".join(errors), encoding="utf8"
+        )
     print(report)
     Path(os.getenv("GITHUB_STEP_SUMMARY", "report.md")).write_text(
         report, encoding="utf8"

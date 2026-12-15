@@ -1,13 +1,13 @@
 # Job Hunting Monitor
 
-Personal daily scan of Israeli vacancies at Tower Semiconductor and Flex. Flex publishes links in the report only. Its detail pages require browser verification, so all its links remain unverified regardless of title. Only Tower has automated eligibility checks and alerts. [Rafael](https://career.rafael.co.il/) denied access from GitHub and is paused. Check the [latest Actions run](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/daily.yml) for coverage and results. A red run can still have useful results. An empty or failed source never closes existing jobs.
+Personal daily scan of Israeli vacancies at Tower Semiconductor and Flex. Flex links appear in the manual review digest. Its detail pages require browser verification, so all its links remain unverified regardless of title. Only Tower has automated eligibility checks. [Rafael](https://career.rafael.co.il/) denied access from GitHub and is paused. Check the [latest Actions run](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/daily.yml) for coverage and results. A red run can still have useful results. An empty or failed source never closes existing jobs.
 
 ## How to read the report
 
 - Strong means 1–3 workdays per week in the preferred region with no detected study minimum of a year or more.
 - Potential means at least 12 but fewer than 18 months of study requested. Borderline means 18 months or a longer preference. Check actual enrollment dates before applying. A required minimum over 18 months excludes the listing. A semester counts as six months.
 - Explicit part-time jobs without a weekly day count can trigger a Potential or Borderline alert. Confirm that 1–3 days work before applying. Student status alone does not establish part-time availability.
-- Review includes unknown employment type, ranges like 3–4 days, unrecognized locations and possible qualification gaps. These appear only in the report. Explicit full-time-only jobs and minimums above three days are excluded.
+- Review includes unknown employment type, ranges like 3–4 days, unrecognized locations and possible qualification gaps. New, updated and reopened review items appear in a separate Telegram digest with direct links. Explicit full-time-only jobs and minimums above three days are excluded.
 - An Industrial Engineering mention in either language bypasses the title filter. Verify degree eligibility manually. Rules can miss uncommon phrasing and do not assess your CV.
 
 Edit profile.toml for fields, locations and limits. The first successful scan records the baseline. Two separate complete days of absence mark a job closed. A changed description or reopened job can trigger a fresh alert. History is in state.json on main.
@@ -16,7 +16,7 @@ Edit profile.toml for fields, locations and limits. The first successful scan re
 
 Runs at 05:17 UTC (07:17 winter, 08:17 summer in Israel), subject to Actions delays. Use Actions → Daily job monitor → Run workflow for a manual check.
 
-Optional Telegram delivery uses [Actions repository secrets](https://github.com/Anyaleef/job-hunting-monitor/settings/secrets/actions). Create a bot with @BotFather, open a private chat and send /start. Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID to the bot token and your personal chat ID. Never commit credentials. The first run with both secrets sends current qualifying matches. Delivery is per listing and may repeat if a workflow stops before saving state.
+Optional Telegram delivery uses [Actions repository secrets](https://github.com/Anyaleef/job-hunting-monitor/settings/secrets/actions). Create a bot with @BotFather, open a private chat and send /start. Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID to the bot token and your personal chat ID. Never commit credentials. The first run with both secrets sends current qualifying matches. Eligible matches arrive individually. Long digests split into multiple messages. Delivery may repeat if a workflow stops before saving state.
 
 For a local check use Python 3.12 and curl in a clean checkout without Telegram variables.
 
@@ -26,3 +26,10 @@ For a local check use Python 3.12 and curl in a clean checkout without Telegram 
     python monitor.py
 
 Read report.md locally. The monitor exits nonzero for incomplete scans. Rafael remains disabled in SOURCES. Flex depends on Workday public search. Verify coverage against the official sites before relying on these connectors.
+
+
+## Incomplete scans
+
+Tower continues after individual detail failures. The failure step sends a separate Telegram alert with a count and links for known misses. If the listing page fails, the total is unknown. Check the linked Actions report for the full list. Unchanged review items stay in the report without repeat alerts. A paused source is not a new failure.
+
+The alert depends on a running GitHub runner, a successful checkout and working Telegram credentials. It cannot detect a workflow that never starts.

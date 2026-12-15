@@ -48,13 +48,31 @@ def tower():
             d.select_one(".sf-job-description").get_text(" ", strip=True),
         )
 
+    def safe_detail(row):
+        try:
+            return detail(row)
+        except Exception as exc:
+            key = row["data-job_id"]
+            return dict(
+                id=key,
+                title=(
+                    row.select_one("a").get_text(" ", strip=True)
+                    if row.select_one("a")
+                    else "Job " + key
+                ),
+                url=base + "job-description/?job_id=" + key,
+                failed=type(exc).__name__,
+            )
+
     with ThreadPoolExecutor(2) as pool:
         yield from pool.map(
-            detail,
+            safe_detail,
             [
                 r
                 for r in rows
-                if re.search(r"ISR\b|Israel|Migdal|Netanya", r.text, re.I)
+                if re.search(
+                    r"ISR\b|Israel|Migdal|Netanya", r.get_text(" ", strip=True), re.I
+                )
             ],
         )
 
@@ -174,6 +192,10 @@ def rafael():
         browser.close()
 
 
+PAGES = {
+    "Tower": "https://careers.towersemi.com/search-jobs/",
+    "Flex": "https://flextronics.wd1.myworkdayjobs.com/en-US/Careers?Location_Country=084562884af243748dad7c84c304d89a",
+}
 SOURCES = {
     "Tower": tower,
     "Flex": flex,

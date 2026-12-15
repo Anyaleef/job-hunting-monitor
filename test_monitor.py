@@ -94,7 +94,7 @@ class TestMatch(unittest.TestCase):
         self.assertFalse(errors)
         self.assertIn("eligibility unknown", report)
         self.assertIn("Unverified links · 1", report)
-        self.assertFalse(sent)
+        self.assertIn("Manual review", sent[0])
 
     def test_part_time_alert(self):
         sent = []
@@ -102,3 +102,62 @@ class TestMatch(unittest.TestCase):
         scan(feed, {}, sent.append)
         self.assertEqual(len(sent), 1)
         self.assertIn("Weekly days unspecified", sent[0])
+
+    def test_manual_digest(self):
+        state, sent = {}, []
+        rows = [
+            dict(
+                vacancy("student", "Analyst"), id=str(i), url=f"https://example.org/{i}"
+            )
+            for i in range(2)
+        ]
+        for _ in range(2):
+            scan({"Tower": lambda: rows}, state, sent.append)
+        self.assertEqual(len(sent), 1)
+        self.assertIn("Manual review · 2", sent[0])
+        for row in rows:
+            self.assertIn(row["url"], sent[0])
+
+    def test_tower_continues_on_bad_detail(self):
+        from unittest.mock import patch
+        from sources import tower
+        from alerts import failure_message
+
+        listing = (
+            '<div class="jobs-results-count">2</div><table class="jobs-table">'
+            + "".join(
+                f'<tr data-job_id="{i}"><td class="location-cell">Haifa, ISR</td><td><a>Analyst</a></td></tr>'
+                for i in [1, 2]
+            )
+            + "</table>"
+        )
+
+        def fake(url):
+            if "search-jobs" in url:
+                return listing
+            if url.endswith("=1"):
+                raise ValueError()
+            return '<h1 class="cs-job-title">Analyst</h1><div class="sf-job-description">Industrial Engineering. 2 days a week. Student position in manufacturing.</div>'
+
+        sent = []
+        with patch("sources.get", fake), patch("sources.time.sleep"):
+            report, errors = scan({"Tower": tower}, {}, sent.append)
+        self.assertIn("job_id=2", sent[0])
+        alert = failure_message("\n".join(errors), "run-link")
+        for part in ("1 unchecked", "job_id=1", "run-link"):
+            self.assertIn(part, alert)
+
+    def test_unknown_total(self):
+        report, errors = scan({"Tower": lambda: []}, {})
+        self.assertIn("remaining count unknown", report)
+        self.assertIn("search-jobs", report)
+
+    def test_ie_keyword_overrides_title(self):
+        for word in (
+            "Industrial Eng.",
+            "Industrial Engineering",
+            "תעשייה וניהול",
+            "תעו״נ",
+            "תו״נ",
+        ):
+            self.assertEqual(rate(vacancy(word + " 2 days per week"))[0], "Strong")

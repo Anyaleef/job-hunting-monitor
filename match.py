@@ -5,7 +5,7 @@ from pathlib import Path
 PROFILE = tomllib.loads(
     Path(__file__).with_name("profile.toml").read_text(encoding="utf8")
 )
-IE = r'industrial[\s-]+(?:(?:and|&)\s+(?:management|systems)\s+)?engineering|industrial engineering and management|הנדסת\s+תעשי+ה|תעשי+ה\s+ו?ניהול|הנדסת תו["״׳\x27]?נ|תעו["״׳\x27]?נ'
+IE = r'industrial[\s-]+(?:(?:and|&)\s+(?:management|systems)\s+)?engineering|industrial\s+(?:engineering|eng\.?)\b|industrial\s+(?:&|and)\s+management\s+eng\.?\b|הנדסת\s+תעשיי?ה\s+וניהול|הנדסת\s+תעשי+ה|תעשי+ה\s+ו?ניהול|הנדסת תו["״׳\x27]?נ|תעו["״׳\x27]?נ|תו["״]נ\b'
 NUM = r"(?<![\d.])(\d+(?:\.\d+)?)\+?(?:\s*(?:-|to|or|עד|או)\s*(\d+(?:\.\d+)?))?"
 DAYS = (
     NUM
@@ -91,7 +91,8 @@ def rate(job, p=PROFILE):
     if not (ie or related):
         return ("Excluded", "No field match")
     pt = re.search(
-        r"\bpart[ -]?time\b|משרה חלקית|חצי משרה|משרה בהיקף חלקי|משרה מלאה או חלקית|full[ -]?(?:or|/) ?part[ -]?time", t
+        r"\bpart[ -]?time\b|משרה חלקית|חצי משרה|משרה בהיקף חלקי|משרה מלאה או חלקית|full[ -]?(?:or|/) ?part[ -]?time",
+        t,
     ) and not re.search(r"\b(?:no|not) part[ -]?time|ללא אפשרות למשרה חלקית", t)
     if re.search(r"full[ -]?time|משרה מלאה|100\s*%\s*משרה", t) and not pt:
         return ("Excluded", "Full time")
@@ -115,7 +116,9 @@ def rate(job, p=PROFILE):
         reasons.append("Part-time · Weekly days unspecified. Confirm 1–3 days.")
     else:
         review = True
-        reasons.append("Confirm weekly schedule" if pt else "Part-time availability unknown")
+        reasons.append(
+            "Confirm weekly schedule" if pt else "Part-time availability unknown"
+        )
     if re.search(r"from home|remote|in (?:the )?office|מהבית|במשרד", t) and any(
         re.search(
             r"from home|remote|in (?:the )?office|מהבית|במשרד",
