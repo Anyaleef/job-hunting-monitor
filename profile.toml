@@ -1,0 +1,4 @@
+max_days = 3
+max_study_months = 18
+preferred_locations = ["haifa","migdal","yokneam","north","karmiel","nazareth","חיפה","מגדל העמק","צפון","כרמיאל","יקנעם","יוקנעם","קריות"]
+fields = ["product", "project", "pmo", "analyst", "analytics", "business intelligence", "operations", "process improvement", "human factors", "usability", "ux research", "implementation", "automation", "quality", "qa", "erp", "sap", "information systems", "planning", "planner", "procurement", "supply chain", "logistics", "data science", "data analysis", "coordinator", "מוצר","פרויקט","פרוייקט","אנליסט","ניתוח נתונים","תפעול","תהליכים","גורמי אנוש","חוויית משתמש","הטמעה","אוטומציה","איכות","מערכות מידע","תכנון","תפ״י","רכש","שרשרת אספקה","לוגיסטיקה"]
