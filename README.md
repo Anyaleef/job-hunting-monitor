@@ -1,48 +1,65 @@
 # Job Hunting Monitor
 
-Tower Semiconductor is checked automatically. Flex and Rafael are reminder-only. Check the [latest Actions run](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/daily.yml) for coverage and results. A red run can still have useful results. An empty or failed source never closes existing jobs.
+![Status](https://img.shields.io/badge/status-active-brightgreen)
+![Use](https://img.shields.io/badge/use-personal%20only-orange)
 
-## How to read the report
+A personal Telegram bot that checks Israeli career pages for part-time jobs, ranks openings using Hebrew and English keywords, and sends a Sunday reminder for sites that need a manual check.
 
-- Strong means 1–3 workdays per week in the preferred region with no detected study minimum of a year or more.
-- Potential means at least 12 but fewer than 18 months of study requested. Borderline means 18 months or a longer preference. Check actual enrollment dates before applying. A required minimum over 18 months excludes the listing. A semester counts as six months.
-- Explicit part-time jobs without a weekly day count can trigger a Potential or Borderline alert. Confirm that 1–3 days work before applying. Student status alone does not establish part-time availability.
-- Review includes unknown employment type, ranges like 3–4 days, unrecognized locations and possible qualification gaps. New, updated and reopened review items appear in a separate Telegram digest with direct links. Explicit full-time-only jobs and minimums above three days are excluded.
-- An Industrial Engineering mention in either language bypasses the title filter. Verify degree eligibility manually. Rules can miss uncommon phrasing and do not assess your CV.
+## Coverage and schedule
 
-Edit profile.toml for fields, locations and limits. The first successful scan records the baseline. Two separate complete days of absence mark a job closed. A changed description or reopened job can trigger a fresh alert. History is in state.json on main.
+| Employer | Schedule | What the bot does |
+| --- | --- | --- |
+| [Tower Semiconductor](https://careers.towersemi.com/search-jobs/) | Daily | Reads Israeli listings and checks each job description against the search profile. |
+| [Flex Israel](https://flextronics.wd1.myworkdayjobs.com/en-US/Careers?Location_Country=084562884af243748dad7c84c304d89a) | Sunday | Links to Israeli openings. Workday verification prevented reliable access to job descriptions. |
+| [Rafael](https://career.rafael.co.il/) | Sunday | Links to the careers page. The site denied access from the GitHub runner. |
 
-## Operation
+[GitHub Actions](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/daily.yml) schedules the scan for 05:17 UTC each day, around 07:17 in winter or 08:17 in summer in Israel. Actual start times can vary. The first successful reminder delivery on Sunday in Jerusalem time covers **both Flex and Rafael**. Reruns use the saved date to avoid sending it twice. The daily scan and review messages run independently of this reminder.
 
-Runs at 05:17 UTC (07:17 winter, 08:17 summer in Israel), subject to Actions delays. Use Actions → Daily job monitor → Run workflow for a manual check.
+## Matching rules
 
-Optional Telegram delivery uses [Actions repository secrets](https://github.com/Anyaleef/job-hunting-monitor/settings/secrets/actions). Create a bot with @BotFather, open a private chat and send /start. Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID to the bot token and your personal chat ID. Never commit credentials. The first run with both secrets sends current qualifying matches. Eligible matches arrive individually. Long digests split into multiple messages. Delivery may repeat if a workflow stops before saving state.
+Edit [profile.toml](profile.toml) to change search terms, location aliases or availability limits. Matching uses [keyword rules](match.py) without AI or CV scoring.
 
-For a local check use Python 3.12 and curl in a clean checkout without Telegram variables.
+- **Field of study.** A recognized Industrial Engineering mention anywhere in the title or description qualifies a job for consideration, even with an unfamiliar title. A matching job-title keyword also qualifies it.
+- **Availability.** The target is 1–3 workdays a week. Full-time-only roles and recognized minimums above three days are excluded. A 3–4 day range goes to manual review. Explicit part-time roles can trigger an alert even when the days are missing.
+- **Workload.** Without a day count, up to 60% can qualify as a potential match. Higher percentages go to review, and a required 100% is excluded. A 50% job can still require five short days, so confirm attendance.
+- **Remaining studies.** One semester counts as six months. A required minimum above 18 months excludes a listing. A longer preference can still qualify as borderline.
+- **Location.** The profile covers Haifa and nearby areas with Hebrew and English spelling variants. Unrecognized locations go to review. The bot does not calculate commute times.
 
-    pip install -r requirements.txt
-    python -m unittest
-    python monitor.py
+## Telegram messages
 
-Read report.md locally. The monitor exits nonzero for incomplete scans. Rafael and Flex remain disabled in SOURCES. Verify coverage against the official sites before relying on these connectors.
+New, updated and reopened matches arrive individually, numbered from **1** in best-match order. Each message has a bold heading, a linked job title and bullet points explaining the match.
 
+| Message | Meaning |
+| --- | --- |
+| 🥰 Strong | The stated days fit and the bot found no study minimum of a year or more. |
+| 😊 Potential | The posting requests 12 to under 18 months of study, or the part-time schedule needs confirmation. |
+| 🧐 Potential · Percentage-based | A potential match includes a recognized workload percentage. |
+| 🫪 Borderline | The posting requests 18 months of study or expresses a longer preference. |
+| 😶‍🌫️ Manual review | Check unclear schedules, location or qualification requirements in a separate digest. |
+| 🤖 Previously Notified | Unchanged openings seen again in the current scan appear once per Israel calendar day. |
+| 👀 Weekly job check reminder | One Sunday message links to Flex and Rafael. |
+| 🔴 Job monitor failed or incomplete | Known missed jobs include a count and links. If the index fails, the remaining count is unknown. |
 
-## Incomplete scans
+Manual review and Previously Notified each have their own numbering, omitted for a single position. Long digests split across messages. Excluded jobs do not trigger alerts.
 
-Tower continues after individual detail failures. The failure step sends a separate Telegram alert with a count and links for known misses. If the listing page fails, the total is unknown. Check the linked Actions report for the full list. Unchanged review items stay in the report without repeat alerts. A paused source is not a new failure.
+## Reliability and history
 
-The alert depends on a running GitHub runner, a successful checkout and working Telegram credentials. It cannot detect a workflow that never starts.
+[The monitor](monitor.py) saves job IDs, change fingerprints and delivery history in [state.json](state.json). Two complete scans on separate days without a listing mark it closed. A later return triggers a reopened alert. Failed scans do not count toward closure.
 
-## Daily careers reminder and workload
+A failed description does not stop the remaining Tower checks. The workflow saves partial progress and sends a failure alert with a link to the run. A run that never starts cannot alert, and delivery depends on working Telegram credentials. An interruption before history is saved can cause repeat messages.
 
-The first configured run each Israel calendar day sends a separate Telegram reminder linking to Flex Israel and Rafael. Successful delivery records the date in state.json. Manual reruns use the same date check. Automatic Flex collection is paused. Previous Flex links remain in history. Manual review digests continue for active sources.
+## Running and testing
 
-The keyword filter accepts an Industrial Engineering mention in the title or description regardless of job title. Preferred location aliases in profile.toml are matched as words after normalizing punctuation and common Kiryat variants.
+- Use **Actions → Daily job monitor → Run workflow** to scan manually. Changes to Python files, the profile, dependencies or the daily workflow also trigger a scan.
+- Store `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in GitHub Actions repository secrets. Keep credentials out of tracked files. Start a private chat with the bot before testing.
+- Run [Test Telegram](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/test-telegram.yml) manually to verify delivery. This check expects the configured personal bot and a private chat.
 
-Employment percentages describe workload. With no explicit workdays, up to 60% counts as a potential match, above 60% goes to review and a 100% requirement is excluded. Explicit weekly attendance overrides estimates. Four or more required days are always excluded when recognized. A percentage alone never establishes how many days you must attend. Review other eligibility requirements separately.
+For local testing, use Python 3.12 and curl in a clean checkout with both Telegram variables unset.
 
-## Telegram layout
+```bash
+python -m pip install -r requirements.txt
+python -m unittest
+python monitor.py
+```
 
-Each scan numbers individual alerts consecutively from 1, best matches first. The order is 🥰 Strong, 😊 Potential, 🧐 Potential with a percentage and 🫪 Borderline. The 😶‍🌫️ Manual review and 🤖 Previously Notified sections each start their own list and omit numbers for a single position. Tap the job title for its listing.
-
-🤖 Previously Notified collects still-open, unchanged listings once per Israel calendar day. Only listings actually seen in the current scan qualify. Updated or reopened positions return to regular alerts. 🔴 indicates a workflow failure or incomplete scan.
+The local scan writes a report to `report.md` and updates `state.json`. In GitHub Actions, open the run summary for results.

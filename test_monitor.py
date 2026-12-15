@@ -217,7 +217,13 @@ class TestMatch(unittest.TestCase):
         from monitor import reminder
 
         sent, state = [], {}
-        for date in ("2026-12-15", "2026-12-15", "2026-12-16"):
+        for date in (
+            "2026-12-19",
+            "2026-12-20",
+            "2026-12-20",
+            "2026-12-21",
+            "2026-12-27",
+        ):
             reminder(state, date, sent.append)
         self.assertEqual(len(sent), 2)
         self.assertIn("career.rafael.co.il/", sent[0])
@@ -273,8 +279,8 @@ class TestMatch(unittest.TestCase):
         from alerts import failure_message
 
         sent = []
-        reminder({}, "2026-12-15", sent.append)
-        self.assertTrue(sent[0].startswith("<b>👀 Daily job check Reminder</b>"))
+        reminder({}, "2026-12-20", sent.append)
+        self.assertTrue(sent[0].startswith("<b>👀 Weekly job check reminder</b>"))
         self.assertEqual(sent[0].count("• "), 2)
         warning = failure_message("Tower & test\nOne unchecked", "https://example.org/")
         self.assertTrue(warning.startswith("🔴 <b>"))
@@ -293,3 +299,22 @@ class TestMatch(unittest.TestCase):
             [x.split(" · ")[0] for x in sent],
             ["😊 <b>1. Potential", "😊 <b>2. Potential", "🫪 <b>3. Borderline"],
         )
+
+    def test_sunday_only_and_delivery_retry(self):
+        from monitor import reminder
+
+        state, sent = {}, []
+        for day in range(14, 20):
+            reminder(state, f"2026-12-{day}", sent.append)
+        self.assertEqual(sent, [])
+        with self.assertRaises(TimeoutError):
+
+            def failed_send(message):
+                raise TimeoutError()
+
+            reminder(state, "2026-12-20", failed_send)
+        self.assertNotIn("_reminder_date", state)
+        reminder(state, "2026-12-20", sent.append)
+        reminder(state, "2026-12-20", sent.append)
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(state["_reminder_date"], "2026-12-20")

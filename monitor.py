@@ -1,5 +1,5 @@
 import hashlib, json, os, sys, html
-from datetime import datetime
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from match import rate
@@ -134,12 +134,12 @@ def scan(sources, state, send=None):
 
 
 def reminder(state, today, send):
-    if state.get("_reminder_date") == today:
+    if date.fromisoformat(today).weekday() != 6 or state.get("_reminder_date") == today:
         return
     flex = html.escape(PAGES["Flex"])
     rafael = "https://career.rafael.co.il/"
     send(
-        "<b>👀 Daily job check Reminder</b>\n\n"
+        "<b>👀 Weekly job check reminder</b>\n\n"
         f'• Flex · Israel openings\n<a href="{flex}">{flex}</a>\n\n'
         f'• Rafael · Careers\n<a href="{rafael}">{rafael}</a>'
     )
@@ -162,8 +162,8 @@ if __name__ == "__main__":
             reminder_failed = True
     report, errors = scan(SOURCES, state, notify if configured else None)
     if reminder_failed:
-        errors.append("Telegram daily reminder failed")
-        report += "\nTelegram daily reminder failed.\n"
+        errors.append("Telegram weekly reminder failed")
+        report += "\nTelegram weekly reminder failed.\n"
     if not configured:
         report += "\nTelegram disabled. See README.\n"
     if os.getenv("GITHUB_ACTIONS") and errors:
