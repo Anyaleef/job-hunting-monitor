@@ -5,7 +5,7 @@ from pathlib import Path
 PROFILE = tomllib.loads(
     Path(__file__).with_name("profile.toml").read_text(encoding="utf8")
 )
-IE = r'industrial\s+(?:(?:and|&)\s+(?:management|systems)\s+)?engineering|industrial engineering and management|הנדסת\s+תעשי+ה|תעשי+ה\s+ו?ניהול|תעו["״׳\x27]?נ'
+IE = r'industrial[\s-]+(?:(?:and|&)\s+(?:management|systems)\s+)?engineering|industrial engineering and management|הנדסת\s+תעשי+ה|תעשי+ה\s+ו?ניהול|הנדסת תו["״׳\x27]?נ|תעו["״׳\x27]?נ'
 NUM = r"(?<![\d.])(\d+(?:\.\d+)?)\+?(?:\s*(?:-|to|or|עד|או)\s*(\d+(?:\.\d+)?))?"
 DAYS = (
     NUM
@@ -13,8 +13,9 @@ DAYS = (
 )
 DURATION = NUM + r"\s*(years?|months?|semesters?|שנים|שנה|חודשים|סמסטרים|סמסטר)\b"
 BEFORE = r"(?:יתרת (?:ה?לימודים|לימוד|התואר|לימודים אקדמיים)|יתרה של|יתרת לימוד|נותרו|remaining (?:studies|study|semesters|time)|graduation in)[^.,;\n]{0,32}$"
-AFTER = r"^\s*(?:at least |of (?:academic )?(?:studies|study|school|university|degree) |of )?(?:remaining|left|of studies remaining|to graduation|(?:until|to|till|before|from) graduation|to graduate|לסיום|לסוף|לסיום התואר|עד (?:ל?סיום|תום)|לימודים (?:נותרו|נותרים|לפני סיום)|יתרת לימודים)"
+AFTER = r"^\s*(?:at least |of (?:academic )?(?:studies|study|school|university|degree) |of )?(?:remaining|left|of remaining studies|of studies remaining|to graduation|(?:until|to|till|before|from) graduation|to graduate|לפחות לסיום|לפחות עד לסיום|לסיום|לסוף|לסיום התואר|עד (?:ל?סיום|תום)|לימודים (?:נותרו|נותרים|לפני סיום)|יתרת לימודים)"
 WORDS = {
+    "one year and a half": "1.5 years",
     "one and a half years": "1.5 years",
     "a year and a half": "1.5 years",
     "שנה וחצי": "1.5 שנה",
@@ -45,10 +46,14 @@ def normalize(t):
     t = re.sub(r"\s+", " ", t)
     for word, n in WORDS.items():
         t = re.sub(r"\b" + word + r"\b", n, t)
-    t = re.sub(r"(?<!\d)יום (?=בשבוע|עבודה בשבוע)", "1 יום ", t)
+    t = re.sub(r"(?<!\d )יום (?=בשבוע|עבודה בשבוע)", "1 יום ", t)
     t = re.sub(r"(\d) ימי עבודה (?:מלאים )?בשבוע", r"\1 ימים בשבוע", t)
     t = re.sub(r"(\d) (?:ימי |ימים )?עבודה בשבוע", r"\1 ימים בשבוע", t)
     t = re.sub(r"(?<!\d )\bשנה\b(?!\s*וחצי)", "1 שנה", t)
+    t = re.sub(r"\b(\d+)\s+days?\s+(?:a|per)\s+wk\b", r"\1 days per week", t)
+    t = re.sub(r"\b(\d+)\s+days?\s+of\s+work\s+per\s+week", r"\1 days per week", t)
+    t = re.sub(r"(\d+)\s+ימים\s+לפחות\s+בשבוע", r"\1 ימים בשבוע", t)
+    t = re.sub(r"(\d+)\s+ימים\s+בשבוע\s+לפחות", r"\1 ימים בשבוע", t)
     return t
 
 
@@ -83,14 +88,11 @@ def rate(job, p=PROFILE):
     )
     reasons = ["Industrial Engineering mentioned" if ie else "Related title"]
 
-    def result(status, reason):
-        return status, reason
-
     if not (ie or related):
-        return result("Excluded", "No field match")
+        return ("Excluded", "No field match")
     pt = re.search(r"part[ -]?time|משרה חלקית|משרת סטודנט|חצי משרה", t)
     if re.search(r"full[ -]?time|משרה מלאה|100\s*%\s*משרה", t) and not pt:
-        return result("Excluded", "Full time")
+        return ("Excluded", "Full time")
     review = False
     days = [
         m
@@ -101,7 +103,7 @@ def rate(job, p=PROFILE):
         )
     ]
     if any(float(m[1]) > p["max_days"] for m in days):
-        return result("Excluded", "Over weekly limit")
+        return ("Excluded", "Over weekly limit")
     if days:
         reasons.append(days[0][0])
         if any(float(m[2] or m[1]) > p["max_days"] for m in days):
@@ -114,10 +116,19 @@ def rate(job, p=PROFILE):
             if pt or "student" in t or "סטודנט" in t
             else "Part-time availability unknown"
         )
+    if re.search(r"from home|remote|in (?:the )?office|מהבית|במשרד", t) and any(
+        re.search(
+            r"from home|remote|in (?:the )?office|מהבית|במשרד",
+            t[max(0, m.start() - 20) : m.start()],
+        )
+        for m in days
+    ):
+        review = True
+        reasons.append("Confirm total workdays")
     risk = 0
     for months, preferred in study(t):
         if months > p["max_study_months"] and not preferred:
-            return result("Excluded", f"{months:g} months of study required")
+            return ("Excluded", f"{months:g} months of study required")
         reasons.append(
             f"{months:g} months of study " + ("preferred" if preferred else "required")
         )

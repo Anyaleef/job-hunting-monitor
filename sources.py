@@ -59,48 +59,61 @@ def tower():
         )
 
 
-def flex():
-    root = "https://flextronics.wd1.myworkdayjobs.com"
-    base = root + "/wday/cxs/flextronics/Careers"
-    offset = 0
-    while True:
-        raw = get(
-            base + "/jobs",
-            {
-                "appliedFacets": {
-                    "Location_Country": ["084562884af243748dad7c84c304d89a"]
-                },
-                "limit": 20,
-                "offset": offset,
-                "searchText": "",
-            },
+def listings(page, selector, name):
+    try:
+        page.wait_for_selector(selector, state="attached", timeout=22000)
+    except Exception:
+        print(
+            name,
+            "listing page unavailable",
+            page.title()[:90],
+            " ".join(page.locator("body").inner_text(timeout=3000).split())[:280],
         )
-        if raw.lstrip().startswith("<"):
-            raise ValueError("Workday did not return listings")
-        response = json.loads(raw)
-        if not offset:
-            total = int(response["total"])
-        rows = response["jobPostings"]
-        if not rows:
-            raise ValueError("Incomplete index")
-        for row in rows:
-            path = row["externalPath"]
-            if not path.startswith("/job/"):
-                raise ValueError("Unexpected path")
-            time.sleep(0.6)
-            info = json.loads(get(base + path))["jobPostingInfo"]
+        raise
+
+
+def flex():
+    from playwright.sync_api import sync_playwright
+
+    root = "https://flextronics.wd1.myworkdayjobs.com"
+    base = root + "/en-US/Careers?Location_Country=084562884af243748dad7c84c304d89a"
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page()
+        page.goto(base, wait_until="domcontentloaded")
+        links = {}
+        for _ in range(40):
+            listings(page, 'a[href*="/job/"]', "Flex")
+            old = len(links)
+            for a in soup(page.content()).select('a[href*="/job/"]'):
+                path = urlsplit(urljoin(base, a["href"]))
+                if path.netloc == urlsplit(root).netloc:
+                    links[path.path] = a.get_text(" ", strip=True)
+            if old == len(links):
+                raise ValueError("Pagination stalled")
+            nxt = page.locator(
+                '[data-automation-id="paginationNext"],button[aria-label="next"],button[aria-label="Next"]'
+            ).first
+            if not nxt.is_visible() or not nxt.is_enabled():
+                break
+            nxt.click()
+            page.wait_for_timeout(2000)
+        else:
+            raise ValueError("Incomplete list")
+        for path, title in links.items():
+            url = root + path
+            page.goto(url, wait_until="domcontentloaded")
+            desc = page.locator(
+                '[data-automation-id="jobPostingDescription"]'
+            ).first.inner_text(timeout=15000)
+            location = page.locator(
+                '[data-automation-id="locations"]'
+            ).first.inner_text(timeout=5000)
+            hours = page.locator('[data-automation-id="time"]').all_inner_texts()
             yield job(
-                info.get("jobReqId") or path,
-                info["title"],
-                info.get("location") or row["locationsText"],
-                root + "/en-US/Careers" + path,
-                info.get("timeType", "")
-                + " "
-                + soup(info["jobDescription"]).get_text(" ", strip=True),
+                path.split("_")[-1], title, location, url, " ".join(hours + [desc])
             )
-        offset += len(rows)
-        if offset >= total:
-            break
+        browser.close()
 
 
 def rafael():
@@ -123,7 +136,7 @@ def rafael():
                 page.goto(urljoin(base, href), wait_until="domcontentloaded")
         links = {}
         for _ in range(50):
-            page.wait_for_selector('a[href*="/job/"]', state="attached", timeout=15000)
+            listings(page, 'a[href*="/job/"]', "Rafael")
             page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
             page.wait_for_timeout(1800)
             old = len(links)

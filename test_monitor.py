@@ -17,6 +17,9 @@ class TestMatch(unittest.TestCase):
     def test_examples(self):
         for text, grade in [
             ("2 days a week", "Strong"),
+            ("Remote 2 days a week", "Review"),
+            ("2 ימים לפחות בשבוע. יתרת לימודים של שנה וחצי", "Borderline"),
+            ("2 days per week, one year and a half remaining", "Borderline"),
             ("part-time", "Review"),
             ("3-4 days a week", "Review"),
             ("4 days a week", "Excluded"),
