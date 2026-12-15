@@ -6,7 +6,8 @@ Personal daily scan of Israeli vacancies at Tower Semiconductor and Flex. Flex p
 
 - Strong means 1–3 workdays per week in the preferred region with no detected study minimum of a year or more.
 - Potential means at least 12 but fewer than 18 months of study requested. Borderline means 18 months or a longer preference. Check actual enrollment dates before applying. A required minimum over 18 months excludes the listing. A semester counts as six months.
-- Review includes uncertain hours, ranges like 3–4 days, unrecognized locations and possible qualification gaps. These appear only in the report. Explicit full-time-only jobs and minimums above three days are excluded.
+- Explicit part-time jobs without a weekly day count can trigger a Potential or Borderline alert. Confirm that 1–3 days work before applying. Student status alone does not establish part-time availability.
+- Review includes unknown employment type, ranges like 3–4 days, unrecognized locations and possible qualification gaps. These appear only in the report. Explicit full-time-only jobs and minimums above three days are excluded.
 - An Industrial Engineering mention in either language bypasses the title filter. Verify degree eligibility manually. Rules can miss uncommon phrasing and do not assess your CV.
 
 Edit profile.toml for fields, locations and limits. The first successful scan records the baseline. Two separate complete days of absence mark a job closed. A changed description or reopened job can trigger a fresh alert. History is in state.json on main.

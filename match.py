@@ -42,7 +42,7 @@ WORDS = {
 
 
 def normalize(t):
-    t = re.sub(r"[–—−־]", "-", t.lower().replace("½", ".5").replace("1,5", "1.5"))
+    t = re.sub(r"[–—−־‑‐]", "-", t.lower().replace("½", ".5").replace("1,5", "1.5"))
     t = re.sub(r"\s+", " ", t)
     for word, n in WORDS.items():
         t = re.sub(r"\b" + word + r"\b", n, t)
@@ -90,7 +90,9 @@ def rate(job, p=PROFILE):
 
     if not (ie or related):
         return ("Excluded", "No field match")
-    pt = re.search(r"part[ -]?time|משרה חלקית|משרת סטודנט|חצי משרה", t)
+    pt = re.search(
+        r"\bpart[ -]?time\b|משרה חלקית|חצי משרה|משרה בהיקף חלקי|משרה מלאה או חלקית|full[ -]?(?:or|/) ?part[ -]?time", t
+    ) and not re.search(r"\b(?:no|not) part[ -]?time|ללא אפשרות למשרה חלקית", t)
     if re.search(r"full[ -]?time|משרה מלאה|100\s*%\s*משרה", t) and not pt:
         return ("Excluded", "Full time")
     review = False
@@ -102,20 +104,18 @@ def rate(job, p=PROFILE):
             t[m.end() : m.end() + 18],
         )
     ]
-    if any(float(m[1]) > p["max_days"] for m in days):
+    if any(float(m[1]) > p["max_days"] for m in re.finditer(DAYS, t)):
         return ("Excluded", "Over weekly limit")
     if days:
         reasons.append(days[0][0])
         if any(float(m[2] or m[1]) > p["max_days"] for m in days):
             review = True
             reasons.append("Confirm three days are enough")
+    elif pt and not re.search(r"\d+\s*(?:days?\b|ימי עבודה|ימים|משמרות|shifts?\b)", t):
+        reasons.append("Part-time · Weekly days unspecified. Confirm 1–3 days.")
     else:
         review = True
-        reasons.append(
-            "Verify days"
-            if pt or "student" in t or "סטודנט" in t
-            else "Part-time availability unknown"
-        )
+        reasons.append("Confirm weekly schedule" if pt else "Part-time availability unknown")
     if re.search(r"from home|remote|in (?:the )?office|מהבית|במשרד", t) and any(
         re.search(
             r"from home|remote|in (?:the )?office|מהבית|במשרד",
@@ -125,7 +125,7 @@ def rate(job, p=PROFILE):
     ):
         review = True
         reasons.append("Confirm total workdays")
-    risk = 0
+    risk = 1 if pt and not days else 0
     for months, preferred in study(t):
         if months > p["max_study_months"] and not preferred:
             return ("Excluded", f"{months:g} months of study required")

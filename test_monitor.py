@@ -20,7 +20,18 @@ class TestMatch(unittest.TestCase):
             ("Remote 2 days a week", "Review"),
             ("2 ימים לפחות בשבוע. יתרת לימודים של שנה וחצי", "Borderline"),
             ("2 days per week, one year and a half remaining", "Borderline"),
-            ("part-time", "Review"),
+            ("part-time", "Potential"),
+            ("משרה חלקית", "Potential"),
+            ("part-time 4 days per week", "Excluded"),
+            ("Part-time, four days a week in the office", "Excluded"),
+            ("משרה חלקית 4 ימים בשבוע", "Excluded"),
+            ("part-time, 3-4 days a week", "Review"),
+            ("Part time 1 day per week", "Strong"),
+            ("Part time 3 days per week", "Strong"),
+            ("משרת סטודנט", "Review"),
+            ("Full-time student role, no part-time option", "Excluded"),
+            ("Part-time, 18 months remaining", "Borderline"),
+            ("Part-time, 2 years remaining", "Excluded"),
             ("3-4 days a week", "Review"),
             ("4 days a week", "Excluded"),
             ("Full time, 2 days a week remote", "Excluded"),
@@ -84,3 +95,10 @@ class TestMatch(unittest.TestCase):
         self.assertIn("eligibility unknown", report)
         self.assertIn("Unverified links · 1", report)
         self.assertFalse(sent)
+
+    def test_part_time_alert(self):
+        sent = []
+        feed = {"Test": lambda: [vacancy("Part-time", "Product Analyst")]}
+        scan(feed, {}, sent.append)
+        self.assertEqual(len(sent), 1)
+        self.assertIn("Weekly days unspecified", sent[0])
