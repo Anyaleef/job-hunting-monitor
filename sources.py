@@ -198,5 +198,4 @@ PAGES = {
 }
 SOURCES = {
     "Tower": tower,
-    "Flex": flex,
 }

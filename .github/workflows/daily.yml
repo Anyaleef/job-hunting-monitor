@@ -27,7 +27,6 @@ jobs:
       - run: |
           pip install -r requirements.txt
           python -m unittest
-          python -m playwright install --with-deps --only-shell chromium
       - name: Check employers
         env:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

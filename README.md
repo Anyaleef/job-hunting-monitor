@@ -1,6 +1,6 @@
 # Job Hunting Monitor
 
-Personal daily scan of Israeli vacancies at Tower Semiconductor and Flex. Flex links appear in the manual review digest. Its detail pages require browser verification, so all its links remain unverified regardless of title. Only Tower has automated eligibility checks. [Rafael](https://career.rafael.co.il/) denied access from GitHub and is paused. Check the [latest Actions run](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/daily.yml) for coverage and results. A red run can still have useful results. An empty or failed source never closes existing jobs.
+Tower Semiconductor is checked automatically. Flex and Rafael are reminder-only. Check the [latest Actions run](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/daily.yml) for coverage and results. A red run can still have useful results. An empty or failed source never closes existing jobs.
 
 ## How to read the report
 
@@ -21,11 +21,10 @@ Optional Telegram delivery uses [Actions repository secrets](https://github.com/
 For a local check use Python 3.12 and curl in a clean checkout without Telegram variables.
 
     pip install -r requirements.txt
-    python -m playwright install --with-deps --only-shell chromium
     python -m unittest
     python monitor.py
 
-Read report.md locally. The monitor exits nonzero for incomplete scans. Rafael remains disabled in SOURCES. Flex depends on Workday public search. Verify coverage against the official sites before relying on these connectors.
+Read report.md locally. The monitor exits nonzero for incomplete scans. Rafael and Flex remain disabled in SOURCES. Verify coverage against the official sites before relying on these connectors.
 
 
 ## Incomplete scans
@@ -36,7 +35,7 @@ The alert depends on a running GitHub runner, a successful checkout and working 
 
 ## Daily careers reminder and workload
 
-The first configured run each Israel calendar day sends a separate Telegram reminder linking to Flex Israel and Rafael. Successful delivery records the date in state.json. Manual reruns use the same date check. Flex link collection and review digests continue.
+The first configured run each Israel calendar day sends a separate Telegram reminder linking to Flex Israel and Rafael. Successful delivery records the date in state.json. Manual reruns use the same date check. Automatic Flex collection is paused. Previous Flex links remain in history. Manual review digests continue for active sources.
 
 The keyword filter accepts an Industrial Engineering mention in the title or description regardless of job title. Preferred location aliases in profile.toml are matched as words after normalizing punctuation and common Kiryat variants.
 
