@@ -77,6 +77,40 @@ def study(t):
         yield float(m[1]) * factor, preferred
 
 
+def location_name(text):
+    text = re.sub(r"""['’‘״׳"\x60]""", "", text.casefold())
+    text = re.sub(r"[\W_]+", " ", text).strip()
+    return re.sub(r"\b[kq]i?r(?:i|iy|y)ath?\b", "kiryat", text)
+
+
+def preferred_location(place, aliases):
+    place = " " + location_name(place) + " "
+    return any(" " + location_name(alias) + " " in place for alias in aliases)
+
+
+def workload(t):
+    # Require employment context so travel, bonuses and grades do not count.
+    for m in re.finditer(
+        r"(?<![\d.])(\d{1,3})(?:\s*%?\s*(?:-|to|עד)\s*(\d{1,3}))?\s*%", t
+    ):
+        left, right = t[: m.start()], t[m.end() :]
+        if re.match(
+            r"\s*(?:travel|remote|bonus|hybrid|onsite|נסיעות|מהבית|בונוס)", right
+        ):
+            continue
+        if re.search(
+            r"(?:היקף(?: ה?משרה)?|משרה(?: חלקית)?|חלקיות משרה|fte|employment(?: rate| scope)?|position|workload|part[ -]?time|job scope|working time)\s*[:=(\-]?\s*(?:של |בהיקף )?$",
+            left,
+        ) or re.match(
+            r"\s*(?:משרה|מ?ה?משרה|היקף משרה|position|role|fte|employment|workload|part[ -]?time|of full[ -]?time)",
+            right,
+        ):
+            lo, hi = sorted((int(m[1]), int(m[2] or m[1])))
+            if 0 < lo <= hi <= 100:
+                return lo, hi
+    return None
+
+
 def rate(job, p=PROFILE):
     title = job["title"].lower()
     raw = title + " " + job["description"].lower()
@@ -94,9 +128,18 @@ def rate(job, p=PROFILE):
         r"\bpart[ -]?time\b|משרה חלקית|חצי משרה|משרה בהיקף חלקי|משרה מלאה או חלקית|full[ -]?(?:or|/) ?part[ -]?time",
         t,
     ) and not re.search(r"\b(?:no|not) part[ -]?time|ללא אפשרות למשרה חלקית", t)
-    if re.search(r"full[ -]?time|משרה מלאה|100\s*%\s*משרה", t) and not pt:
+    pct = workload(t)
+    full = re.search(
+        r"full[ -]?time|משרה מלאה", re.sub(r"\d+\s*%\s*of full[ -]?time", "", t)
+    )
+    if (full and not pt) or (pct and pct[0] == 100):
         return ("Excluded", "Full time")
     review = False
+    if pct:
+        lo, hi = pct
+        label = str(lo) if lo == hi else f"{lo}–{hi}"
+        reasons.append(f"{label}% workload")
+        pt = True
     days = [
         m
         for m in re.finditer(DAYS, t)
@@ -128,6 +171,9 @@ def rate(job, p=PROFILE):
     ):
         review = True
         reasons.append("Confirm total workdays")
+    if pct and pct[1] > p["max_days"] * 20 and not days:
+        review = True
+        reasons.append("Verify distribution across 1–3 days")
     risk = 1 if pt and not days else 0
     for months, preferred in study(t):
         if months > p["max_study_months"] and not preferred:
@@ -146,7 +192,7 @@ def rate(job, p=PROFILE):
     ) and not list(study(t)):
         review = True
         reasons.append("Unparsed study requirement")
-    if not any(k in job["location"].lower() for k in p["preferred_locations"]):
+    if not preferred_location(job["location"], p["preferred_locations"]):
         review = True
         reasons.append("Check location")
     if re.search(r"\bsenior\b|בכיר|practical engineer|הנדסאי", title) or re.search(

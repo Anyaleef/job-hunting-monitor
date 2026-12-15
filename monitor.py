@@ -138,11 +138,35 @@ def scan(sources, state, send=None):
     return "\n".join(summary) + "\n", errors
 
 
+def reminder(state, today, send):
+    if state.get("_reminder_date") == today:
+        return
+    send(
+        "Daily job check · Flex and Rafael\n\nFlex · Israel openings\n"
+        + PAGES["Flex"]
+        + "\n\nRafael · Careers\nhttps://career.rafael.co.il/"
+    )
+    state["_reminder_date"] = today
+
+
 if __name__ == "__main__":
     db = Path("state.json")
     state = json.loads(db.read_text(encoding="utf8")) if db.exists() else {}
     configured = all(os.getenv(s) for s in ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"])
+    reminder_failed = False
+    if configured:
+        try:
+            reminder(
+                state,
+                datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat(),
+                notify,
+            )
+        except Exception:
+            reminder_failed = True
     report, errors = scan(SOURCES, state, notify if configured else None)
+    if reminder_failed:
+        errors.append("Telegram daily reminder failed")
+        report += "\nTelegram daily reminder failed.\n"
     if not configured:
         report += "\nTelegram disabled. See README.\n"
     if os.getenv("GITHUB_ACTIONS") and errors:

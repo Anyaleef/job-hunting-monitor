@@ -33,3 +33,11 @@ Read report.md locally. The monitor exits nonzero for incomplete scans. Rafael r
 Tower continues after individual detail failures. The failure step sends a separate Telegram alert with a count and links for known misses. If the listing page fails, the total is unknown. Check the linked Actions report for the full list. Unchanged review items stay in the report without repeat alerts. A paused source is not a new failure.
 
 The alert depends on a running GitHub runner, a successful checkout and working Telegram credentials. It cannot detect a workflow that never starts.
+
+## Daily careers reminder and workload
+
+The first configured run each Israel calendar day sends a separate Telegram reminder linking to Flex Israel and Rafael. Successful delivery records the date in state.json. Manual reruns use the same date check. Flex link collection and review digests continue.
+
+The keyword filter accepts an Industrial Engineering mention in the title or description regardless of job title. Preferred location aliases in profile.toml are matched as words after normalizing punctuation and common Kiryat variants.
+
+Employment percentages describe workload. With no explicit workdays, up to 60% counts as a potential match, above 60% goes to review and a 100% requirement is excluded. Explicit weekly attendance overrides estimates. Four or more required days are always excluded when recognized. A percentage alone never establishes how many days you must attend. Review other eligibility requirements separately.

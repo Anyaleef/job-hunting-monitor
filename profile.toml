@@ -1,4 +1,18 @@
 max_days = 3
 max_study_months = 18
-preferred_locations = ["haifa","migdal","yokneam","north","karmiel","nazareth","חיפה","מגדל העמק","צפון","כרמיאל","יקנעם","יוקנעם","קריות"]
+preferred_locations = [
+  "Haifa", "Hefa", "חיפה", "North", "Northern Israel", "Northern District", "צפון", "הצפון",
+  "Migdal HaEmek", "Migdal HaEmeq", "Migdal Ha Emeq", "Migdal HaEmek Industrial Park", "Migdal Ha Emek", "Migdal Emek", "מגדל העמק",
+  "Yokneam", "Yokneam Illit", "Yokneam Ilit", "Yoqneam", "Yokne'am", "Yoknaam", "Yokne Am", "יקנעם", "יוקנעם",
+  "Karmiel", "Carmiel", "כרמיאל", "Nazareth", "Nazareth Illit", "Nazereth", "Nazaret", "נצרת",
+  "Nesher", "נשר", "Tirat Carmel", "Tirat Karmel", "Tirat HaCarmel", "Tirat HaKarmel",
+  "Tirat Ha Carmel", "Tirat Ha Karmel", "טירת כרמל", "טירת הכרמל",
+  "Krayot", "Krayoth", "Kiryot", "Krayot area", "Kriyot", "Kerayot", "קריות", "הקריות",
+  "Kiryat Bialik", "Kiryat Biyalik", "קריית ביאליק", "קרית ביאליק",
+  "Kiryat Ata", "Kiryat Atta", "קריית אתא", "קרית אטא", "קריית אטא", "קרית אתא",
+  "Kiryat Yam", "קריית ים", "קרית ים",
+  "Kiryat Motzkin", "Kiryat Motzqin", "Kiryat Mozkin", "Kiryat Motskin", "קריית מוצקין", "קרית מוצקין",
+  "Caesarea", "Keysarya", "Qesarya", "Cesarea", "Caesaria", "Cesaria", "Kesariya", "Keisarya", "קיסריה",
+  "Akko", "Acre", "Akka", "Acco", "עכו", "Matam", "מתם", "Misgav", "Misgáv", "משגב"
+]
 fields = ["product", "project", "pmo", "analyst", "analytics", "business intelligence", "operations", "process improvement", "human factors", "usability", "ux research", "implementation", "automation", "quality", "qa", "erp", "sap", "information systems", "planning", "planner", "procurement", "supply chain", "logistics", "data science", "data analysis", "coordinator", "מוצר","פרויקט","פרוייקט","אנליסט","ניתוח נתונים","תפעול","תהליכים","גורמי אנוש","חוויית משתמש","הטמעה","אוטומציה","איכות","מערכות מידע","תכנון","תפ״י","רכש","שרשרת אספקה","לוגיסטיקה"]

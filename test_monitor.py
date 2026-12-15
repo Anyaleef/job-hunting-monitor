@@ -161,3 +161,62 @@ class TestMatch(unittest.TestCase):
             "תו״נ",
         ):
             self.assertEqual(rate(vacancy(word + " 2 days per week"))[0], "Strong")
+
+    def test_locations(self):
+        from match import preferred_location, PROFILE
+
+        for place in [
+            "נצרת",
+            "Tirat Ha-Carmel",
+            "טירת הכרמל",
+            "טירת כרמל",
+            "Nesher",
+            "Kiryat-Bialik",
+            "Qiryat Ata",
+            "Kiriat Yam",
+            "Kriyat Mozkin",
+            "Misgav",
+            "Akko",
+            "Acre",
+            "Cesarea",
+            "MATAM",
+            "מת״ם",
+            "Yokne’am",
+            "Migdal HaEmek, ISR",
+            "קרית מוצקין",
+            "קריית ים",
+        ]:
+            self.assertTrue(
+                preferred_location(place, PROFILE["preferred_locations"]), place
+            )
+        for place in ["Sacramento", "Migdal HaSharon", "Tel Aviv"]:
+            self.assertFalse(preferred_location(place, PROFILE["preferred_locations"]))
+
+    def test_workload(self):
+        for body, grade in [
+            ("20% position", "Potential"),
+            ("40% משרה", "Potential"),
+            ("היקף משרה: 50%", "Potential"),
+            ("60% FTE", "Potential"),
+            ("משרה בהיקף 80%", "Review"),
+            ("100% משרה", "Excluded"),
+            ("80% position, 3 days/week", "Strong"),
+            ("50% position 5 days per week", "Excluded"),
+            ("40%-60% employment", "Potential"),
+            ("60–80% position", "Review"),
+            ("50% of full-time", "Potential"),
+            ("50% travel", "Review"),
+            ("50% position, 2 years remaining", "Excluded"),
+            ("משרה חלקית 50%, יתרת לימודים של שנה וחצי", "Borderline"),
+        ]:
+            self.assertEqual(rate(vacancy(body, "Analyst"))[0], grade, body)
+
+    def test_reminders(self):
+        from monitor import reminder
+
+        sent, state = [], {}
+        for date in ("2026-12-15", "2026-12-15", "2026-12-16"):
+            reminder(state, date, sent.append)
+        self.assertEqual(len(sent), 2)
+        self.assertIn("career.rafael.co.il/", sent[0])
+        self.assertIn("myworkdayjobs.com", sent[0])
