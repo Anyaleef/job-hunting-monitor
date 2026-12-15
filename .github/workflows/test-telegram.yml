@@ -1,0 +1,44 @@
+name: Test Telegram
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/test-telegram.yml']
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify private chat and send one test
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.error
+          token, chat = os.environ['TOKEN'].strip(), os.environ['CHAT'].strip()
+          if not token or not chat.isdecimal():
+              raise SystemExit('Check bot token and numeric private chat ID')
+          def call(method, **args):
+              try:
+                  req = urllib.request.Request('https://api.telegram.org/bot'+token+'/'+method,
+                      json.dumps(args).encode(), {'Content-Type':'application/json'})
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      data=json.load(response)
+                  if data.get('ok'):
+                      return data['result']
+              except urllib.error.HTTPError as exc:
+                  raise SystemExit(f'{method} failed with HTTP {exc.code}')
+              except Exception:
+                  pass
+              raise SystemExit(method+' failed')
+          if call('getMe')['username'].lower() != 'hunter_jobs_mybot':
+              raise SystemExit('Unexpected bot username')
+          if call('getChat', chat_id=chat)['type'] != 'private':
+              raise SystemExit('Expected a private chat')
+          result=call('sendMessage', chat_id=chat, text='Job Hunter Bot is connected. This is a one-time test of your job alerts.')
+          if str(result['chat']['id']) != chat:
+              raise SystemExit('Unexpected destination')
+          print('Telegram accepted the test from @hunter_jobs_mybot in the configured private chat.')
+          PY
