@@ -35,18 +35,26 @@ def rating(grade, why):
     return 5, "😶‍🌫️", "Manual review"
 
 
-def card(rank, emoji, kind, name, title, loc, why, url, previous=False):
-    heading = f"{emoji} <b>{rank}/5 · {kind} · {escape(name)} · {escape(loc)}</b>"
+def card(emoji, kind, name, title, loc, why, url, previous=False):
+    heading = f"{emoji} <b>{kind} · {escape(name)} · {escape(loc)}</b>"
     position = f'<a href="{escape(url)}">{escape(title)}</a>'
     notes = "".join("\n• " + escape(note) for note in why.split(" · ") if note)
     return heading + "\n" + position + ("" if previous else notes)
+
+
+def numbered(text, number):
+    return text.replace("<b>", f"<b>{number}. ", 1)
 
 
 def send_digest(pending, send, today, previous=False):
     header = (
         "🤖 <b>Previously Notified</b>"
         if previous
-        else f"😶‍🌫️ <b>Manual review · {len(pending)} new or updated positions</b>"
+        else (
+            "😶‍🌫️ <b>Manual review</b>"
+            if len(pending) == 1
+            else f"😶‍🌫️ <b>Manual review · {len(pending)} new or updated positions</b>"
+        )
     )
     batch = []
 
@@ -56,7 +64,9 @@ def send_digest(pending, send, today, previous=False):
             item["sent"] = True
             item["shown_date"] = today
 
-    for item, text in pending:
+    for index, (item, text) in enumerate(pending, 1):
+        if len(pending) > 1:
+            text = numbered(text, index)
         if (
             batch
             and sum(len(x.encode("utf-16-le")) + 4 for _, x in batch)
@@ -72,6 +82,7 @@ def send_digest(pending, send, today, previous=False):
 
 def deliver(pending, send, today, errors):
     review, previous = [], []
+    position = 0
     for rank, item, text in sorted(pending, key=lambda row: row[0]):
         if item.get("sent"):
             previous.append((item, text))
@@ -79,7 +90,8 @@ def deliver(pending, send, today, errors):
             review.append((item, text))
         else:
             try:
-                send(text)
+                position += 1
+                send(numbered(text, position))
                 item["sent"] = True
                 item["shown_date"] = today
             except Exception:

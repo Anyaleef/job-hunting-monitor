@@ -43,6 +43,6 @@ Employment percentages describe workload. With no explicit workdays, up to 60% c
 
 ## Telegram layout
 
-The fixed scale runs from 1 (best) to 5 (needs review). New alerts are sorted by tier. 🥰 1 is Strong, 😊 2 is Potential, 🧐 3 is Potential with a percentage, 🫪 4 is Borderline and 😶‍🌫️ 5 is Manual review. This affects presentation only. Tap the job title for its listing.
+Each scan numbers individual alerts consecutively from 1, best matches first. The order is 🥰 Strong, 😊 Potential, 🧐 Potential with a percentage and 🫪 Borderline. The 😶‍🌫️ Manual review and 🤖 Previously Notified sections each start their own list and omit numbers for a single position. Tap the job title for its listing.
 
 🤖 Previously Notified collects still-open, unchanged listings once per Israel calendar day. Only listings actually seen in the current scan qualify. Updated or reopened positions return to regular alerts. 🔴 indicates a workflow failure or incomplete scan.

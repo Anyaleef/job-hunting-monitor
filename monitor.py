@@ -87,7 +87,6 @@ def scan(sources, state, send=None):
                     count += 1
                 if send and item.get("shown_date") != today:
                     text = card(
-                        rank,
                         emoji,
                         kind,
                         name,

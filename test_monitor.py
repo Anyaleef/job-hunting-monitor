@@ -115,6 +115,8 @@ class TestMatch(unittest.TestCase):
             scan({"Tower": lambda: rows}, state, sent.append)
         self.assertEqual(len(sent), 1)
         self.assertIn("Manual review · 2", sent[0])
+        self.assertIn("<b>1. Manual review", sent[0])
+        self.assertIn("<b>2. Manual review", sent[0])
         for row in rows:
             self.assertIn(row["url"], sent[0])
 
@@ -245,7 +247,12 @@ class TestMatch(unittest.TestCase):
         for i, emoji in enumerate(["🥰", "😊", "🧐", "🫪", "😶‍🌫️"], 1):
             msg = sent[i - 1]
             self.assertTrue(msg.startswith(emoji))
-            self.assertIn(f"<b>{i}/5", msg)
+            self.assertNotIn("/5", msg)
+            if i < 5:
+                self.assertIn(f"<b>{i}. ", msg)
+            else:
+                self.assertNotIn("<b>1.", msg)
+                self.assertNotIn("1 new", msg)
             self.assertIn("• Related title", msg)
             self.assertIn("R&amp;D &lt;Ops&gt;", msg)
             self.assertIn("a=1&amp;b=2", msg)
@@ -272,3 +279,17 @@ class TestMatch(unittest.TestCase):
         warning = failure_message("Tower & test\nOne unchecked", "https://example.org/")
         self.assertTrue(warning.startswith("🔴 <b>"))
         self.assertIn("• Tower &amp; test\n• One unchecked", warning)
+
+    def test_sequential_without_strong(self):
+        rows = [
+            dict(vacancy(d, "Analyst"), id=str(i))
+            for i, d in enumerate(
+                ["3 days a week, 18 months remaining", "part-time", "part-time"]
+            )
+        ]
+        sent = []
+        scan({"Tower": lambda: rows}, {}, sent.append)
+        self.assertEqual(
+            [x.split(" · ")[0] for x in sent],
+            ["😊 <b>1. Potential", "😊 <b>2. Potential", "🫪 <b>3. Borderline"],
+        )
