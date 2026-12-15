@@ -1,6 +1,6 @@
 # Job Hunting Monitor
 
-Personal daily scan of Israeli vacancies at Tower Semiconductor, Flex and Rafael. The latter two connectors are experimental. Check the [latest Actions run](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/daily.yml) for coverage and results. A red run can still have useful results. An empty or failed source never closes existing jobs.
+Personal daily scan of Israeli vacancies at Tower Semiconductor and Flex. Flex is experimental. [Rafael](https://career.rafael.co.il/) denied access from GitHub and is paused. Check the [latest Actions run](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/daily.yml) for coverage and results. A red run can still have useful results. An empty or failed source never closes existing jobs.
 
 ## How to read the report
 
@@ -24,4 +24,4 @@ For a local check use Python 3.12 and curl in a clean checkout without Telegram 
     python -m unittest
     python monitor.py
 
-Read report.md locally. The monitor exits nonzero for incomplete scans. Rafael depends on the rendered listing page and may only capture a subset. Flex depends on Workday public search. Verify coverage against the official sites before relying on these connectors.
+Read report.md locally. The monitor exits nonzero for incomplete scans. Rafael remains disabled in SOURCES. Flex depends on Workday public search. Verify coverage against the official sites before relying on these connectors.

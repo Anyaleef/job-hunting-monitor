@@ -27,7 +27,10 @@ def notify(message):
 
 def scan(sources, state, send=None):
     today = datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()
-    summary = ["# Job monitor · " + today]
+    summary = [
+        "# Job monitor · " + today,
+        "- [Rafael](https://career.rafael.co.il/) · paused after site denied GitHub access. Check manually.",
+    ]
     errors = []
     groups = {k: [] for k in ["Strong", "Potential", "Borderline", "Review"]}
     for name, reader in sources.items():

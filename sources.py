@@ -67,7 +67,6 @@ def listings(page, selector, name):
             name,
             "listing page unavailable",
             page.title()[:90],
-            " ".join(page.locator("body").inner_text(timeout=3000).split())[:280],
         )
         raise
 
@@ -80,10 +79,11 @@ def flex():
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page()
-        page.goto(base, wait_until="domcontentloaded")
+        page.goto(base, wait_until="commit")
         links = {}
         for _ in range(40):
             listings(page, 'a[href*="/job/"]', "Flex")
+            page.wait_for_timeout(1000)
             old = len(links)
             for a in soup(page.content()).select('a[href*="/job/"]'):
                 path = urlsplit(urljoin(base, a["href"]))
@@ -100,20 +100,56 @@ def flex():
             page.wait_for_timeout(2000)
         else:
             raise ValueError("Incomplete list")
+        print("Flex index size", len(links))
+        failures = 0
         for path, title in links.items():
             url = root + path
-            page.goto(url, wait_until="domcontentloaded")
-            desc = page.locator(
-                '[data-automation-id="jobPostingDescription"]'
-            ).first.inner_text(timeout=15000)
-            location = page.locator(
-                '[data-automation-id="locations"]'
-            ).first.inner_text(timeout=5000)
-            hours = page.locator('[data-automation-id="time"]').all_inner_texts()
-            yield job(
-                path.split("_")[-1], title, location, url, " ".join(hours + [desc])
-            )
+            try:
+                time.sleep(1)
+                page.goto(url, wait_until="domcontentloaded", timeout=25000)
+                page.wait_for_selector(
+                    'script[type="application/ld+json"],[data-automation-id="jobPostingDescription"],[data-automation-id="jobPostingPage"]',
+                    state="attached",
+                    timeout=12000,
+                )
+                d = soup(page.content())
+                info = {}
+                for tag in d.select('script[type="application/ld+json"]'):
+                    try:
+                        data = json.loads(tag.get_text())
+                    except ValueError:
+                        continue
+                    if isinstance(data, dict) and data.get("@type") == "JobPosting":
+                        info = data
+                if info.get("description"):
+                    desc = soup(info["description"]).get_text(" ", strip=True)
+                    hours = str(info.get("employmentType", "")).replace("_", " ")
+                    location = json.dumps(
+                        info.get("jobLocation", {}), ensure_ascii=False
+                    )
+                    location = ", ".join(
+                        re.findall(r'"addressLocality": "([^"]+)"', location)
+                    ) or path.split("/")[-2].replace("-", " ")
+                else:
+                    page.wait_for_timeout(1400)
+                    desc = page.locator("body").inner_text(timeout=4000)
+                    if not re.search(
+                        r"job summary|job description|תיאור המשרה|what a typical|job category",
+                        desc,
+                        re.I,
+                    ):
+                        raise ValueError("Job content unavailable")
+                    location = path.split("/")[-2].replace("-", " ")
+                    hours = ""
+                yield job(path.split("_")[-1], title, location, url, hours + " " + desc)
+            except Exception as exc:
+                print("Flex detail unavailable", type(exc).__name__, page.title()[:80])
+                failures += 1
+                if failures >= 2:
+                    break
         browser.close()
+        if failures:
+            raise ValueError("Incomplete job details")
 
 
 def rafael():
@@ -125,7 +161,7 @@ def rafael():
             executable_path=__import__("os").getenv("CHROMIUM_PATH")
         )
         page = browser.new_page()
-        page.goto(base, wait_until="domcontentloaded")
+        page.goto(base, wait_until="commit")
         page.wait_for_timeout(2500)
         index = page.get_by_role(
             "link", name=re.compile("כל המשרות|חיפוש משרות|למשרות הפתוחות")
@@ -178,4 +214,7 @@ def rafael():
         browser.close()
 
 
-SOURCES = {"Tower": tower, "Flex": flex, "Rafael": rafael}
+SOURCES = {
+    "Tower": tower,
+    "Flex": flex,
+}
