@@ -67,7 +67,26 @@ class CoverageTests(TestCase):
                 ],
             )
         )
-        self.assertIn("Industrial Engineering", next(amazon())["description"])
+        from match import rate
+
+        payload = json.loads(read.return_value)
+        row = payload["jobs"][0]
+        row.update(
+            title="Software Automation Student",
+            preferred_qualifications="BSc in Computer Science",
+            description="2-3 work days per week. " * 3,
+        )
+        read.return_value = json.dumps(payload)
+        job = next(amazon())
+        self.assertIn("Industrial Engineering", job["description"])
+        self.assertNotIn("Computer Science", job["degree_text"])
+        self.assertEqual(rate(job)[0], "Strong")
+        row.update(
+            basic_qualifications="BSc student of Computer Science / Computer Engineering / SW Engineering (with at least 3 semesters left before graduation).",
+            preferred_qualifications="Industrial Engineering",
+        )
+        read.return_value = json.dumps(payload)
+        self.assertEqual(rate(next(amazon()))[0], "Excluded")
 
     @patch("collectors.time.sleep")
     def test_partial_results(self, _):

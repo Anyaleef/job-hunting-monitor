@@ -14,6 +14,57 @@ def vacancy(description, title="Unexpected field"):
 
 
 class TestMatch(unittest.TestCase):
+    def test_specific_degree_is_a_gate(self):
+        for requirement in [
+            "BSc student of Computer Science / Computer Engineering / SW Engineering (with at least 3 semesters left before graduation).",
+            "B.Sc. in Computer Science or a related field.",
+            "Bachelor’s degree in Electrical Engineering or Physics.",
+            "BSc in Architecture.",
+            "B.S. in Biology. Collaborate with Industrial Engineering.",
+            "סטודנט/ית להנדסת חשמל או למדעי המחשב",
+            "תואר ראשון בהנדסת מכונות - חובה",
+            "BSc in CS or EE",
+        ]:
+            with self.subTest(requirement=requirement):
+                row = vacancy(
+                    requirement + " 2-3 work days per week",
+                    "Software Automation Student",
+                )
+                self.assertEqual(
+                    rate(row),
+                    (
+                        "Excluded",
+                        "Required degree does not include Industrial Engineering",
+                    ),
+                )
+                sent = []
+                state = {"A": {"42": {"hash": "previous", "sent": True}}}
+                report, errors = scan({"A": lambda: [row]}, state, sent.append)
+                self.assertFalse(errors)
+                self.assertFalse(sent)
+                self.assertNotIn(row["url"], report)
+
+    def test_accepted_or_general_degree(self):
+        for requirement in [
+            "BSc in Computer Science, Electrical Engineering or Industrial Engineering.",
+            "B.Sc. in Engineering.",
+            "Bachelor's degree in a quantitative field.",
+            "BSc student in their third year.",
+            "BSc in Engineering or a related field.",
+            "BSc in Computer Science preferred.",
+            "BSc in CS / IE&M.",
+            "BSc in Industrial Engineering and Management.",
+            "סטודנט לתואר ראשון בהנדסת חשמל או הנדסת תעשייה וניהול",
+            "תואר ראשון בהנדסה",
+            "BSc required.",
+            "Experience with software engineering.",
+        ]:
+            with self.subTest(requirement=requirement):
+                self.assertNotEqual(
+                    rate(vacancy(requirement + " 2 days per week", "Automation"))[0],
+                    "Excluded",
+                )
+
     def test_examples(self):
         for text, grade in [
             ("2 days a week", "Strong"),

@@ -84,7 +84,14 @@ def scan(sources, state, send=None):
                         failed.append(dict(j, failed=type(exc).__name__))
                         continue
                 fingerprint = hashlib.sha256(
-                    json.dumps([j, grade, why], sort_keys=True).encode()
+                    json.dumps(
+                        [
+                            {k: v for k, v in j.items() if k != "degree_text"},
+                            grade,
+                            why,
+                        ],
+                        sort_keys=True,
+                    ).encode()
                 ).hexdigest()
                 old = records.get(key, {})
                 changed = old.get("hash") != fingerprint or old.get("miss", 0) >= 2

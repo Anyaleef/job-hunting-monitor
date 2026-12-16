@@ -111,6 +111,87 @@ def workload(t):
     return None
 
 
+# Check the degree clause itself. A team name elsewhere in the ad is not a major.
+BACHELOR = (
+    r"\b(?:b\.?\s*sc?\b\.?|bachelor(?:['’]?s)?(?: of science)?(?: degree)?)"
+    r"|תואר ראשון"
+)
+MAJOR = (
+    r"(?:computer science|[a-z]+ engineering|cs|ee|ece|math(?:ematics)?|physics|"
+    r"economics|business administration|data science|information systems|biology|chemistry)\b"
+    r"|מדעי המחשב|הנדסת\s+\S+|משפטים|כלכלה|מנהל עסקים|פיזיקה|מתמטיקה|מערכות מידע"
+)
+GENERAL = (
+    r"(?:any |a |an )?(?:(?:technical|quantitative|scientific|relevant|related|engineering|"
+    r"stem|similar|equivalent|other|any|academic|science|technology|mathematical)\s*)+"
+    r"(?:fields?|disciplines?|subjects?|majors?|degrees?|programs?)?"
+    r"|(?:any |all )?(?:fields?|disciplines?|majors?)"
+    r"|הנדסה|מדעים|כל תחום|תחום (?:רלוונטי|טכנולוגי|כמותי|הנדסי|מדעי)"
+)
+IE_MAJOR = rf"(?:{IE}|\bie(?:\s*&\s*m)?\b|industrial (?:and|&) (?:management|systems) engineering|industrial management engineering|\biem\b)"
+DEGREE_START = re.compile(
+    rf"(?:{BACHELOR})(?:\s+(?:students?|candidate|degree|studies|program))*"
+    r"\s*(?:(?:in|of|for|majoring in)\b\s*|[:–-]\s*|ב(?:תחום )?)?"
+    r"|\bstudents? (?:of|in)\s+|סטודנט(?:/ית|\.ית|ית|ים)?\s+[לב](?:תואר ראשון ב)?"
+)
+END_MAJOR = re.compile(
+    r"[.;!?•\n|]|\s+[-–—]\s+|\s+\((?=with|at least|\d|minimum)|\s+(?:with|who|from|at least|is |are |and have|"
+    r"required|mandatory|must|experience|ability|knowledge|proficiency|currently|"
+    r"יתר[הת]|חובה|ניסיון|יכולת|זמינות|עם )\b|\s+\d|\s+(?:working|studying|pursuing|available|to join|looking for)\b"
+)
+
+
+def incompatible_degree(description):
+    text = re.sub(r"[ \t]+", " ", description.lower().replace("\xa0", " "))
+    text = re.sub(r"\b(?:b\.?\s*sc?\.?)(?=\s|/|$)", "bsc", text)
+    # Normalize a field preceding the degree or student label.
+    text = re.sub(rf"({IE_MAJOR}|{MAJOR})\s+(?:bsc|students?)\b", r"bsc in \1", text)
+    restricted = False
+    for marker in DEGREE_START.finditer(text):
+        tail = text[marker.end() : marker.end() + 250].strip()
+        clause = END_MAJOR.split(tail, 1)[0].strip(" ,:/-()")
+        if not clause:
+            continue
+        if re.search(IE_MAJOR, clause) or re.search(
+            r"\bindustrial\s*(?:,|/|or |and ).*engineering", clause
+        ):
+            return False
+        if re.search(
+            r"\b(?:preferred|optional|advantage|a plus)\b|יתרון",
+            re.split(r"[.;!?•\n]", tail[: len(clause) + 14], 1)[0],
+        ) or re.search(
+            r"(?:preferred(?: qualifications)?|optional|יתרון)\s*[:–-]?\s*$",
+            text[max(0, marker.start() - 32) : marker.start()],
+        ):
+            continue
+        if re.search(
+            r"\b(?:or (?:any )?engineering|any (?:field|discipline|major))\b|או כל תחום",
+            clause,
+        ):
+            return False
+        alternatives = re.split(r"\s*(?:,|/|\bor\b|\band\b| או )\s*", clause)
+        if all(re.fullmatch(GENERAL, part) for part in alternatives if part):
+            continue
+        if re.match(
+            r"(?:their |your |the |a |an )?(?:first|second|third|fourth|final|last|penultimate|[1-9]\w*) (?:year|semester)|שנה |סמסטר |שלב |שנים ",
+            clause,
+        ):
+            continue
+        # A named major after "in/of" can be any discipline, including uncommon ones.
+        # A bare degree followed by other job text needs stronger evidence.
+        explicit = re.search(r"(?:\b(?:in|of)\s+|ב|:\s*)$", marker.group())
+        if re.match(MAJOR, clause) or (
+            explicit
+            and not marker.group().startswith("student")
+            and not re.match(
+                r"(?:a |an )?(?:recognized |accredited )?(?:university|college|institution)|אוניברסיט|מוסד",
+                clause,
+            )
+        ):
+            restricted = True
+    return restricted
+
+
 def needs_review_alert(text, reasons):
     """Keep uncertain roles visible in the report, reserve alerts for plausible schedules."""
     if (
@@ -144,6 +225,10 @@ def rate(job, p=PROFILE):
 
     if not (ie or related):
         return ("Excluded", "No field match")
+    if incompatible_degree(
+        job.get("degree_text") or job["description"]
+    ) or incompatible_degree(title):
+        return ("Excluded", "Required degree does not include Industrial Engineering")
     pt = re.search(
         r"\bpart[ -]?time\b|משרה חלקית|חצי משרה|משרה בהיקף חלקי|משרה מלאה או חלקית|full[ -]?(?:or|/) ?part[ -]?time",
         t,

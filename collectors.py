@@ -151,13 +151,18 @@ def amazon():
                 "preferred_qualifications",
             ]
         )
-        yield listing(
+        job = listing(
             key,
             r["title"],
             r["location"],
             "https://www.amazon.jobs" + r["job_path"],
             body,
         )
+        # Keep optional qualifications out of the degree gate.
+        job["degree_text"] = "\n".join(
+            clean(r.get(k)) for k in ("description", "basic_qualifications")
+        )
+        yield job
 
 
 def eightfold(name):
