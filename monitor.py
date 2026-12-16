@@ -205,6 +205,7 @@ def reminder(state, today, send):
 
 
 if __name__ == "__main__":
+    # Clearing the Telegram chat does not clear the job history stored here.
     db = Path("state.json")
     state = json.loads(db.read_text(encoding="utf8")) if db.exists() else {}
     configured = all(os.getenv(s) for s in ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"])
