@@ -281,7 +281,7 @@ class TestMatch(unittest.TestCase):
         sent = []
         reminder({}, "2026-12-20", sent.append)
         self.assertTrue(sent[0].startswith("<b>👀 Weekly job check reminder</b>"))
-        self.assertEqual(sent[0].count("• "), 2)
+        self.assertGreaterEqual(sent[0].count("• "), 2)
         warning = failure_message("Tower & test\nOne unchecked", "https://example.org/")
         self.assertTrue(warning.startswith("🔴 <b>"))
         self.assertIn("• Tower &amp; test\n• One unchecked", warning)

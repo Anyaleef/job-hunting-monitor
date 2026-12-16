@@ -3,17 +3,45 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from match import rate
-from sources import SOURCES, PAGES
+from sources import SOURCES, PAGES, MANUAL
+from concurrent.futures import ThreadPoolExecutor
 
 
 from alerts import notify, rating, card, deliver
+
+
+def collect(sources):
+    """Parallel requests across employers, sequential requests within each new source."""
+
+    def snapshot(reader):
+        rows = []
+        try:
+            for row in reader():
+                rows.append(row)
+        except Exception as exc:
+            return rows, exc
+        return rows, None
+
+    def replay(future):
+        rows, error = future.result()
+        yield from rows
+        if error is not None:
+            raise error
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {
+            name: pool.submit(snapshot, reader) for name, reader in sources.items()
+        }
+        return {name: lambda task=f: replay(task) for name, f in futures.items()}
 
 
 def scan(sources, state, send=None):
     today = datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()
     summary = [
         "# Job monitor · " + today,
-        f"- Check manually · [Flex Israel]({PAGES['Flex']}) · [Rafael](https://career.rafael.co.il/)",
+        f"Daily sources · {len(sources)} · Sunday links · {len(MANUAL)}",
+        " · ".join(f"[{name}]({PAGES[name]})" for name in MANUAL),
+        "",
     ]
     errors = []
     pending = []
@@ -99,7 +127,7 @@ def scan(sources, state, send=None):
                     pending.append((rank, item, text))
             if failed:
                 continue
-            if not seen:
+            if not seen and name != "SAP":
                 raise ValueError("Empty index")
             if len(seen) < sum(x["miss"] == 0 for x in records.values()) * 0.5:
                 raise ValueError("Unexpected drop")
@@ -137,11 +165,16 @@ def reminder(state, today, send):
     if date.fromisoformat(today).weekday() != 6 or state.get("_reminder_date") == today:
         return
     flex = html.escape(PAGES["Flex"])
-    rafael = "https://career.rafael.co.il/"
+    rafael = PAGES["Rafael"]
+    extra = "".join(
+        f'\n• <a href="{html.escape(PAGES[n])}">{html.escape(n)}</a>'
+        for n in MANUAL
+        if n not in ("Flex", "Rafael")
+    )
     send(
         "<b>👀 Weekly job check reminder</b>\n\n"
         f'• Flex · Israel openings\n<a href="{flex}">{flex}</a>\n\n'
-        f'• Rafael · Careers\n<a href="{rafael}">{rafael}</a>'
+        f'• Rafael · Careers\n<a href="{rafael}">{rafael}</a>\n' + extra
     )
     state["_reminder_date"] = today
 
@@ -160,7 +193,7 @@ if __name__ == "__main__":
             )
         except Exception:
             reminder_failed = True
-    report, errors = scan(SOURCES, state, notify if configured else None)
+    report, errors = scan(collect(SOURCES), state, notify if configured else None)
     if reminder_failed:
         errors.append("Telegram weekly reminder failed")
         report += "\nTelegram weekly reminder failed.\n"

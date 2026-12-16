@@ -1,0 +1,333 @@
+"""Public listings from employer career sites. Fail closed on broken pagination."""
+
+import json, re, time, subprocess
+from urllib.parse import urljoin, urlsplit
+from concurrent.futures import ThreadPoolExecutor
+from bs4 import BeautifulSoup
+from employers import PAGES, endpoint, EIGHT
+
+
+def read(url):
+    raw = subprocess.check_output(
+        ["curl", "-fsSL", "--max-time", "25", "--proto", "=https", url]
+    )
+    return raw.decode("utf8")
+
+
+def doc(s):
+    return BeautifulSoup(s, "html.parser")
+
+
+def plain(d):
+    return " ".join(d.get_text(" ", strip=True).split())
+
+
+def clean(s):
+    return plain(doc(s or ""))
+
+
+def listing(key, title, location, url, description):
+    if (
+        not key
+        or not title
+        or not location
+        or len(description) < 60
+        or urlsplit(url).scheme != "https"
+    ):
+        raise ValueError("Missing vacancy fields")
+    return dict(
+        id=str(key),
+        title=title.strip(),
+        location=location,
+        url=url,
+        description=" ".join(description.split()),
+    )
+
+
+def details(rows, fetch):
+    """Isolate failures, bound traffic and stop on repeated access errors."""
+    errors = 0
+    for key, title, location, url in rows:
+        try:
+            if errors >= 3:
+                raise RuntimeError("Details unavailable")
+            time.sleep(0.7)
+            body = fetch(key, url)
+            result = listing(key, title, location, url, body)
+            errors = 0
+        except Exception as e:
+            errors += 1
+            result = dict(id=str(key), title=title, url=url, failed=type(e).__name__)
+        yield result
+
+
+def paginated(fetch):
+    rows = {}
+    total = None
+    for _ in range(60):
+        count, page = fetch(len(rows))
+        if total is None:
+            total = int(count)
+        old = len(rows)
+        rows.update((r[0], r) for r in page)
+        if len(rows) == total:
+            return list(rows.values())
+        if len(rows) <= old or len(rows) > total:
+            break
+        time.sleep(0.5)
+    raise ValueError("Incomplete results")
+
+
+def parallel_details(rows, fetch):
+    # Limit these two large, independent catalogs to two requests each.
+    with ThreadPoolExecutor(2) as pool:
+        streams = [pool.submit(list, details(rows[i::2], fetch)) for i in range(2)]
+        for stream in streams:
+            yield from stream.result()
+
+
+def mobileye():
+    base = PAGES["Mobileye"]
+    d = doc(read(base))
+    rows = d.select(".jobItem")
+    count = re.search(r"(\d+) open positions", plain(d), re.I)
+    if not rows or (count and int(count[1]) != len(rows)):
+        raise ValueError("Incomplete index")
+    for r in rows:
+        loc = plain(r.select_one(".tagItem"))
+        if loc not in {
+            "Haifa",
+            "Tel-Aviv",
+            "Tel Aviv",
+            "Jerusalem",
+            "Ramat Gan",
+            "Herzliya",
+            "Petah Tikva",
+            "Yokneam",
+            "Israel",
+        }:
+            continue
+        href = r.select_one('a[href^="/jobs/"]')["href"]
+        yield listing(
+            href.split("/")[-1],
+            plain(r.select_one(".jobTitle")),
+            loc,
+            urljoin(base, href),
+            plain(r),
+        )
+
+
+def iec():
+    for r in doc(read(PAGES["Israel Electric Corporation"])).select(".job_item"):
+        text = plain(r.select_one(".job_item_main_part_title"))
+        m = re.search(r"\d{4,}", text)
+        key = m[0]
+        place = plain(r.select_one(".career_location")).removeprefix("מיקום").strip()
+        yield listing(
+            key,
+            text[m.end() :].strip(),
+            place,
+            "https://careers.iec.co.il/order/" + key + "/",
+            plain(r),
+        )
+
+
+def amazon():
+    def fetch(offset):
+        d = json.loads(
+            read(endpoint("Amazon")[0].replace("offset=0", "offset=" + str(offset)))
+        )
+        return d["hits"], [(r["id"], r) for r in d["jobs"]]
+
+    for key, r in paginated(fetch):
+        if r["country_code"] != "ISR":
+            raise ValueError("Wrong market")
+        body = " ".join(
+            clean(r.get(k))
+            for k in [
+                "job_schedule_type",
+                "description",
+                "basic_qualifications",
+                "preferred_qualifications",
+            ]
+        )
+        yield listing(
+            key,
+            r["title"],
+            r["location"],
+            "https://www.amazon.jobs" + r["job_path"],
+            body,
+        )
+
+
+def eightfold(name):
+    root = "https://" + EIGHT[name]
+    search = endpoint(name)[0]
+
+    def fetch(offset):
+        d = json.loads(read(search.replace("start=0", "start=" + str(offset))))["data"]
+        return d["count"], [(r["id"], r) for r in d["positions"]]
+
+    rows = []
+    for key, r in paginated(fetch):
+        loc = ", ".join(r["locations"])
+        if not re.search(r"\bIsrael\b|\bIL\b", loc, re.I):
+            continue
+        rows.append((key, r["name"], loc, root + "/careers/job/" + str(key)))
+
+    def detail(key, url):
+        data = json.loads(
+            read(
+                root
+                + "/api/pcsx/position_details?position_id="
+                + str(key)
+                + "&"
+                + search.split("?")[1].split("&")[0]
+            )
+        )["data"]
+        if str(data["id"]) != str(key):
+            raise ValueError("Mismatched ID")
+        return clean(data["jobDescription"])
+
+    yield from details(rows, detail)
+
+
+def google():
+    base = PAGES["Google"]
+
+    def fetch(offset):
+        d = doc(read(base + "&page=" + str(offset // 20 + 1)))
+        total = int(re.search(r"(\d+) jobs matched", plain(d))[1])
+        rows = []
+        for a in d.select('a[href^="jobs/results/"]'):
+            r = a.find_parent("li")
+            key = a["href"].split("/")[2].split("-")[0]
+            place = " ".join(plain(x) for x in r.select(".r0wTof"))
+            if "Israel" not in place:
+                raise ValueError("Check country")
+            rows.append(
+                (
+                    key,
+                    plain(r.h3),
+                    place,
+                    "https://www.google.com/about/careers/applications/"
+                    + a["href"].split("?")[0],
+                )
+            )
+        return total, rows
+
+    def detail(key, url):
+        body = plain(doc(read(url)).main)
+        if "qualifications" not in body.lower():
+            raise ValueError("No qualifications")
+        return body
+
+    yield from parallel_details(paginated(fetch), detail)
+
+
+def apple_data(url):
+    page = doc(read(url))
+    s = next(
+        a.text for a in page.select("script") if "__staticRouterHydrationData" in a.text
+    )
+    return json.loads(json.JSONDecoder().raw_decode(s.split("JSON.parse(")[1])[0])[
+        "loaderData"
+    ]
+
+
+def apple():
+    summaries = {}
+
+    def fetch(offset):
+        data = apple_data(PAGES["Apple"] + "&page=" + str(offset // 20 + 1))["search"]
+        rows = []
+        for r in data["searchResults"]:
+            place = ", ".join(
+                x["name"] for x in r["locations"] if x["countryName"] == "Israel"
+            )
+            if not place:
+                raise ValueError("Check country")
+            summaries[r["id"]] = r
+            rows.append(
+                (
+                    r["id"],
+                    r["postingTitle"],
+                    place,
+                    "https://jobs.apple.com/en-il/details/"
+                    + r["id"]
+                    + "/"
+                    + r["transformedPostingTitle"],
+                )
+            )
+        return data["totalRecords"], rows
+
+    def detail(key, url):
+        r = summaries[key]
+        hours = float(r.get("standardWeeklyHours") or 0)
+        if hours >= 40 and not re.search(
+            r"part[ -]?time|student|\bintern",
+            r["postingTitle"] + " " + (r.get("jobSummary") or ""),
+            re.I,
+        ):
+            return (
+                f"Full time. Apple lists {hours:g} weekly hours. "
+                + (r.get("jobSummary") or "")
+                + " This schedule exceeds the part-time profile."
+            )
+        data = apple_data(url)["jobDetails"]["jobsData"]
+        if data["jobNumber"] != key:
+            raise ValueError("Job ID mismatch")
+        schedule = "Part-time " if 0 < hours <= 24 else ""
+        return schedule + " ".join(
+            str(data.get(k) or "")
+            for k in (
+                "jobSummary",
+                "description",
+                "minimumQualifications",
+                "preferredQualifications",
+                "employmentType",
+            )
+        )
+
+    yield from parallel_details(paginated(fetch), detail)
+
+
+def successfactors(name):
+    base = PAGES[name]
+
+    def fetch(offset):
+        d = doc(read(base + ("&" if "?" in base else "?") + "startrow=" + str(offset)))
+        text = plain(d)
+        if "There are currently no open positions matching" in text:
+            return 0, []
+        count = int(
+            re.search(r"Results [\d,]+ . [\d,]+ of ([\d,]+)", text)[1].replace(",", "")
+        )
+        rows = []
+        for r in d.select("tr.data-row"):
+            a = r.select_one("a.jobTitle-link")
+            place = plain(r.select_one(".jobLocation"))
+            rows.append(
+                (
+                    a["href"].strip("/").split("/")[-1],
+                    plain(a),
+                    place,
+                    urljoin(base, a["href"]),
+                )
+            )
+        return count, rows
+
+    yield from details(
+        paginated(fetch), lambda k, u: plain(doc(read(u)).select_one(".jobdescription"))
+    )
+
+
+CANDIDATES = {
+    "Amazon": amazon,
+    "Mobileye": mobileye,
+    "Israel Electric Corporation": iec,
+    "Google": google,
+    "Apple": apple,
+    **{n: lambda n=n: eightfold(n) for n in EIGHT},
+    **{n: lambda n=n: successfactors(n) for n in ["SAP", "ADAMA"]},
+}

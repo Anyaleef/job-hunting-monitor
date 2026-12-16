@@ -1,9 +1,14 @@
-import json, os, urllib.request
+import json, os, urllib.request, time
 from pathlib import Path
 from html import escape
 
+_last_send = 0.0
+
 
 def notify(message):
+    global _last_send
+    time.sleep(max(0, 1.1 - (time.monotonic() - _last_send)))
+    _last_send = time.monotonic()
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     payload = json.dumps(
         dict(

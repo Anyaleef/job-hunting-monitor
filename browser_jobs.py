@@ -1,0 +1,163 @@
+"""Render official public job pages when listings require JavaScript."""
+
+import re
+from urllib.parse import urlsplit, parse_qs
+from playwright.sync_api import sync_playwright
+from employers import PAGES
+from collectors import details
+
+
+def rendered(name):
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page()
+        page.set_default_timeout(12000)
+        page.goto(PAGES[name], wait_until="domcontentloaded", timeout=30000)
+        selector = {
+            "IBM": 'a[href*="JobDetail"]',
+            "Wix": 'a[href*="/position/"]',
+            "monday.com": 'a[href*="/careers/"]',
+        }[name]
+        links = page.locator(selector)
+        links.first.wait_for(state="attached")
+        page.wait_for_timeout(3200)
+        rows = {}
+        for page_no in range(1, 46):
+            idx = links.evaluate_all("nodes=>nodes.map(n=>[n.href,n.innerText])")
+            for url, text in idx:
+                path = urlsplit(url)
+                if path.hostname not in {
+                    "careers.ibm.com",
+                    "careers.wix.com",
+                    "monday.com",
+                }:
+                    continue
+                lines = [s.strip() for s in text.splitlines() if s.strip()]
+                if name == "IBM":
+                    k = parse_qs(path.query)["jobId"][0]
+                    if not re.search("Israel|, IL", text):
+                        raise ValueError("Wrong market")
+                    title, loc = lines[1], lines[-1]
+                elif name == "Wix":
+                    k = path.path.split("/")[-1]
+                    title, loc = lines[0] if lines else "", "Tel Aviv"
+                else:
+                    if not re.fullmatch(
+                        r"/careers/[\da-f-]{36}/?", path.path
+                    ) or not re.search("Israel|, IL", text):
+                        continue
+                    k = path.path.split("/")[2]
+                    title, loc = lines[0], lines[-1]
+                rows[k] = (k, title, loc, url)
+            if name == "IBM":
+                btn = page.get_by_role(
+                    "button", name=re.compile("^Next page|^Load more", re.I)
+                ).first
+            elif name == "Wix":
+                btn = page.get_by_text("Load More Positions", exact=True).first
+            else:
+                btn = page.locator(
+                    f'a.pagination-link[aria-label="Page {page_no+1}"]'
+                ).first
+            if not btn.is_visible() or not btn.is_enabled():
+                break
+            btn.click()
+            page.wait_for_timeout(1700)
+            if links.evaluate_all("nodes=>nodes.map(n=>[n.href,n.innerText])") == idx:
+                raise ValueError("Pagination stalled")
+        else:
+            raise ValueError("Too many pages")
+        print("Listing count", name, len(rows), flush=True)
+        if not rows:
+            raise ValueError("No verified links")
+        if name != "IBM":
+            pattern = (
+                r"Showing (\d+) positions"
+                if name == "Wix"
+                else r"Tel-Aviv, IL\s*(\d+) positions"
+            )
+            m = re.search(pattern, page.locator("body").inner_text())
+            if m and int(m[1]) != len(rows):
+                raise ValueError("Listing count mismatch")
+
+        def body(key, url):
+            page.goto(url, wait_until="domcontentloaded", timeout=25000)
+            page.get_by_text(
+                re.compile(
+                    "qualification|requirements|proficien|experience|responsibilit",
+                    re.I,
+                )
+            ).first.wait_for(state="attached")
+            return page.locator("body").inner_text()
+
+        if name == "Wix":
+            for k, title, loc, url in rows.values():
+                desc = body(k, url)
+                title = page.locator("h1").first.inner_text()
+                if not title or len(desc) < 150:
+                    raise ValueError("Missing posting")
+                yield dict(id=k, title=title, location=loc, url=url, description=desc)
+        else:
+            yield from details(rows.values(), body)
+        browser.close()
+
+
+def elbit():
+    """Read the public job cards delivered by the Elbit careers page."""
+    from collectors import clean, listing
+    from html import unescape
+
+    jobs = []
+
+    def receive(response):
+        host = urlsplit(response.url).hostname or ""
+        if not (
+            host == "elbitsystemscareer.com" or host.endswith(".elbitsystemscareer.com")
+        ) or "json" not in response.headers.get("content-type", ""):
+            return
+        try:
+            data = response.json()
+        except Exception:
+            return
+        groups = data.values() if isinstance(data, dict) else [data]
+        for rows in groups:
+            if (
+                isinstance(rows, list)
+                and rows
+                and isinstance(rows[0], dict)
+                and {"jobId", "jobTitle", "requirements", "description"}
+                <= rows[0].keys()
+            ):
+                jobs.extend(rows)
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page()
+        page.on("response", receive)
+        page.goto(PAGES["Elbit Systems"], wait_until="commit")
+        page.get_by_text(re.compile("זיהוי דרישה")).first.wait_for(timeout=25000)
+        page.wait_for_timeout(1100)
+        total = int(
+            re.search(r"מתוך\s+([\d,]+)\s+משרות", page.locator("body").inner_text())[
+                1
+            ].replace(",", "")
+        )
+        browser.close()
+    unique = {str(j["jobId"]): j for j in jobs}
+    if len(unique) != total:
+        raise ValueError("Elbit listing count mismatch")
+    for key, r in unique.items():
+        if not key.isdecimal():
+            raise ValueError("Invalid job ID")
+        loc = r["locationAddress"] or r["area"] or "Israel"
+        desc = " ".join(
+            clean(unescape(str(r.get(k) or "")))
+            for k in ("employmentType", "description", "requirements", "skills")
+        )
+        url = "https://elbitsystemscareer.com/job/?jid=" + key
+        try:
+            yield listing(key, unescape(r["jobTitle"]), str(loc), url, desc)
+        except ValueError:
+            yield dict(
+                id=key, url=url, title=r["jobTitle"], failed="Missing description"
+            )
