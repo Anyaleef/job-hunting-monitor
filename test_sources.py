@@ -82,3 +82,33 @@ class CoverageTests(TestCase):
         report, errors = scan(collect({"employer": reader}), state)
         self.assertIn("1", state["employer"])
         self.assertTrue(errors)
+
+    def test_elbit_missing_fields(self):
+        from browser_jobs import elbit_job
+
+        vacancy = elbit_job(
+            "19660",
+            dict(
+                jobTitle="Student",
+                area="North",
+                description="&lt;p&gt;Industrial Engineering&lt;/p&gt;" * 5,
+            ),
+        )
+        self.assertEqual(vacancy["location"], "North")
+        self.assertIn("jid=19660", vacancy["url"])
+        self.assertNotIn("<p>", vacancy["description"])
+        self.assertIn("failed", elbit_job("1", {}))
+
+    def test_structured_hours_override_incidental_wording(self):
+        from match import rate
+
+        row = dict(
+            title="Product Engineer",
+            location="Haifa",
+            description="Full time. Part-time benefits vary.",
+            weekly_hours=42,
+        )
+        self.assertEqual(rate(row)[0], "Excluded")
+        row.update(weekly_hours=20, description="Student position")
+        self.assertEqual(rate(row)[0], "Potential")
+        self.assertIn("20 weekly hours", rate(row)[1])

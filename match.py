@@ -112,6 +112,9 @@ def workload(t):
 
 
 def rate(job, p=PROFILE):
+    hours = job.get("weekly_hours", 0)
+    if hours >= 40:
+        return ("Excluded", "Full-time weekly hours")
     title = job["title"].lower()
     raw = title + " " + job["description"].lower()
     t = normalize(raw)
@@ -128,6 +131,9 @@ def rate(job, p=PROFILE):
         r"\bpart[ -]?time\b|משרה חלקית|חצי משרה|משרה בהיקף חלקי|משרה מלאה או חלקית|full[ -]?(?:or|/) ?part[ -]?time",
         t,
     ) and not re.search(r"\b(?:no|not) part[ -]?time|ללא אפשרות למשרה חלקית", t)
+    if 0 < hours <= 24:
+        pt = True
+        reasons.append(f"{hours:g} weekly hours")
     pct = workload(t)
     full = re.search(
         r"full[ -]?time|משרה מלאה", re.sub(r"\d+\s*%\s*of full[ -]?time", "", t)

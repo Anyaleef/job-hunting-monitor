@@ -264,21 +264,19 @@ def apple():
     def detail(key, url):
         r = summaries[key]
         hours = float(r.get("standardWeeklyHours") or 0)
-        if hours >= 40 and not re.search(
-            r"part[ -]?time|student|\bintern",
-            r["postingTitle"] + " " + (r.get("jobSummary") or ""),
-            re.I,
-        ):
+        if hours >= 40:
             return (
-                f"Full time. Apple lists {hours:g} weekly hours. "
+                f"Apple lists {hours:g} weekly hours. "
                 + (r.get("jobSummary") or "")
-                + " This schedule exceeds the part-time profile."
+                + " "
+                + r["postingTitle"]
+                + " "
+                + ("Standard weekly schedule.")
             )
         data = apple_data(url)["jobDetails"]["jobsData"]
         if data["jobNumber"] != key:
             raise ValueError("Job ID mismatch")
-        schedule = "Part-time " if 0 < hours <= 24 else ""
-        return schedule + " ".join(
+        return " ".join(
             str(data.get(k) or "")
             for k in (
                 "jobSummary",
@@ -289,7 +287,11 @@ def apple():
             )
         )
 
-    yield from parallel_details(paginated(fetch), detail)
+    for row in parallel_details(paginated(fetch), detail):
+        row["weekly_hours"] = float(
+            summaries[row["id"]].get("standardWeeklyHours") or 0
+        )
+        yield row
 
 
 def successfactors(name):

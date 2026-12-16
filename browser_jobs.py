@@ -81,14 +81,24 @@ def rendered(name):
                 raise ValueError("Listing count mismatch")
 
         def body(key, url):
-            page.goto(url, wait_until="domcontentloaded", timeout=25000)
-            page.get_by_text(
-                re.compile(
-                    "qualification|requirements|proficien|experience|responsibilit",
-                    re.I,
-                )
-            ).first.wait_for(state="attached")
-            return page.locator("body").inner_text()
+            from playwright.sync_api import TimeoutError as PageTimeout
+
+            for attempt in range(2):
+                try:
+                    page.goto(url, wait_until="commit", timeout=22000)
+                    page.wait_for_function(
+                        """() => document.body && document.body.innerText.length > 850
+                           && /qualifications?|requirements?|experience|responsibilit|about the role|your role|what you|skills|apply to this job/i.test(document.body.innerText)""",
+                        timeout=16000,
+                    )
+                    text = page.locator("body").inner_text()
+                    if key not in page.url:
+                        raise ValueError("Listing redirected")
+                    return text
+                except PageTimeout:
+                    if attempt:
+                        raise
+                    page.wait_for_timeout(2000)
 
         if name == "Wix":
             for k, title, loc, url in rows.values():
@@ -104,8 +114,6 @@ def rendered(name):
 
 def elbit():
     """Read the public job cards delivered by the Elbit careers page."""
-    from collectors import clean, listing
-    from html import unescape
 
     jobs = []
 
@@ -146,18 +154,24 @@ def elbit():
     unique = {str(j["jobId"]): j for j in jobs}
     if len(unique) != total:
         raise ValueError("Elbit listing count mismatch")
-    for key, r in unique.items():
-        if not key.isdecimal():
-            raise ValueError("Invalid job ID")
-        loc = r["locationAddress"] or r["area"] or "Israel"
+    for key, row in unique.items():
+        yield elbit_job(key, row)
+
+
+def elbit_job(key, row):
+    from collectors import clean, listing
+    from html import unescape
+
+    if not key.isdecimal():
+        raise ValueError("Invalid job ID")
+    url = "https://elbitsystemscareer.com/job/?jid=" + key
+    title = unescape(str(row.get("jobTitle") or ""))
+    try:
+        place = row.get("locationAddress") or row.get("area") or "Israel"
         desc = " ".join(
-            clean(unescape(str(r.get(k) or "")))
+            clean(unescape(str(row.get(k) or "")))
             for k in ("employmentType", "description", "requirements", "skills")
         )
-        url = "https://elbitsystemscareer.com/job/?jid=" + key
-        try:
-            yield listing(key, unescape(r["jobTitle"]), str(loc), url, desc)
-        except ValueError:
-            yield dict(
-                id=key, url=url, title=r["jobTitle"], failed="Missing description"
-            )
+        return listing(key, title, str(place), url, desc)
+    except Exception as exc:
+        return dict(id=key, url=url, title=title, failed=type(exc).__name__)

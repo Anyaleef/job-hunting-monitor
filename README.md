@@ -14,7 +14,7 @@ A personal Telegram bot that checks Israeli career pages for part-time jobs, ran
 | [ADAMA](https://careers.adama.com/search/?q=&locationsearch=Israel) | Daily | Israel-filtered results across all pages. |
 | [Amazon](https://www.amazon.jobs/en/search?country=ISR) | Daily | Israeli postings, including basic and preferred qualifications. |
 | [Amdocs](https://jobs.amdocs.com/careers?location=Israel) | Daily | Israel results with job descriptions. |
-| [Apple](https://jobs.apple.com/en-il/search?location=israel-ISR) | Daily | Israel search. Standard schedules of 40+ hours are screened out from the index except for student, internship or part-time wording. Other roles use detail pages. |
+| [Apple](https://jobs.apple.com/en-il/search?location=israel-ISR) | Daily | Israel search. The index screens out 40+ weekly hours. Up to 24 hours can qualify for a schedule check. Other roles use detail pages. |
 | [Elbit Systems](https://elbitsystemscareer.com/jobs/) | Daily | All public Israeli job cards, including Cyclone. Counts are checked against the rendered index. |
 | [Google](https://www.google.com/about/careers/applications/jobs/results/?location=Israel) | Daily | Israel search and qualifications from individual postings. |
 | [IBM](https://www.ibm.com/us-en/careers/search?field_keyword_05%5B0%5D=Israel) | Daily | Rendered Israel search and job descriptions. |
