@@ -1,6 +1,6 @@
 # Job Hunting Monitor
 
-![Status](https://img.shields.io/badge/status-active-brightgreen) ![Use](https://img.shields.io/badge/use-personal%20only-orange)
+![Status](https://img.shields.io/badge/status-active-brightgreen) ![Use](https://img.shields.io/badge/use-personal%20only-blue)
 
 A personal Python bot that checks official career pages in Israel and sends job alerts through Telegram.
 
