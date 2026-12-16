@@ -1,6 +1,6 @@
 # Job Hunting Monitor
 
-![Status](https://img.shields.io/badge/status-active-brightgreen) ![Use](https://img.shields.io/badge/use-personal%20project-blue)
+![Status](https://img.shields.io/badge/status-active-brightgreen) ![Use](https://img.shields.io/badge/use-personal%20only-orange)
 
 A personal Python bot that checks official career pages in Israel and sends job alerts through Telegram.
 
@@ -16,12 +16,13 @@ I kept opening the same career pages and trying to remember which jobs I’d alr
 | Alert | When the bot sends it |
 | --- | --- |
 | 🥰 Strong · 😊 Potential · 🧐 Percentage-based · 🫪 Borderline | A matching position appears, changes or reopens. Each alert links to the original posting. |
-| 😶‍🌫️ Manual review | A separate digest groups new or updated openings that need a closer look. |
-| 🤖 Previously Notified | Once a day, the bot lists unchanged openings it found again after an earlier alert. |
+| 😶‍🌫️ Manual review | A separate digest links to openings worth checking individually. |
+| 🤖 Previously Notified | A daily summary counts unchanged matches and review positions, with a link to the full report. |
+| 📋 Report only | The summary counts new or updated openings that appear only in the linked report. |
 | 👀 Weekly job check reminder | Every Sunday, the bot reminds me to check career pages it can’t monitor automatically. |
 | 🔴 Failed or incomplete check | A check fails or leaves positions unchecked. The alert links to the workflow run and includes missed listings when available. |
 
-Individual alerts start at 1, with the best matches first. Each digest has its own numbering when it contains multiple positions. Long digests may span several Telegram messages.
+Individual alerts start at 1, with the best matches first. The manual review digest numbers positions only when there’s more than one.
 
 ## Automation
 

@@ -40,26 +40,22 @@ def rating(grade, why):
     return 5, "😶‍🌫️", "Manual review"
 
 
-def card(emoji, kind, name, title, loc, why, url, previous=False):
+def card(emoji, kind, name, title, loc, why, url):
     heading = f"{emoji} <b>{kind} · {escape(name)} · {escape(loc)}</b>"
     position = f'<a href="{escape(url)}">{escape(title)}</a>'
     notes = "".join("\n• " + escape(note) for note in why.split(" · ") if note)
-    return heading + "\n" + position + ("" if previous else notes)
+    return heading + "\n" + position + notes
 
 
 def numbered(text, number):
     return text.replace("<b>", f"<b>{number}. ", 1)
 
 
-def send_digest(pending, send, today, previous=False):
+def send_digest(pending, send, today):
     header = (
-        "🤖 <b>Previously Notified</b>"
-        if previous
-        else (
-            "😶‍🌫️ <b>Manual review</b>"
-            if len(pending) == 1
-            else f"😶‍🌫️ <b>Manual review · {len(pending)} new or updated positions</b>"
-        )
+        "😶‍🌫️ <b>Manual review</b>"
+        if len(pending) == 1
+        else f"😶‍🌫️ <b>Manual review · {len(pending)} new or updated positions</b>"
     )
     batch = []
 
@@ -85,12 +81,38 @@ def send_digest(pending, send, today, previous=False):
         flush()
 
 
+def report_summary(previous, quiet):
+    sections = []
+    if previous:
+        matches = sum(rank != 5 for rank, _ in previous)
+        reviews = len(previous) - matches
+        sections.append(
+            f"🤖 <b>Previously Notified</b>\n• Matching positions: {matches}\n• Positions for review: {reviews}"
+        )
+    if quiet:
+        sections.append(
+            f"📋 <b>Report only</b>\n• New or updated positions: {len(quiet)}"
+        )
+    repo = os.getenv("GITHUB_REPOSITORY", "Anyaleef/job-hunting-monitor")
+    run = os.getenv("GITHUB_RUN_ID")
+    path = f"runs/{run}" if run else "workflows/daily.yml"
+    link = f"https://github.com/{repo}/actions/{path}"
+    sections.append(
+        f'<a href="{escape(link)}">View full report</a>'
+        if run
+        else "View the full report in report.md"
+    )
+    return "\n\n".join(sections)
+
+
 def deliver(pending, send, today, errors):
-    review, previous = [], []
+    review, previous, quiet = [], [], []
     position = 0
     for rank, item, text in sorted(pending, key=lambda row: row[0]):
         if item.get("sent"):
-            previous.append((item, text))
+            previous.append((rank, item))
+        elif text is None:
+            quiet.append(item)
         elif rank == 5:
             review.append((item, text))
         else:
@@ -101,12 +123,22 @@ def deliver(pending, send, today, errors):
                 item["shown_date"] = today
             except Exception:
                 errors.append("Telegram delivery failed for " + item["url"])
-    for group, old in [(review, False), (previous, True)]:
-        if group:
-            try:
-                send_digest(group, send, today, old)
-            except Exception:
-                errors.append("Telegram digest delivery failed")
+    if review:
+        try:
+            send_digest(review, send, today)
+        except Exception:
+            errors.append("Telegram manual review delivery failed")
+    if previous or quiet:
+        try:
+            send(report_summary(previous, quiet))
+        except Exception:
+            errors.append("Telegram report link delivery failed")
+        else:
+            for _, item in previous:
+                item["shown_date"] = today
+            for item in quiet:
+                item["sent"] = True
+                item["shown_date"] = today
 
 
 def failure_message(details, run):

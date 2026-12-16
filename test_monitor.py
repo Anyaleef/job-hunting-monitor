@@ -94,7 +94,7 @@ class TestMatch(unittest.TestCase):
         self.assertFalse(errors)
         self.assertIn("eligibility unknown", report)
         self.assertIn("Unverified links · 1", report)
-        self.assertIn("Manual review", sent[0])
+        self.assertIn("Report only", sent[0])
 
     def test_part_time_alert(self):
         sent = []
@@ -102,6 +102,46 @@ class TestMatch(unittest.TestCase):
         scan(feed, {}, sent.append)
         self.assertEqual(len(sent), 1)
         self.assertIn("Weekly days unspecified", sent[0])
+
+    def test_review_routing_and_summary_retry(self):
+        from unittest.mock import patch
+
+        rows = [
+            dict(vacancy(desc, "Analyst"), id=str(i), url=f"https://example.org/{i}")
+            for i, desc in enumerate(
+                [
+                    "סטודנטית",
+                    "Internship",
+                    "Industrial Engineering",
+                    "3-4 days per week",
+                ]
+            )
+        ]
+        feed = {"A": lambda: rows}
+        state, sent = {}, []
+
+        def send(msg):
+            if "Report only" in msg:
+                raise RuntimeError()
+            sent.append(msg)
+
+        report, errors = scan(feed, state, send)
+        self.assertTrue(errors)
+        self.assertIn("Report only · 1", report)
+        self.assertIn(rows[2]["url"], report)
+        self.assertEqual(len(sent), 1)
+        self.assertNotIn(rows[2]["url"], sent[0])
+        for i in [0, 1, 3]:
+            self.assertIn(rows[i]["url"], sent[0])
+        with patch.dict(
+            "os.environ", GITHUB_RUN_ID="123", GITHUB_REPOSITORY="test/repo"
+        ):
+            for _ in range(2):
+                self.assertFalse(scan(feed, state, sent.append)[1])
+        self.assertEqual(len(sent), 2)
+        self.assertIn("New or updated positions: 1", sent[-1])
+        self.assertIn("https://github.com/test/repo/actions/runs/123", sent[-1])
+        self.assertNotIn("example.org", sent[-1])
 
     def test_manual_digest(self):
         state, sent = {}, []
@@ -268,7 +308,9 @@ class TestMatch(unittest.TestCase):
         scan(feed, state, sent.append)
         self.assertEqual(len(sent), 6)
         self.assertTrue(sent[-1].startswith("🤖 <b>Previously Notified</b>"))
-        self.assertEqual(sent[-1].count("<a href="), 5)
+        self.assertIn("Matching positions: 4", sent[-1])
+        self.assertIn("Positions for review: 1", sent[-1])
+        self.assertNotIn("example.org", sent[-1])
         rows[0]["description"] = "2 days a week"
         scan(feed, state, sent.append)
         self.assertEqual(len(sent), 7)

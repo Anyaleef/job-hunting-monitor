@@ -111,6 +111,23 @@ def workload(t):
     return None
 
 
+def needs_review_alert(text, reasons):
+    """Keep uncertain roles visible in the report, reserve alerts for plausible schedules."""
+    if (
+        "Part-time availability unknown" not in reasons
+        or "months of study" in reasons
+        or "Unparsed study requirement" in reasons
+    ):
+        return True
+    return bool(
+        re.search(
+            r"\b(?:students?|interns?|internships?|working student|co-op)\b|סטודנט|משרת התמחות|דרוש(?:ה)? מתמחה|משרת אם|משרת הורה",
+            text,
+            re.I,
+        )
+    )
+
+
 def rate(job, p=PROFILE):
     hours = job.get("weekly_hours", 0)
     if hours >= 40:

@@ -2,7 +2,7 @@ import hashlib, json, os, sys, html
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
-from match import rate
+from match import rate, needs_review_alert
 from sources import SOURCES, PAGES, MANUAL
 from concurrent.futures import ThreadPoolExecutor
 
@@ -47,7 +47,14 @@ def scan(sources, state, send=None):
     pending = []
     groups = {
         k: []
-        for k in ["Strong", "Potential", "Borderline", "Review", "Unverified links"]
+        for k in [
+            "Strong",
+            "Potential",
+            "Borderline",
+            "Review",
+            "Report only",
+            "Unverified links",
+        ]
     }
     for name, reader in sources.items():
         records = state.setdefault(name, {})
@@ -107,13 +114,25 @@ def scan(sources, state, send=None):
                 )
                 title = " ".join(j["title"].split())[:160]
                 loc = " ".join(j["location"].split())[:90]
-                groups[grade].append(
+                section = grade
+                if grade == "Review" and not needs_review_alert(
+                    j["title"] + " " + j.get("description", ""), why
+                ):
+                    section = "Report only"
+                item["section"] = section
+                groups[section].append(
                     f"- {label} · {name} · [{html.escape(title)}]({j['url']}) · {html.escape(loc)}  \n  {html.escape(why)}"
                 )
                 rank, emoji, kind = rating(grade, why)
                 if rank != 5:
                     count += 1
                 if send and item.get("shown_date") != today:
+                    if item.get("sent") or section in (
+                        "Report only",
+                        "Unverified links",
+                    ):
+                        pending.append((rank, item, None))
+                        continue
                     text = card(
                         emoji,
                         kind,
@@ -122,7 +141,6 @@ def scan(sources, state, send=None):
                         loc,
                         why,
                         j["url"],
-                        previous=item.get("sent", False),
                     )
                     pending.append((rank, item, text))
             if failed:
