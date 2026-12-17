@@ -2,7 +2,7 @@
 
 import json
 import time
-from concurrent.futures import ThreadPoolExecutor
+
 from urllib.request import Request, urlopen
 from employers import WD, wd
 
@@ -14,7 +14,7 @@ def check(name):
     results = [name]
 
     def fetch(path, data=None):
-        time.sleep(1)
+        time.sleep(6)
         req = Request(
             api + path,
             data=json.dumps(data).encode() if data else None,
@@ -34,20 +34,25 @@ def check(name):
         data = fetch("/jobs", query)
         results.append(("total", data["total"]))
 
-        def walk(items):
+        def walk(items, key):
             for f in items:
-                if isinstance(f, dict):
-                    if f.get("descriptor") == "Israel":
-                        results.append(("filter", f.get("id"), f.get("count")))
-                    yield from walk(f.get("values", []))
+                if not isinstance(f, dict):
+                    continue
+                field = f.get("facetParameter") or key
+                if f.get("descriptor") == "Israel":
+                    yield key, f["id"], f.get("count")
+                yield from walk(f.get("values", []), field)
 
-        for facet in data["facets"]:
-            results.append(facet.get("facetParameter"))
-            list(walk(facet["values"]))
-        if name != "KLA":
-            query["appliedFacets"] = {
-                "locationCountry": ["084562884af243748dad7c84c304d89a"]
-            }
+        options = list(walk(data["facets"], None))
+        results.append(
+            ("facets", options, [f.get("facetParameter") for f in data["facets"]])
+        )
+        if options:
+            key, code, count = options[0]
+            query["appliedFacets"] = {key: [code]}
+            data = fetch("/jobs", query)
+        elif name != "KLA":
+            query["searchText"] = "Israel"
             data = fetch("/jobs", query)
         results.append(
             (
@@ -64,7 +69,9 @@ def check(name):
                     row.get("location"),
                     len(row.get("jobDescription", "")),
                     row.get("country"),
-                    list(row.keys()),
+                    row.get("timeType"),
+                    row.get("additionalLocations"),
+                    row.get("externalUrl"),
                 )
             )
     except Exception as exc:
@@ -72,5 +79,5 @@ def check(name):
     print("BOARD", results, flush=True)
 
 
-with ThreadPoolExecutor(4) as pool:
-    list(pool.map(check, WD))
+for name in sorted(WD, key=lambda n: n not in ("Jabil", "Marvell", "Flex", "KLA")):
+    check(name)
