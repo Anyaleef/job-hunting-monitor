@@ -1,63 +1,64 @@
-"""Check public Workday pages in a normal browser, without secrets or notifications."""
+"""Confirm NVIDIA's Israel filter and sample listings including multi-location roles."""
 
-from urllib.parse import urlsplit
-from playwright.sync_api import sync_playwright, TimeoutError as BrowserTimeout
-from employers import PAGES, WD, wd
-
-ISRAEL = "084562884af243748dad7c84c304d89a"
-
-
-def check(browser, name):
-    page = browser.new_page()
-    page.set_default_timeout(10000)
-    errors = []
-
-    def observe(response):
-        if (
-            response.status >= 400
-            and urlsplit(response.url).hostname == urlsplit(PAGES[name]).hostname
-        ):
-            errors.append(response.status)
-
-    page.on("response", observe)
-    result = [name]
-    try:
-        url = PAGES[name]
-        if name in ("Jabil", "Marvell"):
-            field = "Country" if name == "Marvell" else "Location_Country"
-            url = wd(name)[0] + "?" + field + "=" + ISRAEL
-        response = page.goto(url, wait_until="domcontentloaded", timeout=25000)
-        result.append(response.status)
-        if response.status >= 400:
-            return
-        links = page.locator('a[data-automation-id="jobTitle"]')
-        links.first.wait_for()
-        result.append(("cards", links.count()))
-        places = page.locator('[data-automation-id="locations"]').all_inner_texts()
-        result.append(("locations", places[:2]))
-        if errors or not places or not all("israel" in x.lower() for x in places):
-            return
-        for i in range(min(2, links.count())):
-            page.wait_for_timeout(4000)
-            links.nth(i).click()
-            description = page.locator(
-                '[data-automation-id="jobPostingDescription"]'
-            ).first
-            description.wait_for()
-            result.append(("description", len(description.inner_text())))
-            if errors:
-                return
-    except BrowserTimeout:
-        result.append("unavailable")
-    except Exception as exc:
-        result.append(type(exc).__name__)
-    finally:
-        page.close()
-        print("BOARD", result, sorted(set(errors)), flush=True)
-
+from playwright.sync_api import sync_playwright
+from employers import wd
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
-    for name in [*WD, "Flex"]:
-        check(browser, name)
-    browser.close()
+    page = browser.new_page()
+    page.set_default_timeout(12000)
+    url = wd("NVIDIA")[0] + "?locationHierarchy1=2fcb99c455831013ea52bbe14cf9326c"
+    errors = []
+
+    def observe(r):
+        if r.status >= 400:
+            errors.append(r.status)
+        if r.url.endswith("/jobs") and r.ok and r.request.method == "POST":
+            data = r.json()
+            print(
+                "BOARD",
+                data["total"],
+                [
+                    (
+                        f.get("facetParameter"),
+                        [
+                            (x.get("facetParameter"), x.get("descriptor"))
+                            for x in f["values"][:2]
+                        ],
+                    )
+                    for f in data["facets"]
+                ],
+                flush=True,
+            )
+
+    page.on("response", observe)
+    try:
+        response = page.goto(url, wait_until="domcontentloaded")
+        print("BOARD", response.status, flush=True)
+        if response.ok:
+            links = page.locator('a[data-automation-id="jobTitle"]')
+            links.first.wait_for()
+            print(
+                "BOARD",
+                page.locator("body").inner_text()[:500].replace("\n", " "),
+                flush=True,
+            )
+            if not errors:
+                page.wait_for_timeout(6000)
+                links.first.click()
+                page.locator(
+                    '[data-automation-id="jobPostingDescription"]'
+                ).first.wait_for()
+                print(
+                    "BOARD detail",
+                    len(
+                        page.locator(
+                            '[data-automation-id="jobPostingDescription"]'
+                        ).first.inner_text()
+                    ),
+                )
+    except Exception as exc:
+        print("BOARD", type(exc).__name__)
+    finally:
+        print("BOARD", errors)
+        browser.close()
