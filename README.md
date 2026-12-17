@@ -44,6 +44,8 @@ Open the workflow, select **Run workflow**, and choose the default branch.
 2. It compares each posting with the previous check and prepares the Telegram messages.
 3. GitHub Actions saves the updated history in `state.json` for the next run.
 
+When an employer check fails or returns incomplete results, the bot retries that employer after 10 seconds and again after another 30 seconds. The workflow log records each failed attempt. If all three attempts fail, the bot reports the problem in Telegram and keeps the most complete results it received.
+
 A listing must be absent from two complete checks on separate days before the bot treats it as closed. A failed check leaves missing listings unconfirmed. Results from other employers are still saved.
 
 ## Configuration

@@ -1,6 +1,6 @@
 from employers import PAGES
 from browser_jobs import rendered, elbit
-from collectors import CANDIDATES
+from collectors import CANDIDATES, SourceError, describe_error
 import re, time, subprocess, json
 
 from bs4 import BeautifulSoup
@@ -20,7 +20,7 @@ def soup(html):
 
 def job(key, title, location, url, description):
     if not title or len(description) < 60:
-        raise ValueError("Missing job details")
+        raise SourceError("Missing job details")
     return dict(
         id=str(key),
         title=title.strip(),
@@ -36,7 +36,7 @@ def tower():
     rows = doc.select(".jobs-table tr[data-job_id]")
     count = int(re.search(r"\d+", doc.select_one(".jobs-results-count").text)[0])
     if len(rows) != count:
-        raise ValueError("Incomplete index")
+        raise SourceError("Incomplete index")
 
     def detail(row):
         time.sleep(0.8)
@@ -64,7 +64,7 @@ def tower():
                     else "Job " + key
                 ),
                 url=base + "job-description/?job_id=" + key,
-                failed=type(exc).__name__,
+                failed=describe_error(exc),
             )
 
     with ThreadPoolExecutor(2) as pool:

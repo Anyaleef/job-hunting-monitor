@@ -89,7 +89,8 @@ class CoverageTests(TestCase):
         self.assertEqual(rate(next(amazon()))[0], "Excluded")
 
     @patch("collectors.time.sleep")
-    def test_partial_results(self, _):
+    @patch("builtins.print")
+    def test_partial_results(self, logged, sleep):
         def reader():
             yield from details(
                 [("1", "Analyst", "Haifa", "https://example.org/1")],
@@ -131,3 +132,93 @@ class CoverageTests(TestCase):
         row.update(weekly_hours=20, description="Student position")
         self.assertEqual(rate(row)[0], "Potential")
         self.assertIn("20 weekly hours", rate(row)[1])
+
+
+class RetryTests(TestCase):
+    job = dict(
+        id="1",
+        title="Analyst",
+        location="Haifa",
+        url="https://example.org/1",
+        description="2 days per week",
+    )
+
+    @patch("monitor.time.sleep")
+    def test_recover_without_duplicate_notifications(self, sleep):
+        from unittest.mock import Mock, call
+        from collectors import SourceError
+
+        healthy = Mock(return_value=[dict(self.job, title="Unrelated")])
+        reader = Mock(
+            side_effect=[
+                SourceError("Pagination stalled"),
+                [dict(self.job, failed="Missing job details")],
+                [self.job],
+            ]
+        )
+        state, sent = {}, []
+        with patch("builtins.print") as logged:
+            sources = collect({"IBM": reader, "healthy": healthy}, state)
+        report, errors = scan(sources, state, sent.append)
+        self.assertFalse(errors)
+        self.assertEqual(reader.call_count, 3)
+        healthy.assert_called_once()
+        self.assertEqual(sleep.call_args_list, [call(10), call(30)])
+        self.assertIn("Pagination stalled", str(logged.call_args_list))
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(report.count(self.job["url"]), 1)
+        self.assertTrue(state["IBM"]["1"]["sent"])
+
+    @patch("monitor.time.sleep")
+    def test_all_attempts_failed(self, sleep):
+        from unittest.mock import Mock
+        from collectors import SourceError, describe_error
+        from alerts import failure_message
+
+        reader = Mock(
+            side_effect=SourceError("Could not confirm Israel on IBM results page 1")
+        )
+        state = {"IBM": {"old": {"miss": 0}}}
+        with patch("builtins.print"):
+            report, errors = scan(collect({"IBM": reader}, state), state)
+        self.assertEqual(reader.call_count, 3)
+        self.assertEqual(len(errors), 1)
+        message = failure_message("\n".join(errors), "https://example.org/run")
+        self.assertIn("after 3 attempts", message)
+        self.assertIn("Could not confirm Israel", message)
+        self.assertEqual(state["IBM"]["old"]["miss"], 0)
+        self.assertNotIn(
+            "secret", describe_error(ValueError("https://example.org?secret=1"))
+        )
+
+    @patch("monitor.time.sleep")
+    def test_best_partial_snapshot(self, sleep):
+        from unittest.mock import Mock
+
+        reader = Mock(
+            side_effect=[
+                [self.job, dict(self.job, id="2", failed="Missing job details")],
+                [],
+                TimeoutError(),
+            ]
+        )
+        state, sent = {"IBM": {"old": {"miss": 0}}}, []
+        with patch("builtins.print"):
+            report, errors = scan(collect({"IBM": reader}, state), state, sent.append)
+        self.assertEqual(len(sent), 1)
+        self.assertIn("1 unchecked", errors[0])
+        self.assertIn("Missing job details", errors[1])
+        self.assertEqual(state["IBM"]["old"]["miss"], 0)
+
+    @patch("monitor.time.sleep")
+    def test_empty_or_incomplete_index(self, sleep):
+        from unittest.mock import Mock
+
+        state = {"IBM": {str(i): {"miss": 0} for i in range(3)}}
+        reader = Mock(
+            side_effect=[[], [self.job], [dict(self.job, id=str(i)) for i in range(3)]]
+        )
+        with patch("builtins.print"):
+            _, errors = scan(collect({"IBM": reader}, state), state)
+        self.assertFalse(errors)
+        self.assertEqual(reader.call_count, 3)

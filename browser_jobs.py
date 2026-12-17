@@ -4,7 +4,7 @@ import re
 from urllib.parse import urlsplit, parse_qs
 from playwright.sync_api import sync_playwright
 from employers import PAGES
-from collectors import details
+from collectors import details, SourceError, describe_error
 
 
 def rendered(name):
@@ -12,7 +12,9 @@ def rendered(name):
         browser = pw.chromium.launch()
         page = browser.new_page()
         page.set_default_timeout(12000)
-        page.goto(PAGES[name], wait_until="domcontentloaded", timeout=30000)
+        response = page.goto(PAGES[name], wait_until="domcontentloaded", timeout=30000)
+        if response is not None and response.status >= 400:
+            raise SourceError(f"Careers page returned HTTP {response.status}")
         selector = {
             "IBM": 'a[href*="JobDetail"]',
             "Wix": 'a[href*="/position/"]',
@@ -34,9 +36,13 @@ def rendered(name):
                     continue
                 lines = [s.strip() for s in text.splitlines() if s.strip()]
                 if name == "IBM":
+                    if "jobId" not in parse_qs(path.query) or len(lines) < 2:
+                        raise SourceError("IBM job card missing its ID or title")
                     k = parse_qs(path.query)["jobId"][0]
                     if not re.search("Israel|, IL", text):
-                        raise ValueError("Wrong market")
+                        raise SourceError(
+                            f"Could not confirm Israel on IBM results page {page_no}"
+                        )
                     title, loc = lines[1], lines[-1]
                 elif name == "Wix":
                     k = path.path.split("/")[-1]
@@ -64,12 +70,12 @@ def rendered(name):
             btn.click()
             page.wait_for_timeout(1700)
             if links.evaluate_all("nodes=>nodes.map(n=>[n.href,n.innerText])") == idx:
-                raise ValueError("Pagination stalled")
+                raise SourceError(f"Next button repeated results on page {page_no}")
         else:
-            raise ValueError("Too many pages")
+            raise SourceError("Too many pages")
         print("Listing count", name, len(rows), flush=True)
         if not rows:
-            raise ValueError("No verified links")
+            raise SourceError("No verified links")
         if name != "IBM":
             pattern = (
                 r"Showing (\d+) positions"
@@ -78,7 +84,7 @@ def rendered(name):
             )
             m = re.search(pattern, page.locator("body").inner_text())
             if m and int(m[1]) != len(rows):
-                raise ValueError("Listing count mismatch")
+                raise SourceError("Listing count mismatch")
 
         def body(key, url):
             from playwright.sync_api import TimeoutError as PageTimeout
@@ -93,7 +99,7 @@ def rendered(name):
                     )
                     text = page.locator("body").inner_text()
                     if key not in page.url:
-                        raise ValueError("Listing redirected")
+                        raise SourceError("Listing redirected")
                     return text
                 except PageTimeout:
                     if attempt:
@@ -105,7 +111,7 @@ def rendered(name):
                 desc = body(k, url)
                 title = page.locator("h1").first.inner_text()
                 if not title or len(desc) < 150:
-                    raise ValueError("Missing posting")
+                    raise SourceError("Missing posting")
                 yield dict(id=k, title=title, location=loc, url=url, description=desc)
         else:
             yield from details(rows.values(), body)
@@ -153,7 +159,7 @@ def elbit():
         browser.close()
     unique = {str(j["jobId"]): j for j in jobs}
     if len(unique) != total:
-        raise ValueError("Elbit listing count mismatch")
+        raise SourceError("Elbit listing count mismatch")
     for key, row in unique.items():
         yield elbit_job(key, row)
 
@@ -163,7 +169,7 @@ def elbit_job(key, row):
     from html import unescape
 
     if not key.isdecimal():
-        raise ValueError("Invalid job ID")
+        raise SourceError("Invalid job ID")
     url = "https://elbitsystemscareer.com/job/?jid=" + key
     title = unescape(str(row.get("jobTitle") or ""))
     try:
@@ -174,4 +180,4 @@ def elbit_job(key, row):
         )
         return listing(key, title, str(place), url, desc)
     except Exception as exc:
-        return dict(id=key, url=url, title=title, failed=type(exc).__name__)
+        return dict(id=key, url=url, title=title, failed=describe_error(exc))

@@ -1,3 +1,4 @@
+import time
 import hashlib, json, os, sys, html
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
@@ -5,34 +6,80 @@ from pathlib import Path
 from match import rate, needs_review_alert
 from sources import SOURCES, PAGES, MANUAL
 from concurrent.futures import ThreadPoolExecutor
-
-
+from collectors import SourceError, describe_error
 from alerts import notify, rating, card, deliver
 
+RETRY_DELAYS = (10, 30)
 
-def collect(sources):
-    """Parallel requests across employers, sequential requests within each new source."""
 
-    def snapshot(reader):
-        rows = []
-        try:
-            for row in reader():
-                rows.append(row)
-        except Exception as exc:
-            return rows, exc
-        return rows, None
+def validate_count(name, count, records):
+    if not count and name != "SAP":
+        raise SourceError("No job listings returned")
+    previous = sum(row["miss"] == 0 for row in records.values())
+    if count < previous * 0.5:
+        raise SourceError(f"Listing count dropped from {previous} to {count}")
 
-    def replay(future):
-        rows, error = future.result()
-        yield from rows
-        if error is not None:
-            raise error
+
+def collect(sources, state=None):
+    """Retry each employer independently, before updating state or sending alerts."""
+
+    def snapshot(name, reader):
+        best = None
+        best_count = -1
+        for attempt, delay in enumerate((0, *RETRY_DELAYS), 1):
+            if delay:
+                time.sleep(delay)
+            rows = {}
+            error = None
+            try:
+                for row in reader():
+                    rows[row["id"]] = row
+                validate_count(name, len(rows), (state or {}).get(name, {}))
+            except Exception as exc:
+                error = exc
+            failed = [row for row in rows.values() if row.get("failed")]
+            if not failed and error is None:
+                if attempt > 1:
+                    print(f"{name} recovered on attempt {attempt}", flush=True)
+                return rows.values(), None, attempt
+            reason = (
+                describe_error(error)
+                if error
+                else f"{len(failed)} unreadable listings ({failed[0]['failed']})"
+            )
+            print(f"{name} attempt {attempt}/3 failed: {reason}", flush=True)
+            # If all attempts fail, keep the most complete single snapshot.
+            count = len(rows) - len(failed)
+            if count >= best_count:
+                best_count = count
+                best = rows.values(), error, attempt
+        return best
+
+    def replay(result):
+        rows, error, attempt = result
+
+        def read():
+            yield from rows
+            if error is not None:
+                raise error
+
+        read.attempt_note = (
+            (
+                "after 3 attempts · "
+                if attempt == 3
+                else f"after 3 attempts (using attempt {attempt}) · "
+            )
+            if error is not None or any(row.get("failed") for row in rows)
+            else ""
+        )
+        return read
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         futures = {
-            name: pool.submit(snapshot, reader) for name, reader in sources.items()
+            name: pool.submit(snapshot, name, reader)
+            for name, reader in sources.items()
         }
-        return {name: lambda task=f: replay(task) for name, f in futures.items()}
+        return {name: replay(task.result()) for name, task in futures.items()}
 
 
 def scan(sources, state, send=None):
@@ -57,6 +104,7 @@ def scan(sources, state, send=None):
         ]
     }
     for name, reader in sources.items():
+        note = getattr(reader, "attempt_note", "")
         records = state.setdefault(name, {})
         seen = set()
         count = 0
@@ -81,7 +129,7 @@ def scan(sources, state, send=None):
                     try:
                         grade, why = rate(j)
                     except Exception as exc:
-                        failed.append(dict(j, failed=type(exc).__name__))
+                        failed.append(dict(j, failed=describe_error(exc)))
                         continue
                 fingerprint = hashlib.sha256(
                     json.dumps(
@@ -152,10 +200,7 @@ def scan(sources, state, send=None):
                     pending.append((rank, item, text))
             if failed:
                 continue
-            if not seen and name != "SAP":
-                raise ValueError("Empty index")
-            if len(seen) < sum(x["miss"] == 0 for x in records.values()) * 0.5:
-                raise ValueError("Unexpected drop")
+            validate_count(name, len(seen), records)
             for key, row in records.items():
                 if key not in seen and row.get("miss_date") != today:
                     row["miss"] += 1
@@ -167,12 +212,12 @@ def scan(sources, state, send=None):
             )
         except Exception as exc:
             errors.append(
-                f"{name} · {len(seen)-len(failed)} processed · remaining count unknown ({type(exc).__name__}) {PAGES.get(name, '')}"
+                f"{name} · {note}{len(seen)-len(failed)} processed · remaining count unknown ({describe_error(exc)}) {PAGES.get(name, '')}"
             )
         finally:
             if failed:
                 errors.append(
-                    f"{name} · {len(seen)-len(failed)} processed · {len(failed)} unchecked · {PAGES.get(name,'')}"
+                    f"{name} · {note}{len(seen)-len(failed)} processed · {len(failed)} unchecked · {PAGES.get(name,'')}"
                 )
                 errors.extend(
                     f"{name} #{j['id']} ({j['failed']}) {j['url']}" for j in failed
@@ -219,7 +264,9 @@ if __name__ == "__main__":
             )
         except Exception:
             reminder_failed = True
-    report, errors = scan(collect(SOURCES), state, notify if configured else None)
+    report, errors = scan(
+        collect(SOURCES, state), state, notify if configured else None
+    )
     if reminder_failed:
         errors.append("Telegram weekly reminder failed")
         report += "\nTelegram weekly reminder failed.\n"

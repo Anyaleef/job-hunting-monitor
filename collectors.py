@@ -7,6 +7,38 @@ from bs4 import BeautifulSoup
 from employers import PAGES, endpoint, EIGHT
 
 
+class SourceError(ValueError):
+    """A diagnostic written by the monitor, safe for logs and Telegram."""
+
+
+def describe_error(exc):
+    if isinstance(exc, SourceError):
+        return str(exc)
+    if isinstance(exc, subprocess.CalledProcessError):
+        return {
+            6: "Host lookup failed",
+            7: "Connection failed",
+            22: "HTTP request rejected",
+            28: "Request timed out",
+            35: "TLS connection failed",
+        }.get(exc.returncode, f"Request failed (exit {exc.returncode})")
+    if type(exc).__name__ == "TimeoutError":
+        return "Timed out waiting for the careers page"
+    if isinstance(exc, json.JSONDecodeError):
+        return "Invalid JSON from careers site"
+    if isinstance(exc, KeyError):
+        return "Expected job field missing"
+    if isinstance(exc, (AttributeError, IndexError)):
+        return "Expected page element missing"
+    # Arbitrary exception strings may contain URLs, credentials or HTML.
+    frame = exc.__traceback__
+    if frame:
+        while frame.tb_next:
+            frame = frame.tb_next
+        return f"{type(exc).__name__} in {frame.tb_frame.f_code.co_name} at line {frame.tb_lineno}"
+    return type(exc).__name__
+
+
 def read(url):
     raw = subprocess.check_output(
         ["curl", "-fsSL", "--max-time", "25", "--proto", "=https", url]
@@ -34,7 +66,7 @@ def listing(key, title, location, url, description):
         or len(description) < 60
         or urlsplit(url).scheme != "https"
     ):
-        raise ValueError("Missing vacancy fields")
+        raise SourceError("Missing vacancy fields")
     return dict(
         id=str(key),
         title=title.strip(),
@@ -50,14 +82,14 @@ def details(rows, fetch):
     for key, title, location, url in rows:
         try:
             if errors >= 3:
-                raise RuntimeError("Details unavailable")
+                raise SourceError("Skipped after repeated detail failures")
             time.sleep(0.7)
             body = fetch(key, url)
             result = listing(key, title, location, url, body)
             errors = 0
         except Exception as e:
             errors += 1
-            result = dict(id=str(key), title=title, url=url, failed=type(e).__name__)
+            result = dict(id=str(key), title=title, url=url, failed=describe_error(e))
         yield result
 
 
@@ -75,7 +107,7 @@ def paginated(fetch):
         if len(rows) <= old or len(rows) > total:
             break
         time.sleep(0.5)
-    raise ValueError("Incomplete results")
+    raise SourceError("Incomplete results")
 
 
 def parallel_details(rows, fetch):
@@ -92,7 +124,7 @@ def mobileye():
     rows = d.select(".jobItem")
     count = re.search(r"(\d+) open positions", plain(d), re.I)
     if not rows or (count and int(count[1]) != len(rows)):
-        raise ValueError("Incomplete index")
+        raise SourceError("Incomplete index")
     for r in rows:
         loc = plain(r.select_one(".tagItem"))
         if loc not in {
@@ -141,7 +173,7 @@ def amazon():
 
     for key, r in paginated(fetch):
         if r["country_code"] != "ISR":
-            raise ValueError("Wrong market")
+            raise SourceError("Wrong market")
         body = " ".join(
             clean(r.get(k))
             for k in [
@@ -191,7 +223,7 @@ def eightfold(name):
             )
         )["data"]
         if str(data["id"]) != str(key):
-            raise ValueError("Mismatched ID")
+            raise SourceError("Mismatched ID")
         return clean(data["jobDescription"])
 
     yield from details(rows, detail)
@@ -209,7 +241,7 @@ def google():
             key = a["href"].split("/")[2].split("-")[0]
             place = " ".join(plain(x) for x in r.select(".r0wTof"))
             if "Israel" not in place:
-                raise ValueError("Check country")
+                raise SourceError("Check country")
             rows.append(
                 (
                     key,
@@ -224,7 +256,7 @@ def google():
     def detail(key, url):
         body = plain(doc(read(url)).main)
         if "qualifications" not in body.lower():
-            raise ValueError("No qualifications")
+            raise SourceError("No qualifications")
         return body
 
     yield from parallel_details(paginated(fetch), detail)
@@ -251,7 +283,7 @@ def apple():
                 x["name"] for x in r["locations"] if x["countryName"] == "Israel"
             )
             if not place:
-                raise ValueError("Check country")
+                raise SourceError("Check country")
             summaries[r["id"]] = r
             rows.append(
                 (
@@ -280,7 +312,7 @@ def apple():
             )
         data = apple_data(url)["jobDetails"]["jobsData"]
         if data["jobNumber"] != key:
-            raise ValueError("Job ID mismatch")
+            raise SourceError("Job ID mismatch")
         return " ".join(
             str(data.get(k) or "")
             for k in (
