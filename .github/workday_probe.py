@@ -1,83 +1,63 @@
-"""Read-only test of public Israel filters and job descriptions, without Telegram."""
+"""Check public Workday pages in a normal browser, without secrets or notifications."""
 
-import json
-import time
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright, TimeoutError as BrowserTimeout
+from employers import PAGES, WD, wd
 
-from urllib.request import Request, urlopen
-from employers import WD, wd
-
-WD["Flex"] = "flextronics.wd1/Careers"
+ISRAEL = "084562884af243748dad7c84c304d89a"
 
 
-def check(name):
-    page, api = wd(name)
-    results = [name]
+def check(browser, name):
+    page = browser.new_page()
+    page.set_default_timeout(10000)
+    errors = []
 
-    def fetch(path, data=None):
-        time.sleep(6)
-        req = Request(
-            api + path,
-            data=json.dumps(data).encode() if data else None,
-            headers={
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-                "Referer": page,
-            },
-        )
-        with urlopen(req, timeout=25) as r:
-            if "json" not in r.headers.get("Content-Type", ""):
-                raise ValueError("non-JSON response")
-            return json.load(r)
+    def observe(response):
+        if (
+            response.status >= 400
+            and urlsplit(response.url).hostname == urlsplit(PAGES[name]).hostname
+        ):
+            errors.append(response.status)
 
+    page.on("response", observe)
+    result = [name]
     try:
-        query = dict(appliedFacets={}, limit=20, offset=0, searchText="")
-        data = fetch("/jobs", query)
-        results.append(("total", data["total"]))
-
-        def walk(items, key):
-            for f in items:
-                if not isinstance(f, dict):
-                    continue
-                field = f.get("facetParameter") or key
-                if f.get("descriptor") == "Israel":
-                    yield key, f["id"], f.get("count")
-                yield from walk(f.get("values", []), field)
-
-        options = list(walk(data["facets"], None))
-        results.append(
-            ("facets", options, [f.get("facetParameter") for f in data["facets"]])
-        )
-        if options:
-            key, code, count = options[0]
-            query["appliedFacets"] = {key: [code]}
-            data = fetch("/jobs", query)
-        elif name != "KLA":
-            query["searchText"] = "Israel"
-            data = fetch("/jobs", query)
-        results.append(
-            (
-                "filtered",
-                data["total"],
-                [j.get("locationsText") for j in data["jobPostings"][:3]],
-            )
-        )
-        if data["jobPostings"]:
-            row = fetch(data["jobPostings"][0]["externalPath"])["jobPostingInfo"]
-            results.append(
-                (
-                    "detail",
-                    row.get("location"),
-                    len(row.get("jobDescription", "")),
-                    row.get("country"),
-                    row.get("timeType"),
-                    row.get("additionalLocations"),
-                    row.get("externalUrl"),
-                )
-            )
+        url = PAGES[name]
+        if name in ("Jabil", "Marvell"):
+            field = "Country" if name == "Marvell" else "Location_Country"
+            url = wd(name)[0] + "?" + field + "=" + ISRAEL
+        response = page.goto(url, wait_until="domcontentloaded", timeout=25000)
+        result.append(response.status)
+        if response.status >= 400:
+            return
+        links = page.locator('a[data-automation-id="jobTitle"]')
+        links.first.wait_for()
+        result.append(("cards", links.count()))
+        places = page.locator('[data-automation-id="locations"]').all_inner_texts()
+        result.append(("locations", places[:2]))
+        if errors or not places or not all("israel" in x.lower() for x in places):
+            return
+        for i in range(min(2, links.count())):
+            page.wait_for_timeout(4000)
+            links.nth(i).click()
+            description = page.locator(
+                '[data-automation-id="jobPostingDescription"]'
+            ).first
+            description.wait_for()
+            result.append(("description", len(description.inner_text())))
+            if errors:
+                return
+    except BrowserTimeout:
+        result.append("unavailable")
     except Exception as exc:
-        results.append((type(exc).__name__, str(exc)[:90]))
-    print("BOARD", results, flush=True)
+        result.append(type(exc).__name__)
+    finally:
+        page.close()
+        print("BOARD", result, sorted(set(errors)), flush=True)
 
 
-for name in sorted(WD, key=lambda n: n not in ("Jabil", "Marvell", "Flex", "KLA")):
-    check(name)
+with sync_playwright() as pw:
+    browser = pw.chromium.launch()
+    for name in [*WD, "Flex"]:
+        check(browser, name)
+    browser.close()
