@@ -1,8 +1,6 @@
 name: Check public Workday boards
 on:
   workflow_dispatch:
-  push:
-    paths: ['.github/workday_probe.py', '.github/workflows/workday.yml']
 permissions:
   contents: read
 jobs:

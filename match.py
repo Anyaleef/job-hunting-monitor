@@ -120,6 +120,7 @@ def location_status(job, profile):
     place = job["location"]
     preferred = profile["preferred_locations"]
     nearby = profile.get("nearby_locations", [])
+    manual = profile.get("manual_locations", [])
     distant = profile.get("distant_locations", [])
     regions = profile.get("distant_regions", [])
     # Prefer a concrete local option in multi-office postings. A region alone
@@ -135,13 +136,19 @@ def location_status(job, profile):
         return "remote"
     area = re.sub(r"\b(?:israel|il|isr|ישראל)\b", "", location_name(place)).strip()
     # Some feeds only supply a region, with the actual office in the title.
+    if preferred_location(place, manual):
+        return "manual"
     if preferred_location(place, distant):
         return "distant"
     title = re.sub(
-        r"\bב(?=תל אביב|באר שבע|חיפה|טירת כרמל)", "", location_name(job["title"])
+        r"\bב(?=עכו|כרמיאל|נצרת|תל אביב|באר שבע|חיפה|טירת כרמל)",
+        "",
+        location_name(job["title"]),
     )
     if preferred_location(title, local + nearby):
         return "local"
+    if preferred_location(title, manual):
+        return "manual"
     if preferred_location(title, distant) or area in {
         location_name(s) for s in regions
     }:
@@ -372,6 +379,9 @@ def rate(job, p=PROFILE):
         reasons.append("Unparsed study requirement")
     if location == "remote":
         reasons.append("Remote")
+    if location == "manual":
+        review = True
+        reasons.append("Check commute")
     if location == "unknown":
         review = True
         reasons.append("Check location")

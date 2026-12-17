@@ -2,6 +2,8 @@
 
 **32 employers** · 11 daily checks · 21 Sunday links
 
+All 11 Workday boards remain on the Sunday list. The [browser check](https://github.com/Anyaleef/job-hunting-monitor/actions/runs/50017178885) and [NVIDIA follow-up](https://github.com/Anyaleef/job-hunting-monitor/actions/runs/50017353906) encountered rate limits. The [Workday availability check](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/workday.yml) can test access again without sending notifications.
+
 | Employer | Schedule | Coverage |
 | --- | --- | --- |
 | [ADAMA](https://careers.adama.com/search/?q=&locationsearch=Israel) | Daily | Israel-filtered results across all pages. |
@@ -15,20 +17,20 @@
 | [Mobileye](https://careers.mobileye.com/jobs) | Daily | Israeli locations on the global job board. |
 | [monday.com](https://monday.com/careers/) | Daily | Israel listings across the global results. |
 | [Tower](https://careers.towersemi.com/search-jobs/) | Daily | Israeli vacancies and descriptions. |
-| [Applied Materials](https://amat.wd1.myworkdayjobs.com/en-US/External?q=Israel) | Sunday | Workday checks encountered verification or unreliable country filtering. Select Israel on the board. |
-| [Broadcom](https://broadcom.wd1.myworkdayjobs.com/en-US/External_Career?q=Israel) | Sunday | Workday checks encountered verification or unreliable country filtering. Select Israel on the board. |
+| [Applied Materials](https://amat.wd1.myworkdayjobs.com/en-US/External?q=Israel) | Sunday | Workday rate-limited the check. Confirm Israel on the board. |
+| [Broadcom](https://broadcom.wd1.myworkdayjobs.com/en-US/External_Career?q=Israel) | Sunday | Workday rate-limited the check. Confirm Israel on the board. |
 | [Check Point](https://careers.checkpoint.com/index.php?a=search&fa%5B%5D=country_ss%3AIsrael&module=cpcareers&q=&sort=) | Sunday | Access was denied or verification was requested. |
-| [Flex](https://flextronics.wd1.myworkdayjobs.com/en-US/Careers?Location_Country=084562884af243748dad7c84c304d89a) | Sunday | The listing page loads intermittently and detail pages request verification. |
-| [GE HealthCare](https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite?q=Israel) | Sunday | Workday checks encountered verification or unreliable country filtering. Select Israel on the board. |
+| [Flex](https://flextronics.wd1.myworkdayjobs.com/en-US/Careers?Location_Country=084562884af243748dad7c84c304d89a) | Sunday | Workday rate-limited the check. The link requests Israel. |
+| [GE HealthCare](https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite?q=Israel) | Sunday | Workday rate-limited the check. Confirm Israel on the board. |
 | [IAI](https://jobs.iai.co.il/) | Sunday | Access was denied or verification was requested. |
-| [Intel](https://intel.wd1.myworkdayjobs.com/en-US/External?q=Israel) | Sunday | Workday checks encountered verification or unreliable country filtering. Select Israel on the board. |
-| [Jabil](https://jabil.wd5.myworkdayjobs.com/en-US/Jabil_Careers?q=Israel) | Sunday | Workday checks encountered verification or unreliable country filtering. Select Israel on the board. |
-| [KLA](https://kla.wd1.myworkdayjobs.com/en-US/Israel) | Sunday | Workday checks encountered verification or unreliable country filtering. Select Israel on the board. |
-| [Marvell](https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers?q=Israel) | Sunday | Workday checks encountered verification or unreliable country filtering. Select Israel on the board. |
-| [Medtronic](https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers?q=Israel) | Sunday | Workday checks encountered verification or unreliable country filtering. Select Israel on the board. |
+| [Intel](https://intel.wd1.myworkdayjobs.com/en-US/External?q=Israel) | Sunday | Workday rate-limited the check. Confirm Israel on the board. |
+| [Jabil](https://jabil.wd5.myworkdayjobs.com/en-US/Jabil_Careers?q=Israel) | Sunday | Workday rate-limited the check. Confirm Israel on the board. |
+| [KLA](https://kla.wd1.myworkdayjobs.com/en-US/Israel) | Sunday | Workday rate-limited the check. Confirm Israel on the board. |
+| [Marvell](https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers?q=Israel) | Sunday | Workday rate-limited the check. Confirm Israel on the board. |
+| [Medtronic](https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers?q=Israel) | Sunday | Workday rate-limited the check. Confirm Israel on the board. |
 | [Microsoft](https://apply.careers.microsoft.com/careers?location=Israel) | Sunday | Search requests were rate limited during testing. |
-| [NVIDIA](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite?q=Israel) | Sunday | Workday checks encountered verification or unreliable country filtering. Select Israel on the board. |
-| [Philips](https://philips.wd3.myworkdayjobs.com/en-US/jobs-and-careers?q=Israel) | Sunday | Workday checks encountered verification or unreliable country filtering. Select Israel on the board. |
+| [NVIDIA](https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite?q=Israel) | Sunday | Workday rate-limited the check. Confirm Israel on the board. |
+| [Philips](https://philips.wd3.myworkdayjobs.com/en-US/jobs-and-careers?q=Israel) | Sunday | Workday rate-limited the check. Confirm Israel on the board. |
 | [Plasan](https://career.plasan.com/) | Sunday | Access was denied or verification was requested. |
 | [Plus500](https://careers.plus500.com/) | Sunday | Access was denied or verification was requested. |
 | [Qualcomm](https://careers.qualcomm.com/careers?location=Israel) | Sunday | The search returned a rate limit during full retrieval. |

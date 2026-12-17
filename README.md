@@ -36,6 +36,7 @@ Open the workflow, select **Run workflow**, and choose the default branch.
 | --- | --- |
 | [Daily job monitor](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/daily.yml) | Checks live openings, sends any pending notifications and saves the results. Open the run summary to review the listings. |
 | [Test Telegram](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/test-telegram.yml) | Sends one connection test to the configured private chat. Job history stays unchanged. |
+| [Check public Workday boards](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/workday.yml) | Tests public search pages and samples job descriptions. See the run summary for each employer. This check leaves Telegram and job history untouched. |
 
 ## How it works
 
@@ -88,9 +89,11 @@ job-hunting-monitor/
 ├── EMPLOYERS.md
 ├── README.md
 └── .github/
+    ├── workday_probe.py
     └── workflows/
         ├── daily.yml
-        └── test-telegram.yml
+        ├── test-telegram.yml
+        └── workday.yml
 ```
 
 ## Limitations

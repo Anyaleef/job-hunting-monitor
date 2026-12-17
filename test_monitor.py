@@ -259,7 +259,6 @@ class TestMatch(unittest.TestCase):
         from match import preferred_location, PROFILE
 
         for place in [
-            "נצרת",
             "Tirat Ha-Carmel",
             "טירת הכרמל",
             "טירת כרמל",
@@ -269,8 +268,6 @@ class TestMatch(unittest.TestCase):
             "Kiriat Yam",
             "Kriyat Mozkin",
             "Misgav",
-            "Akko",
-            "Acre",
             "Cesarea",
             "MATAM",
             "מת״ם",
@@ -284,6 +281,46 @@ class TestMatch(unittest.TestCase):
             )
         for place in ["Sacramento", "Migdal HaSharon", "Tel Aviv"]:
             self.assertFalse(preferred_location(place, PROFILE["preferred_locations"]))
+
+    def test_commute_review_cities(self):
+        for city in (
+            "Akko",
+            "Acre",
+            "עכו",
+            "Carmiel",
+            "Karmiel",
+            "כרמיאל",
+            "Nazareth",
+            "Nazaret",
+            "נצרת",
+            "Northern District, Akko",
+        ):
+            row = dict(vacancy("2 days per week", "Analyst"), location=city)
+            grade, why = rate(row)
+            self.assertEqual(grade, "Review", city)
+            self.assertIn("Check commute", why)
+            sent = []
+            scan({"A": lambda: [row]}, {}, sent.append)
+            self.assertIn("Manual review", sent[0])
+            self.assertEqual(
+                rate(dict(row, description="Fully remote. 2 days per week"))[0],
+                "Strong",
+            )
+            self.assertEqual(rate(dict(row, description="Full time"))[0], "Excluded")
+        for city in (
+            "Yokneam",
+            "יוקנעם",
+            "Migdal HaEmek",
+            "מגדל העמק",
+            "Caesarea",
+            "קיסריה",
+            "Akko / Haifa",
+        ):
+            self.assertEqual(
+                rate(dict(vacancy("2 days per week", "Analyst"), location=city))[0],
+                "Strong",
+                city,
+            )
 
     def test_commute_filter(self):
         for place in [
