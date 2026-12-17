@@ -988,7 +988,8 @@
       "grade": "Excluded",
       "hash": "2e332d69b6de05ff043feb6a84d0f7fee2af0da4881bcb011010daa188f7e96a",
       "last": "2026-12-17",
-      "miss": 0,
+      "miss": 1,
+      "miss_date": "2026-12-17",
       "title": "Senior Quality and Reliability Engineer, Annapurna Labs IC Q&R",
       "url": "https://www.amazon.jobs/en/jobs/10531432/senior-quality-and-reliability-engineer-annapurna-labs-ic-q-r"
     },
@@ -5420,7 +5421,8 @@
       "grade": "Excluded",
       "hash": "a179a35ec70a322bfd0faf24e441130715d862b0f6cb2a7c9812e0f32b910abb",
       "last": "2026-12-17",
-      "miss": 0,
+      "miss": 1,
+      "miss_date": "2026-12-17",
       "title": "Infrastructure Architect",
       "url": "https://elbitsystemscareer.com/job/?jid=20714"
     },
@@ -5702,7 +5704,8 @@
       "grade": "Excluded",
       "hash": "973e1c90a6b56e92a6a20cc8ae206789f3171a69848b489a846a7b734337c2fb",
       "last": "2026-12-17",
-      "miss": 0,
+      "miss": 1,
+      "miss_date": "2026-12-17",
       "title": "Company Treasurer",
       "url": "https://elbitsystemscareer.com/job/?jid=20825"
     },
@@ -5874,10 +5877,10 @@
     "20903": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "dbaf5a9e7225be071cf8e3c77e1a1bb177b9949191272451cf47f642afc182d3",
+      "hash": "2988cddb9abed09c87bc4eb1da451469be1522b7894f668c34ab0ffffd4decb9",
       "last": "2026-12-17",
       "miss": 0,
-      "title": "עובד.ת ייצור אופטיקה מדויקת",
+      "title": "Electro-Optical Manufacturing Technician",
       "url": "https://elbitsystemscareer.com/job/?jid=20903"
     },
     "20904": {
@@ -6306,7 +6309,8 @@
       "grade": "Review",
       "hash": "095a839be3a55ab919c1c3160aed30311e00afe2dfda496fb0984669ee825e9d",
       "last": "2026-12-17",
-      "miss": 0,
+      "miss": 1,
+      "miss_date": "2026-12-17",
       "section": "Report only",
       "sent": true,
       "shown_date": "2026-12-17",
@@ -6625,7 +6629,7 @@
     "21088": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "d0d5e9237747d1cf05a943884f06ca3604237279ad4791be19350d2f86df6ce8",
+      "hash": "3db5230feb29a3008d18fa6f8c65fc449b5e0486fbc3ba98ffbd219bd07e3135",
       "last": "2026-12-17",
       "miss": 0,
       "title": "Integration Engineer",
@@ -8213,6 +8217,15 @@
       "miss": 0,
       "title": "מחווט.ת ומלחימ.ה",
       "url": "https://elbitsystemscareer.com/job/?jid=21327"
+    },
+    "21329": {
+      "first": "2026-12-17",
+      "grade": "Excluded",
+      "hash": "21f3179194cb85b5786a4107c4fb026a62f3691f2545fcc068337437ef11b808",
+      "last": "2026-12-17",
+      "miss": 0,
+      "title": "עובד.ת ייצור אופטיקה משטחית",
+      "url": "https://elbitsystemscareer.com/job/?jid=21329"
     }
   },
   "Google": {
@@ -8856,10 +8869,9 @@
     "15525": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "20ddd28b462175eabcdb511a3ab5fec32aacb7b549c3a92fe24a2433da85dbdb",
-      "last": "2026-12-16",
-      "miss": 1,
-      "miss_date": "2026-12-17",
+      "hash": "242feb0dd79c0e14d2e89c3f517a36e914d67b7ced1e2b5788b23b707db45df6",
+      "last": "2026-12-17",
+      "miss": 0,
       "title": "מרכז/ת פרויקטים ואינטגרציה למחלקת הנדסה, שירות ופרויקטים בגן שורק",
       "url": "https://careers.iec.co.il/order/15525/"
     },
@@ -9045,6 +9057,15 @@
       "title": "מנהל/ת פרויקטים בתחום התקשורת הקווית, אלחוטית וסלולארית לחיפה",
       "url": "https://careers.iec.co.il/order/15699/"
     },
+    "15700": {
+      "first": "2026-12-17",
+      "grade": "Excluded",
+      "hash": "4defcc2b644d3f6978158e55ea0c333bf170d93adbedd3863d4d475e15c1a12a",
+      "last": "2026-12-17",
+      "miss": 0,
+      "title": "עובד/ת רשת עילית מתח על ועליון לחיפה",
+      "url": "https://careers.iec.co.il/order/15700/"
+    },
     "15704": {
       "first": "2026-12-16",
       "grade": "Excluded",
@@ -9118,6 +9139,15 @@
       "miss_date": "2026-12-17",
       "title": "עובד/ת בתחום אחזקת רשת מתח גבוה ונמוך לירושלים",
       "url": "https://careers.iec.co.il/order/15735/"
+    },
+    "15739": {
+      "first": "2026-12-17",
+      "grade": "Excluded",
+      "hash": "4d923c0c5111018fce8dc6cb75be9c4ef6ec7d7a74bc30af801b7c2b17a095b8",
+      "last": "2026-12-17",
+      "miss": 0,
+      "title": "מוביל/ת תהליכים ובקרה לתחום השרות המסחרי לראשון לציון",
+      "url": "https://careers.iec.co.il/order/15739/"
     },
     "15751": {
       "first": "2026-12-17",
@@ -9633,6 +9663,15 @@
       "miss": 0,
       "title": "Senior Hardware Engineer – High-Speed",
       "url": "https://careers.mobileye.com/jobs/senior-hardware-engineer-highspeed/4d129447-0cad-4b11-9825-e86b8fe09e47"
+    },
+    "4fc5e86f-bbb1-49f3-8e80-26701a41f106": {
+      "first": "2026-12-17",
+      "grade": "Excluded",
+      "hash": "9ad5bab625de963cae26e74b85d0775d30ff177854e3a34813b511094b395c35",
+      "last": "2026-12-17",
+      "miss": 0,
+      "title": "Execution Manager for 3D Perception",
+      "url": "https://careers.mobileye.com/jobs/execution-manager-for-3d-perception/4fc5e86f-bbb1-49f3-8e80-26701a41f106"
     },
     "53.36C": {
       "first": "2026-12-16",
@@ -11015,7 +11054,7 @@
     "a8cf65ef-eebc-49ed-a39e-56bcc1073f3e": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "c8551a4bcf7ca9076a151d9b87a57dd55d7ea10f6885b1e18f975169950b6ca1",
+      "hash": "1457732ad9b135d97a573ebb72246a1ff7b7ed5e9a3caedd86a33b92b56997b0",
       "last": "2026-12-17",
       "miss": 0,
       "title": "Account Manager - Israel market",
