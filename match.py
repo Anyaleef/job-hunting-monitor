@@ -88,6 +88,67 @@ def preferred_location(place, aliases):
     return any(" " + location_name(alias) + " " in place for alias in aliases)
 
 
+def fully_remote(job):
+    place = job["location"].lower()
+    title = job["title"].lower()
+    text = " ".join((place, title, job["description"].lower()))
+    if re.search(r"\bon[- ]?site\b|במשרד", place):
+        return False
+    # Remote support and occasional work from home still require a commute.
+    if re.search(
+        r"\b(?:hybrid|partially remote|on[- ]?site (?:only|required)|not (?:a |an )?(?:fully |100% )?remote|no remote|non[- ]remote)\b"
+        r"|(?:\d+|one|two|three) days? (?:per week |a week )?(?:on[- ]?site|in (?:the )?office)"
+        r"|היברידי|היברידית|נוכחות חובה|ללא (?:אפשרות ל)?עבודה מ(?:הבית|רחוק)|ימים במשרד|יומיים במשרד|אין אפשרות לעבודה מהבית",
+        text,
+    ):
+        return False
+    return bool(
+        re.search(r"\bremote\b|עבודה מהבית|עבודה מרחוק", place)
+        or re.search(r"(?:^|[-|(, ])remote[ )]*$", title)
+        or re.search(
+            r"\b(?:fully|100\s*%|completely|entirely)[ -]+(?:remote|work from home)\b"
+            r"|\b(?:this (?:role|position) is|work (?:model|arrangement):) remote\b|\bremote[- ]only\b|\b(?:location|work model|work arrangement|workplace type)\s*:\s*remote\b"
+            r"|\b(?:work|working) remotely (?:from )?anywhere\b"
+            r"|(?:עבודה|משרה) (?:מלאה )?(?:מהבית|מרחוק) (?:בלבד|באופן מלא|לחלוטין)"
+            r"|עבודה מלאה מהבית|100\s*% (?:עבודה )?(?:מהבית|מרחוק)|(?:עבודה מהבית|עבודה מרחוק) 100\s*%",
+            text,
+        )
+    )
+
+
+def location_status(job, profile):
+    place = job["location"]
+    preferred = profile["preferred_locations"]
+    nearby = profile.get("nearby_locations", [])
+    distant = profile.get("distant_locations", [])
+    regions = profile.get("distant_regions", [])
+    # Prefer a concrete local option in multi-office postings. A region alone
+    # ("North") must not override an explicit distant city ("North Tel Aviv").
+    local = [
+        s
+        for s in preferred
+        if s not in ("North", "Northern Israel", "Northern District", "צפון", "הצפון")
+    ]
+    if preferred_location(place, local + nearby):
+        return "local"
+    if fully_remote(job):
+        return "remote"
+    area = re.sub(r"\b(?:israel|il|isr|ישראל)\b", "", location_name(place)).strip()
+    # Some feeds only supply a region, with the actual office in the title.
+    if preferred_location(place, distant):
+        return "distant"
+    title = re.sub(
+        r"\bב(?=תל אביב|באר שבע|חיפה|טירת כרמל)", "", location_name(job["title"])
+    )
+    if preferred_location(title, local + nearby):
+        return "local"
+    if preferred_location(title, distant) or area in {
+        location_name(s) for s in regions
+    }:
+        return "distant"
+    return "local" if preferred_location(place, preferred) else "unknown"
+
+
 def workload(t):
     # Require employment context so travel, bonuses and grades do not count.
     for m in re.finditer(
@@ -248,10 +309,15 @@ def rate(job, p=PROFILE):
         label = str(lo) if lo == hi else f"{lo}–{hi}"
         reasons.append(f"{label}% workload")
         pt = True
+    location = location_status(job, p)
+    if location == "distant":
+        return ("Excluded", "Outside commute area")
+    remote_only = location == "remote" or fully_remote(job)
     days = [
         m
         for m in re.finditer(DAYS, t)
-        if not re.search(
+        if remote_only
+        or not re.search(
             r"from home|remote|in (?:the )?office|מהבית|במשרד",
             t[m.end() : m.end() + 18],
         )
@@ -270,12 +336,16 @@ def rate(job, p=PROFILE):
         reasons.append(
             "Confirm weekly schedule" if pt else "Part-time availability unknown"
         )
-    if re.search(r"from home|remote|in (?:the )?office|מהבית|במשרד", t) and any(
-        re.search(
-            r"from home|remote|in (?:the )?office|מהבית|במשרד",
-            t[max(0, m.start() - 20) : m.start()],
+    if (
+        not remote_only
+        and re.search(r"from home|remote|in (?:the )?office|מהבית|במשרד", t)
+        and any(
+            re.search(
+                r"from home|remote|in (?:the )?office|מהבית|במשרד",
+                t[max(0, m.start() - 20) : m.start()],
+            )
+            for m in days
         )
-        for m in days
     ):
         review = True
         reasons.append("Confirm total workdays")
@@ -300,7 +370,9 @@ def rate(job, p=PROFILE):
     ) and not list(study(t)):
         review = True
         reasons.append("Unparsed study requirement")
-    if not preferred_location(job["location"], p["preferred_locations"]):
+    if location == "remote":
+        reasons.append("Remote")
+    if location == "unknown":
         review = True
         reasons.append("Check location")
     if re.search(r"\bsenior\b|בכיר|practical engineer|הנדסאי", title) or re.search(

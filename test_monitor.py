@@ -285,6 +285,100 @@ class TestMatch(unittest.TestCase):
         for place in ["Sacramento", "Migdal HaSharon", "Tel Aviv"]:
             self.assertFalse(preferred_location(place, PROFILE["preferred_locations"]))
 
+    def test_commute_filter(self):
+        for place in [
+            "IL, Tel Aviv",
+            "North Tel Aviv",
+            "TLV",
+            "תל אביב-יפו",
+            "ת״א",
+            "Beer-Sheva - Israel",
+            "Ber Sheva",
+            "Be'er Sheva",
+            "באר שבע",
+            "ב״ש",
+            "Ra’anana",
+            "Jerusalem Area",
+            "South",
+            "Center",
+            "השפלה",
+            "IL, Herzliya",
+            "Kiryat Gat",
+            "Petah Tikva",
+        ]:
+            with self.subTest(place=place):
+                row = dict(
+                    vacancy("Industrial Engineering student. 2 days per week"),
+                    location=place,
+                )
+                self.assertEqual(rate(row), ("Excluded", "Outside commute area"))
+                sent = []
+                report, errors = scan({"A": lambda: [row]}, {}, sent.append)
+                self.assertFalse(errors)
+                self.assertFalse(sent)
+                self.assertNotIn(row["url"], report)
+
+    def test_local_options(self):
+        for place in [
+            "Haifa",
+            "חיפה",
+            "Tirat HaCarmel",
+            "טירת כרמל",
+            "Kiryat Haim",
+            "עתלית",
+            "IL, Tel Aviv / Haifa",
+            "North",
+            "Nesher",
+            "Haifa Center",
+        ]:
+            with self.subTest(place=place):
+                self.assertEqual(
+                    rate(dict(vacancy("2 days per week", "Planner"), location=place))[
+                        0
+                    ],
+                    "Strong",
+                )
+        self.assertEqual(
+            rate(dict(vacancy("2 days per week", "Planner"), location="Israel"))[0],
+            "Review",
+        )
+
+    def test_remote_exception(self):
+        for place, desc in [
+            ("Tel Aviv (Remote)", ""),
+            ("באר שבע", "עבודה מהבית בלבד"),
+            ("TLV", "Fully remote"),
+            ("Beer Sheva", "100% remote"),
+            ("Remote - Israel", ""),
+        ]:
+            with self.subTest(place=place, desc=desc):
+                grade, reason = rate(
+                    dict(vacancy("2 days per week. " + desc, "Analyst"), location=place)
+                )
+                self.assertEqual(grade, "Strong")
+                self.assertIn("Remote", reason)
+        for desc in [
+            "Hybrid",
+            "Remote support for users",
+            "Work from home twice a week",
+            "Not fully remote",
+            "Hybrid or fully remote with 2 days in the office",
+            "עבודה היברידית",
+            "Full time. Fully remote",
+            "Fully remote. BSc in Computer Science",
+            "Fully remote. 4 days per week",
+        ]:
+            with self.subTest(desc=desc):
+                self.assertEqual(
+                    rate(
+                        dict(
+                            vacancy("2 days per week. " + desc, "Analyst"),
+                            location="Tel Aviv",
+                        )
+                    )[0],
+                    "Excluded",
+                )
+
     def test_workload(self):
         for body, grade in [
             ("20% position", "Potential"),

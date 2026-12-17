@@ -16,3 +16,32 @@ preferred_locations = [
   "Akko", "Acre", "Akka", "Acco", "עכו", "Matam", "מתם", "Misgav", "Misgáv", "משגב"
 ]
 fields = ["product", "project", "pmo", "analyst", "analytics", "business intelligence", "operations", "process improvement", "human factors", "usability", "ux research", "implementation", "automation", "quality", "qa", "erp", "sap", "information systems", "planning", "planner", "procurement", "supply chain", "logistics", "data science", "data analysis", "coordinator", "מוצר","פרויקט","פרוייקט","אנליסט","ניתוח נתונים","תפעול","תהליכים","גורמי אנוש","חוויית משתמש","הטמעה","אוטומציה","איכות","מערכות מידע","תכנון","תפ״י","רכש","שרשרת אספקה","לוגיסטיקה"]
+
+# A specific city takes priority over a broad region such as "North".
+nearby_locations = [
+  "Haifa Bay", "Haifa Port", "Hof HaCarmel", "חוף הכרמל", "מפרץ חיפה", "צ'ק פוסט", "Check Post",
+  "Tirat Hakarmel", "Tirat Hacarmel", "Tirat Karmel", "TiratCarmel", "TiratHaCarmel",
+  "Kiryat Haim", "Kiryat Hayim", "Kiryat Motzkin", "Kiryat Shmuel", "Kiryat Tivon", "Tivon",
+  "קרית חיים", "קריית חיים", "קרית שמואל", "קריית שמואל", "טבעון", "קרית טבעון", "קריית טבעון",
+  "Atlit", "עתלית", "Yagur", "יגור", "Rechasim", "רכסים", "Kfar Hasidim", "כפר חסידים",
+  "Ramat Yishai", "רמת ישי", "Ein Carmel", "עין כרמל", "Hahotrim", "החותרים"
+]
+distant_locations = [
+  "Tel Aviv", "TelAviv", "TLV", "Tel Abib", "תל אביב", "תל-אביב", "ת״א", "תלאביב", "Jaffa", "יפו", "Gush Dan", "גוש דן",
+  "Ramat Gan", "רמת גן", "Givatayim", "Givataim", "גבעתיים", "Bnei Brak", "Bne Brak", "בני ברק",
+  "Petah Tikva", "Petach Tikva", "Petah Tikvah", "Petach Tikvah", "פתח תקווה", "פתח תקוה", "פ״ת",
+  "Herzliya", "Herzlia", "Hertzliya", "Hertzlia", "הרצליה", "Raanana", "Ra Anana", "רעננה",
+  "Hod Hasharon", "Hod Ha Sharon", "הוד השרון", "Kfar Saba", "Kefar Sava", "Kfar Sava", "כפר סבא", "Netanya", "נתניה",
+  "Ramat Hasharon", "רמת השרון", "Rosh Haayin", "Rosh Ha Ayin", "ראש העין", "Yehud", "יהוד", "Or Yehuda", "אור יהודה",
+  "Holon", "חולון", "Bat Yam", "בת ים", "Rishon Lezion", "Rishon Le Zion", "Rishon Letsiyon", "ראשון לציון", "ראשל״צ",
+  "Rehovot", "Rechovot", "רחובות", "Ness Ziona", "Nes Ziona", "נס ציונה", "Yavne", "יבנה", "Lod", "לוד", "Ramla", "רמלה",
+  "Airport City", "איירפורט סיטי", "Modiin", "Modi in", "מודיעין", "Jerusalem", "ירושלים", "Beit Shemesh", "בית שמש",
+  "Ashdod", "אשדוד", "Ashkelon", "אשקלון", "Kiryat Gat", "קרית גת", "קריית גת", "Sderot", "שדרות",
+  "Beer Sheva", "Beersheva", "Be er Sheva", "Ber Sheva", "Beer Sheba", "Beersheba", "Be er Sheba", "באר שבע", "בארשבע", "ב״ש",
+  "Negev", "נגב", "Dimona", "דימונה", "Eilat", "אילת", "Ofakim", "אופקים", "Netivot", "נתיבות",
+  "Kiryat Shmona", "Kiryat Shemona", "קריית שמונה", "קרית שמונה", "Golan Heights", "רמת הגולן"
+]
+distant_regions = [
+  "Center", "Centre", "Central", "Central District", "Central Israel", "מרכז", "המרכז", "אזור המרכז",
+  "South", "Southern District", "Southern Israel", "דרום", "הדרום", "Shfela", "Shefela", "שפלה", "השפלה"
+]
