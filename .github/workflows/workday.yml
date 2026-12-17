@@ -1,0 +1,19 @@
+name: Check public Workday boards
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workday_probe.py', '.github/workflows/workday.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=. python .github/workday_probe.py
