@@ -4719,7 +4719,8 @@
       "grade": "Excluded",
       "hash": "d6b817f64e21a706cc1accbedcc6f551932142c48223d4a4991ef20d2d541824",
       "last": "2026-12-17",
-      "miss": 0,
+      "miss": 1,
+      "miss_date": "2026-12-17",
       "title": "Electromagnetic Transmission Systems R&D Expert",
       "url": "https://elbitsystemscareer.com/job/?jid=20220"
     },
@@ -5843,7 +5844,8 @@
       "grade": "Excluded",
       "hash": "b3a258b5b3eb2bdcac152a48fdc7aa35758e77bb302d6bc76943cfa53868d434",
       "last": "2026-12-17",
-      "miss": 0,
+      "miss": 1,
+      "miss_date": "2026-12-17",
       "title": "System Engineer",
       "url": "https://elbitsystemscareer.com/job/?jid=20878"
     },
@@ -8226,6 +8228,15 @@
       "miss": 0,
       "title": "עובד.ת ייצור אופטיקה משטחית",
       "url": "https://elbitsystemscareer.com/job/?jid=21329"
+    },
+    "21332": {
+      "first": "2026-12-17",
+      "grade": "Excluded",
+      "hash": "4149d36e05acd0829183684fd16c8fe9fa75bf875ab4df18b6ccc0c48ffc274c",
+      "last": "2026-12-17",
+      "miss": 0,
+      "title": "Backend Team Leader- OriginAI",
+      "url": "https://elbitsystemscareer.com/job/?jid=21332"
     }
   },
   "Google": {
@@ -8857,6 +8868,15 @@
       "title": "מהנדס/ת חשמל לבדיקות מעבדה בגן שורק ובית דגן",
       "url": "https://careers.iec.co.il/order/15451/"
     },
+    "15513": {
+      "first": "2026-12-17",
+      "grade": "Excluded",
+      "hash": "76ab7c66fd565cae5fcc6153ae23a59c81550494ef37d7483572d5d83600d95c",
+      "last": "2026-12-17",
+      "miss": 0,
+      "title": "מנהל/ת רשת תקשורת ואבטחת רשת לראשון לציון (גן שורק )",
+      "url": "https://careers.iec.co.il/order/15513/"
+    },
     "15518": {
       "first": "2026-12-16",
       "grade": "Excluded",
@@ -9053,7 +9073,8 @@
       "grade": "Excluded",
       "hash": "827d0175205a2ba5daf0a5cfd129f68b224a2f3514362aa435e111b7ee65603d",
       "last": "2026-12-17",
-      "miss": 0,
+      "miss": 1,
+      "miss_date": "2026-12-17",
       "title": "מנהל/ת פרויקטים בתחום התקשורת הקווית, אלחוטית וסלולארית לחיפה",
       "url": "https://careers.iec.co.il/order/15699/"
     },
@@ -9110,6 +9131,15 @@
       "miss": 0,
       "title": "עובד/ת חדר מבצעים לאגף ביטחון ארצי בראשון לציון",
       "url": "https://careers.iec.co.il/order/15716/"
+    },
+    "15717": {
+      "first": "2026-12-17",
+      "grade": "Excluded",
+      "hash": "091464bd87eeaa0dbe0999f202c1ee72b3b1a6b56e4f8a5bbd47395c3edef81e",
+      "last": "2026-12-17",
+      "miss": 0,
+      "title": "אחראי/ת תפעול תשתיות תמסורת לראשון לציון",
+      "url": "https://careers.iec.co.il/order/15717/"
     },
     "15720": {
       "first": "2026-12-16",
@@ -9170,10 +9200,10 @@
     "15753": {
       "first": "2026-12-17",
       "grade": "Excluded",
-      "hash": "391d5d2508df53351c0eb218e85c9119ab50df936cf2e12e5d4da87e02dae846",
+      "hash": "f65680adb08609c25b1a7273e87efc0134539ffaa61460d4252211be472eb3ab",
       "last": "2026-12-17",
       "miss": 0,
-      "title": "נציג שירות למוקד 103 בבאר שבע",
+      "title": "נציג/ת שירות למוקד 103 בבאר שבע",
       "url": "https://careers.iec.co.il/order/15753/"
     }
   },
@@ -9228,7 +9258,8 @@
       "grade": "Excluded",
       "hash": "d278d057e8c62bfe2c3436794617b3dec5dadae08dada2be0c77b9c7a7c227df",
       "last": "2026-12-17",
-      "miss": 0,
+      "miss": 1,
+      "miss_date": "2026-12-17",
       "title": "Semiconductor Quality & Reliability Engineer",
       "url": "https://careers.mobileye.com/jobs/semiconductor-quality-reliability-engineer/0540e217-a692-4847-8c81-46d1c9c02c6e"
     },
@@ -9352,11 +9383,11 @@
     "1B.478": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "21de6850baacb6065b477c2898258b6f1938c1355649da5faf813a86d6fabd34",
+      "hash": "baeb40b31302b20d62b650e3a064353a8d5a40e1fb657ec941b87ca822227442",
       "last": "2026-12-17",
       "miss": 0,
-      "title": "Interconnect, Harness & Test Rig Engineer",
-      "url": "https://careers.mobileye.com/jobs/interconnect-harness-test-rig-engineer/1B.478"
+      "title": "Interconnect, Harness & Test Jig Engineer",
+      "url": "https://careers.mobileye.com/jobs/interconnect-harness-test-jig-engineer/1B.478"
     },
     "1B.47B": {
       "first": "2026-12-16",
@@ -9507,7 +9538,8 @@
       "grade": "Excluded",
       "hash": "c5283a7adc37fb864c8fe963904c7041c9e0bfb7e8140093e1f23c705fcbf974",
       "last": "2026-12-17",
-      "miss": 0,
+      "miss": 1,
+      "miss_date": "2026-12-17",
       "title": "Semiconductor Quality & Reliability Engineer",
       "url": "https://careers.mobileye.com/jobs/semiconductor-quality-reliability-engineer/32b2bae5-bb30-49fa-b7df-41387fcdc5c9"
     },
@@ -9876,7 +9908,8 @@
       "grade": "Excluded",
       "hash": "c09621602496d7cf3669db231370e496b7de2e59e39b26f7c6ed5b126c2c5842",
       "last": "2026-12-17",
-      "miss": 0,
+      "miss": 1,
+      "miss_date": "2026-12-17",
       "title": "Software Developer (Development Infrastructure) - Temporary Position",
       "url": "https://careers.mobileye.com/jobs/software-developer-development-infrastructure-temporary-position/759d73fc-b558-427e-821a-6858137efee7"
     },
@@ -11054,7 +11087,7 @@
     "a8cf65ef-eebc-49ed-a39e-56bcc1073f3e": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "1457732ad9b135d97a573ebb72246a1ff7b7ed5e9a3caedd86a33b92b56997b0",
+      "hash": "c8551a4bcf7ca9076a151d9b87a57dd55d7ea10f6885b1e18f975169950b6ca1",
       "last": "2026-12-17",
       "miss": 0,
       "title": "Account Manager - Israel market",
@@ -11180,7 +11213,7 @@
     "f584b569-eb43-43ac-9e0e-bde34f423174": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "bc2c91125ee93821a83ef7c605f2dfef1ee666384c18d689925b7c8840a0f091",
+      "hash": "d41b880193de89926b6fce53b424ff8bc47113d3edbb8ad43246de656003eff9",
       "last": "2026-12-17",
       "miss": 0,
       "title": "Senior AI Software Engineer - Payments Group",
