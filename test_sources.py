@@ -222,3 +222,58 @@ class RetryTests(TestCase):
             _, errors = scan(collect({"IBM": reader}, state), state)
         self.assertFalse(errors)
         self.assertEqual(reader.call_count, 3)
+
+
+class WixTests(TestCase):
+    @patch("browser_jobs.wix_locations")
+    @patch("browser_jobs.wix_postings")
+    def test_wix(self, postings, locations):
+        from match import rate
+
+        self.assertIn("Wix", SOURCES)
+        self.assertNotIn("Wix", MANUAL)
+        self.assertEqual(PAGES["Wix"], "https://careers.wix.com/positions")
+        row = dict(
+            postingNumber="123",
+            _id="REF-123",
+            title="Analyst",
+            country="Israel",
+            isFulltime=False,
+            isStudent=True,
+            jobDescription="<p>Assist in planning and analysis. 2 days per week.</p>",
+            qualifications="BSc in Industrial Engineering.",
+        )
+        postings.return_value = [dict(row, country="Lithuania"), row]
+        locations.return_value = {"123": {"location": {"city": "Haifa"}}}
+        (job,) = list(SOURCES["Wix"]())
+        self.assertEqual(job["url"], "https://careers.wix.com/position/REF-123")
+        self.assertEqual(job["location"], "Haifa")
+        self.assertEqual(rate(job)[0], "Strong")
+        locations.return_value["123"]["location"]["city"] = "Tel Aviv"
+        self.assertEqual(rate(next(SOURCES["Wix"]()))[0], "Excluded")
+        row["isRemote"] = True
+        self.assertEqual(rate(next(SOURCES["Wix"]()))[0], "Strong")
+        row["isFulltime"] = True
+        self.assertEqual(rate(next(SOURCES["Wix"]()))[0], "Excluded")
+        row["qualifications"] = ""
+        self.assertIn("failed", next(SOURCES["Wix"]()))
+
+    @patch("collectors.read")
+    def test_wix_country_filter(self, read):
+        from browser_jobs import wix_locations
+        from collectors import SourceError
+
+        read.return_value = json.dumps(
+            {
+                "totalFound": 1,
+                "content": [
+                    {
+                        "id": "123",
+                        "company": {"identifier": "Wix2"},
+                        "location": {"country": "us"},
+                    }
+                ],
+            }
+        )
+        with self.assertRaises(SourceError):
+            wix_locations()

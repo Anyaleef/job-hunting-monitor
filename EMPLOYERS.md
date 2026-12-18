@@ -1,6 +1,6 @@
 # Employer directory
 
-**32 employers** · 11 daily checks · 21 Sunday links
+**32 employers** · 12 daily checks · 20 Sunday links
 
 All 11 Workday boards remain on the Sunday list. The [browser check](https://github.com/Anyaleef/job-hunting-monitor/actions/runs/50017178885) and [NVIDIA follow-up](https://github.com/Anyaleef/job-hunting-monitor/actions/runs/50017353906) encountered rate limits. The [Workday availability check](https://github.com/Anyaleef/job-hunting-monitor/actions/workflows/workday.yml) can test access again without sending notifications.
 
@@ -17,6 +17,7 @@ All 11 Workday boards remain on the Sunday list. The [browser check](https://git
 | [Mobileye](https://careers.mobileye.com/jobs) | Daily | Israeli locations on the global job board. |
 | [monday.com](https://monday.com/careers/) | Daily | Israel listings across the global results. |
 | [Tower](https://careers.towersemi.com/search-jobs/) | Daily | Israeli vacancies and descriptions. |
+| [Wix](https://careers.wix.com/positions) | Daily | Israeli openings from Wix’s positions page, with office locations from its public SmartRecruiters feed. |
 | [Applied Materials](https://amat.wd1.myworkdayjobs.com/en-US/External?q=Israel) | Sunday | Workday rate-limited the check. Confirm Israel on the board. |
 | [Broadcom](https://broadcom.wd1.myworkdayjobs.com/en-US/External_Career?q=Israel) | Sunday | Workday rate-limited the check. Confirm Israel on the board. |
 | [Check Point](https://careers.checkpoint.com/index.php?a=search&fa%5B%5D=country_ss%3AIsrael&module=cpcareers&q=&sort=) | Sunday | Access was denied or verification was requested. |
@@ -36,7 +37,6 @@ All 11 Workday boards remain on the Sunday list. The [browser check](https://git
 | [Qualcomm](https://careers.qualcomm.com/careers?location=Israel) | Sunday | The search returned a rate limit during full retrieval. |
 | [Rafael](https://career.rafael.co.il/) | Sunday | The site denied access to the hosted runner. |
 | [SAP](https://careers.sap.com/go/SAP-Jobs-in-Israel/851401/) | Sunday | Israel category returned no postings during verification. Check the main search as well. |
-| [Wix](https://careers.wix.com/) | Sunday | Job links loaded but the description test timed out. |
 | [ZIM](https://www.zim.com/careers/job-opportunities?location=IL) | Sunday | Access was denied or verification was requested. |
 
 [Back to the project](README.md)

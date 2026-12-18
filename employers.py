@@ -44,7 +44,7 @@ PAGES.update(
         "IBM": "https://www.ibm.com/us-en/careers/search?field_keyword_05%5B0%5D=Israel",
         "SAP": "https://careers.sap.com/go/SAP-Jobs-in-Israel/851401/",
         "Check Point": "https://careers.checkpoint.com/index.php?a=search&fa%5B%5D=country_ss%3AIsrael&module=cpcareers&q=&sort=",
-        "Wix": "https://careers.wix.com/",
+        "Wix": "https://careers.wix.com/positions",
         "monday.com": "https://monday.com/careers/",
         "Mobileye": "https://careers.mobileye.com/jobs",
         "Israel Electric Corporation": "https://careers.iec.co.il/",

@@ -1,5 +1,5 @@
 from employers import PAGES
-from browser_jobs import rendered, elbit
+from browser_jobs import rendered, elbit, wix
 from collectors import CANDIDATES, SourceError, describe_error
 import re, time, subprocess, json
 
@@ -93,6 +93,7 @@ SOURCES = {
     "Tower": tower,
     "Elbit Systems": elbit,
     "monday.com": lambda: rendered("monday.com"),
+    "Wix": wix,
     "IBM": lambda: rendered("IBM"),
     **{name: CANDIDATES[name] for name in ACTIVE},
 }

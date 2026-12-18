@@ -17,7 +17,6 @@ def rendered(name):
             raise SourceError(f"Careers page returned HTTP {response.status}")
         selector = {
             "IBM": 'a[href*="JobDetail"]',
-            "Wix": 'a[href*="/position/"]',
             "monday.com": 'a[href*="/careers/"]',
         }[name]
         links = page.locator(selector)
@@ -30,7 +29,6 @@ def rendered(name):
                 path = urlsplit(url)
                 if path.hostname not in {
                     "careers.ibm.com",
-                    "careers.wix.com",
                     "monday.com",
                 }:
                     continue
@@ -44,9 +42,6 @@ def rendered(name):
                             f"Could not confirm Israel on IBM results page {page_no}"
                         )
                     title, loc = lines[1], lines[-1]
-                elif name == "Wix":
-                    k = path.path.split("/")[-1]
-                    title, loc = lines[0] if lines else "", "Tel Aviv"
                 else:
                     if not re.fullmatch(
                         r"/careers/[\da-f-]{36}/?", path.path
@@ -59,8 +54,6 @@ def rendered(name):
                 btn = page.get_by_role(
                     "button", name=re.compile("^Next page|^Load more", re.I)
                 ).first
-            elif name == "Wix":
-                btn = page.get_by_text("Load More Positions", exact=True).first
             else:
                 btn = page.locator(
                     f'a.pagination-link[aria-label="Page {page_no+1}"]'
@@ -77,11 +70,7 @@ def rendered(name):
         if not rows:
             raise SourceError("No verified links")
         if name != "IBM":
-            pattern = (
-                r"Showing (\d+) positions"
-                if name == "Wix"
-                else r"Tel-Aviv, IL\s*(\d+) positions"
-            )
+            pattern = r"Tel-Aviv, IL\s*(\d+) positions"
             m = re.search(pattern, page.locator("body").inner_text())
             if m and int(m[1]) != len(rows):
                 raise SourceError("Listing count mismatch")
@@ -106,15 +95,7 @@ def rendered(name):
                         raise
                     page.wait_for_timeout(2000)
 
-        if name == "Wix":
-            for k, title, loc, url in rows.values():
-                desc = body(k, url)
-                title = page.locator("h1").first.inner_text()
-                if not title or len(desc) < 150:
-                    raise SourceError("Missing posting")
-                yield dict(id=k, title=title, location=loc, url=url, description=desc)
-        else:
-            yield from details(rows.values(), body)
+        yield from details(rows.values(), body)
         browser.close()
 
 
@@ -181,3 +162,124 @@ def elbit_job(key, row):
         return listing(key, title, str(place), url, desc)
     except Exception as exc:
         return dict(id=key, url=url, title=title, failed=describe_error(exc))
+
+
+def wix_postings():
+    """Read the same complete job list used by the Wix positions page."""
+    import base64, gzip, json
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page()
+        with page.expect_response(
+            lambda r: urlsplit(r.url).hostname == "careers.wix.com"
+            and urlsplit(r.url).path.endswith("/getAllPostings.ajax")
+            and r.request.method != "OPTIONS",
+            timeout=45000,
+        ) as response:
+            page.goto(PAGES["Wix"], wait_until="domcontentloaded", timeout=45000)
+        result = response.value
+        if not result.ok:
+            raise SourceError(f"Wix listings returned HTTP {result.status}")
+        postings = result.json()["result"]
+        if isinstance(postings, str):
+            postings = json.loads(gzip.decompress(base64.b64decode(postings)))
+        browser.close()
+    if not isinstance(postings, list) or not postings:
+        raise SourceError("Missing Wix postings")
+    return postings
+
+
+def wix_locations():
+    """Wix stores numeric office IDs. Join its public recruiting feed for city names."""
+    import json
+    from collectors import read, paginated
+
+    def batch(offset):
+        data = json.loads(
+            read(
+                f"https://api.smartrecruiters.com/v1/companies/Wix2/postings?country=il&limit=100&offset={offset}"
+            )
+        )
+        rows = []
+        for info in data["content"]:
+            if (
+                info["company"]["identifier"] != "Wix2"
+                or info["location"]["country"].lower() != "il"
+            ):
+                raise SourceError(
+                    "Wix location feed returned an unexpected employer or country"
+                )
+            rows.append((str(info["id"]), info))
+        return data["totalFound"], rows
+
+    return dict(paginated(batch))
+
+
+def wix():
+    from collectors import clean, listing
+
+    rows = wix_postings()
+    places = wix_locations()
+    seen = set()
+    for row in rows:
+        if not row.get("country"):
+            raise SourceError("Wix posting without a country")
+        if row["country"].strip().lower() not in ("israel", "il", "ישראל"):
+            continue
+        key = str(row["postingNumber"])
+        slug = row["_id"]
+        if (
+            not key.isdecimal()
+            or not re.fullmatch(r"[a-zA-Z0-9_-]+", slug)
+            or not slug.endswith(key)
+        ):
+            raise SourceError("Invalid Wix posting link")
+        if key in seen:
+            raise SourceError("Duplicate Wix posting number")
+        seen.add(key)
+        url = "https://careers.wix.com/position/" + slug
+        try:
+            info = places.get(key, {})
+            location = info.get("location", {})
+            city = location.get("city") or "Israel"
+            if location.get("hybrid"):
+                city += " (Hybrid)"
+            elif row.get("isRemote") or location.get("remote"):
+                city += " (Remote)"
+            scope = (
+                "Full-time"
+                if row["isFulltime"]
+                else info.get("typeOfEmployment", {}).get("label", "")
+            )
+            body = clean(row["jobDescription"])
+            qualifications = clean(row["qualifications"])
+            if not body or not qualifications:
+                raise SourceError("Missing Wix description or qualifications")
+            description = " ".join(
+                [
+                    scope,
+                    "Student" if row.get("isStudent") else "",
+                    "Intern" if row.get("isIntern") else "",
+                    body,
+                    qualifications,
+                    clean(row.get("additionalInformation")),
+                ]
+            )
+            yield listing(key, row["title"], city, url, description)
+        except Exception as exc:
+            yield dict(
+                id=key,
+                title=row.get("title", "Wix"),
+                url=url,
+                failed=describe_error(exc),
+            )
+    print(
+        "Wix worldwide",
+        len(rows),
+        "Israel",
+        len(seen),
+        "matched location records",
+        len(seen & places.keys()),
+        flush=True,
+    )
