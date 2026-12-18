@@ -36,6 +36,8 @@ jobs:
                               print("WIX IL",sum("Tel Aviv" in str(x) for x in obj))
                           if obj: show(obj[0],level+1)
                       else: print("WIX",str(obj)[:100])
+                  import gzip,base64
+                  data=json.loads(gzip.decompress(base64.b64decode(data["result"])))
                   show(data)
               page.on("response",inspect)
               page.goto("https://careers.wix.com/positions",wait_until="domcontentloaded",timeout=45000)
