@@ -20,19 +20,24 @@ jobs:
           with sync_playwright() as p:
               b=p.chromium.launch()
               page=b.new_page()
-              page.on('response',lambda r: print('WIX',r.status,r.url.split('?')[0][:150]) if 'postings' in r.url.lower() or 'smartrecruiters' in r.url.lower() else None)
-              page.goto('https://careers.wix.com/positions',wait_until='domcontentloaded',timeout=45000)
-              page.wait_for_timeout(8500)
-              print("WIX",page.locator('body').inner_text()[:600].replace('\n',' '))
-              links=page.locator('a[href*="/position/"]')
-              print('WIX',links.evaluate_all('els=>els.slice(0,3).map(e=>[e.href,e.innerText])'))
-              for i in range(30):
-                  btn=page.get_by_text('Load More Positions',exact=True).first
-                  if not btn.is_visible() or not btn.is_enabled(): break
-                  btn.click(timeout=5000)
-                  page.wait_for_timeout(1400)
-              rows=links.evaluate_all('els=>els.map(e=>[e.href,e.innerText])')
-              print('WIX total',len(rows),len(set(x[0] for x in rows)))
-              data=json.load(urllib.request.urlopen('https://api.smartrecruiters.com/v1/companies/Wix2/postings?country=il&limit=100'))
-              print('WIX feed',data['totalFound'],sum(any(j['id'] in url for url,t in rows) for j in data['content']),sum(any(j['name'].lower() in t.lower() for url,t in rows) for j in data['content']))
-              print('WIX IL',len([t for url,t in rows if 'Israel' in t or 'Tel Aviv' in t]))
+              def inspect(r):
+                  if "getAllPostings.ajax" not in r.url: return
+                  data=r.json()
+                  def show(obj,level=0):
+                      if level>5: return
+                      if isinstance(obj,dict):
+                          print("WIX fields", list(obj)[:60])
+                          for k,v in obj.items():
+                              if isinstance(v,list) and len(v)>30 or level<2: show(v,level+1)
+                      elif isinstance(obj,list):
+                          print("WIX rows",len(obj))
+                          if len(obj)>30:
+                              print("WIX sample",json.dumps(obj[0])[:450])
+                              print("WIX IL",sum("Tel Aviv" in str(x) for x in obj))
+                          if obj: show(obj[0],level+1)
+                      else: print("WIX",str(obj)[:100])
+                  show(data)
+              page.on("response",inspect)
+              page.goto("https://careers.wix.com/positions",wait_until="domcontentloaded",timeout=45000)
+              page.wait_for_timeout(7000)
+              b.close()
