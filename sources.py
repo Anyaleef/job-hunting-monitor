@@ -97,4 +97,20 @@ SOURCES = {
     "IBM": lambda: rendered("IBM"),
     **{name: CANDIDATES[name] for name in ACTIVE},
 }
-MANUAL = sorted(set(PAGES) - set(SOURCES), key=str.lower)
+# Explicit lists prevent a new or disabled collector from creating weekly work.
+WEEKLY = ("Rafael", "Intel", "KLA", "Medtronic", "Philips", "ZIM")
+MONTHLY = (
+    "Applied Materials",
+    "Broadcom",
+    "Flex",
+    "GE HealthCare",
+    "IAI",
+    "Marvell",
+    "Microsoft",
+    "NVIDIA",
+    "Plasan",
+    "Plus500",
+    "Qualcomm",
+)
+PAUSED = ("Check Point", "Jabil", "SAP")
+MANUAL = WEEKLY + MONTHLY

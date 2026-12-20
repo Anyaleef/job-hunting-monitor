@@ -2,23 +2,35 @@ from unittest import TestCase
 from unittest.mock import patch
 from collectors import paginated, mobileye, iec, amazon, details, apple_data
 from monitor import collect, reminder, scan
-from sources import PAGES, MANUAL, SOURCES
+from sources import PAGES, MANUAL, SOURCES, WEEKLY, MONTHLY, PAUSED
 import json
 
 
 class CoverageTests(TestCase):
     def test_directory(self):
         self.assertGreaterEqual(len(PAGES), 32)
-        self.assertFalse(set(SOURCES) & set(MANUAL))
-        self.assertEqual(set(PAGES), set(SOURCES) | set(MANUAL))
-        messages = []
-        reminder({}, "2026-12-20", messages.append)
-        self.assertEqual(len(messages), 1)
-        self.assertLess(len(messages[0]), 4096)
-        for key in MANUAL:
-            self.assertIn(PAGES[key].replace("&", "&amp;"), messages[0])
-        for key in SOURCES:
-            self.assertNotIn(PAGES[key], messages[0])
+        self.assertCountEqual(PAGES.keys(), [*SOURCES, *WEEKLY, *MONTHLY, *PAUSED])
+        self.assertEqual(MANUAL, WEEKLY + MONTHLY)
+        messages, state = [], {}
+        for day in (
+            "2026-12-27",
+            "2027-01-03",
+            "2027-01-03",
+            "2027-01-10",
+            "2027-02-07",
+        ):
+            reminder(state, day, messages.append)
+        self.assertEqual(len(messages), 4)
+        from html import escape
+
+        for index, message in enumerate(messages):
+            monthly = index in (1, 3)
+            self.assertEqual("Monthly check" in message, monthly)
+            expected = WEEKLY + MONTHLY if monthly else WEEKLY
+            self.assertLess(len(message), 4096)
+            self.assertEqual(message.count("href="), len(expected))
+            for key in PAGES:
+                self.assertEqual(escape(PAGES[key]) in message, key in expected, key)
 
     @patch("collectors.time.sleep")
     def test_pagination(self, _):

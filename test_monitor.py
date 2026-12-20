@@ -451,6 +451,28 @@ class TestMatch(unittest.TestCase):
         self.assertIn("career.rafael.co.il/", sent[0])
         self.assertIn("myworkdayjobs.com", sent[0])
 
+    def test_previous_review_and_report_counts(self):
+        from alerts import deliver, report_summary
+
+        pending = [
+            (2, dict(section="Potential", sent=True), None),
+            (5, dict(section="Review", sent=True), None),
+        ]
+        pending.extend(
+            (5, dict(section="Report only", sent=True), None) for _ in range(68)
+        )
+        messages, errors = [], []
+        deliver(pending, messages.append, "2026-12-20", errors)
+        self.assertFalse(errors)
+        self.assertEqual(len(messages), 1)
+        self.assertIn(
+            "Matching positions: 1\n• Positions for review: 1\n• Report only: 68",
+            messages[0],
+        )
+        self.assertIn(
+            "Report only: 1", report_summary([(5, {"section": "Unverified links"})], [])
+        )
+
     def test_ranked_messages(self):
         rows = [
             dict(

@@ -34,7 +34,7 @@ PAGES.update(
     {
         "Apple": "https://jobs.apple.com/en-il/search?location=israel-ISR",
         "Elbit Systems": "https://elbitsystemscareer.com/jobs/",
-        "IAI": "https://jobs.iai.co.il/",
+        "IAI": "https://jobs.iai.co.il/students/",
         "Plasan": "https://career.plasan.com/",
         "ADAMA": "https://careers.adama.com/search/?q=&locationsearch=Israel",
         "Google": "https://www.google.com/about/careers/applications/jobs/results/?location=Israel",
@@ -57,6 +57,22 @@ PAGES.update(
         "Rafael": "https://career.rafael.co.il/",
     }
 )
+
+
+# Workday uses different filter keys by tenant. A keyword search is only
+# a starting point where no stable country facet is available.
+for employer, keyword in {
+    "Intel": "Haifa",
+    "KLA": "student",
+    "Medtronic": "Yoqneam",
+    "Philips": "Haifa",
+    "GE HealthCare": "Haifa",
+    "NVIDIA": "Yokneam",
+    "Applied Materials": "Migdal",
+}.items():
+    PAGES[employer] = wd(employer)[0] + "?q=" + keyword
+PAGES["Marvell"] = wd("Marvell")[0] + "?Country=084562884af243748dad7c84c304d89a"
+PAGES["Jabil"] = wd("Jabil")[0] + "?Location_Country=084562884af243748dad7c84c304d89a"
 
 
 def endpoint(name):

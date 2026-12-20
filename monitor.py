@@ -4,7 +4,7 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from match import rate, needs_review_alert
-from sources import SOURCES, PAGES, MANUAL
+from sources import SOURCES, PAGES, WEEKLY, MONTHLY
 from concurrent.futures import ThreadPoolExecutor
 from collectors import SourceError, describe_error
 from alerts import notify, rating, card, deliver
@@ -86,8 +86,8 @@ def scan(sources, state, send=None):
     today = datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()
     summary = [
         "# Job monitor · " + today,
-        f"Daily sources · {len(sources)} · Sunday links · {len(MANUAL)}",
-        " · ".join(f"[{name}]({PAGES[name]})" for name in MANUAL),
+        f"Daily sources · {len(sources)} · Weekly links · {len(WEEKLY)} · Monthly links · {len(MONTHLY)}",
+        "[Employer directory](https://github.com/Anyaleef/job-hunting-monitor/blob/main/EMPLOYERS.md)",
         "",
     ]
     errors = []
@@ -232,20 +232,23 @@ def scan(sources, state, send=None):
 
 
 def reminder(state, today, send):
-    if date.fromisoformat(today).weekday() != 6 or state.get("_reminder_date") == today:
+    day = date.fromisoformat(today)
+    if day.weekday() != 6 or state.get("_reminder_date") == today:
         return
-    flex = html.escape(PAGES["Flex"])
-    rafael = PAGES["Rafael"]
-    extra = "".join(
-        f'\n• <a href="{html.escape(PAGES[n])}">{html.escape(n)}</a>'
-        for n in MANUAL
-        if n not in ("Flex", "Rafael")
-    )
-    send(
-        "<b>👀 Weekly job check reminder</b>\n\n"
-        f'• Flex · Israel openings\n<a href="{flex}">{flex}</a>\n\n'
-        f'• Rafael · Careers\n<a href="{rafael}">{rafael}</a>\n' + extra
-    )
+
+    def links(names):
+        return "\n".join(
+            f'• <a href="{html.escape(PAGES[n])}">{html.escape(n)}</a>' for n in names
+        )
+
+    sections = [
+        "<b>👀 Weekly job check reminder</b>",
+        "These sites need a manual check. Openings are unconfirmed.",
+        links(WEEKLY),
+    ]
+    if day.day <= 7:
+        sections.append("<b>📅 Monthly check</b>\n" + links(MONTHLY))
+    send("\n\n".join(sections))
     state["_reminder_date"] = today
 
 

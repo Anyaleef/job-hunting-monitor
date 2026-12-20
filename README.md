@@ -17,16 +17,16 @@ I kept opening the same career pages and trying to remember which jobs I’d alr
 | --- | --- |
 | (🥰) Strong · (😊) Potential · (🧐) %-based · (🫪) Borderline | A matching position appears, changes or reopens. Each alert links to the original posting. |
 | 😶‍🌫️ Manual review | A separate digest links to openings worth checking individually. |
-| 🤖 Previously Notified | A daily summary counts unchanged matches and review positions, with a link to the full report. |
+| 🤖 Previously Notified | The daily summary counts unchanged matches, manual reviews and report-only listings separately. It links to the full report. |
 | 📋 Report only | The summary counts new or updated openings that appear only in the linked report. |
-| 👀 Weekly job check reminder | Every Sunday, the bot reminds me to check career pages it can’t monitor automatically. |
+| 👀 Weekly job check reminder | Every Sunday, the bot reminds me to check selected career pages it can’t monitor automatically. The first Sunday of each month includes a separate monthly list. |
 | 🔴 Failed or incomplete check | A check fails or leaves positions unchecked. The alert links to the workflow run and includes missed listings when available. |
 
 Individual alerts start at #1, with the best matches first. The manual review digest numbers positions only when there’s more than one.
 
 ## Automation
 
-GitHub Actions runs the monitor every morning **around 7:00-08:00 Israel time**. The actual start time can vary. Runs on the same branch take turns, and a successful Sunday reminder is recorded to prevent duplicates that day.
+GitHub Actions runs the monitor every morning **around 7–8 AM Israel time**. The actual start time can vary. Runs on the same branch take turns, and a successful Sunday reminder is recorded to prevent duplicates that day.
 
 ### Manual runs
 

@@ -85,9 +85,13 @@ def report_summary(previous, quiet):
     sections = []
     if previous:
         matches = sum(rank != 5 for rank, _ in previous)
-        reviews = len(previous) - matches
+        report_only = sum(
+            rank == 5 and item.get("section") in ("Report only", "Unverified links")
+            for rank, item in previous
+        )
+        reviews = len(previous) - matches - report_only
         sections.append(
-            f"🤖 <b>Previously Notified</b>\n• Matching positions: {matches}\n• Positions for review: {reviews}"
+            f"🤖 <b>Previously Notified</b>\n• Matching positions: {matches}\n• Positions for review: {reviews}\n• Report only: {report_only}"
         )
     if quiet:
         sections.append(
