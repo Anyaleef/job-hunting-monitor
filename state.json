@@ -94,11 +94,11 @@
     "1465708033": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "b3092a5eb76e4ccb7c51afe67a6840749235924afdba4e7161e161296274115b",
+      "hash": "295e86e2e3260ec82e717293303dceca223347441a8b9b6d0980f072919afb3f",
       "last": "2026-12-20",
       "miss": 0,
-      "title": "Laycored-Logistics And Shipping",
-      "url": "https://careers.adama.com/job/Beer-Sheva-Israel-Laycored-Logistics-And-Shipping/1465708033/"
+      "title": "Lycored-Logistics and Shipping",
+      "url": "https://careers.adama.com/job/Beer-Sheva-Israel-Lycored-Logistics-and-Shipping/1465708033/"
     },
     "1465860033": {
       "first": "2026-12-16",
@@ -4815,7 +4815,8 @@
       "grade": "Excluded",
       "hash": "3eb7802b9f59bc8a926a43eee65af69e39e14779f2cc6f886abdf905e6a025da",
       "last": "2026-12-20",
-      "miss": 0,
+      "miss": 1,
+      "miss_date": "2026-12-20",
       "title": "Communication System Engineer",
       "url": "https://elbitsystemscareer.com/job/?jid=20291"
     },
@@ -8932,10 +8933,9 @@
     "15451": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "717f96c7d21faac22947a1defa53caf0bd141d55842b1a0dbbc9dcdfa33ec17f",
-      "last": "2026-12-16",
-      "miss": 4,
-      "miss_date": "2026-12-20",
+      "hash": "a00c937981f3bc5cc23d63542bad962767b9c81ca85db101ccd20c4552df6be2",
+      "last": "2026-12-20",
+      "miss": 0,
       "title": "מהנדס/ת חשמל לבדיקות מעבדה בגן שורק ובית דגן",
       "url": "https://careers.iec.co.il/order/15451/"
     },
@@ -9174,6 +9174,15 @@
       "title": "קורא/ת מונים לבאר שבע",
       "url": "https://careers.iec.co.il/order/15696/"
     },
+    "15697": {
+      "first": "2026-12-20",
+      "grade": "Excluded",
+      "hash": "1227e404c8ca228e0509d892b2b5413764272896010065bf1c71f37b4cdfcd9f",
+      "last": "2026-12-20",
+      "miss": 0,
+      "title": "חשב/ת שכר לעבודה בחיפה/תל אביב",
+      "url": "https://careers.iec.co.il/order/15697/"
+    },
     "15699": {
       "first": "2026-12-16",
       "grade": "Excluded",
@@ -9249,6 +9258,15 @@
       "miss": 0,
       "title": "אחראי/ת תפעול תשתיות תמסורת לראשון לציון",
       "url": "https://careers.iec.co.il/order/15717/"
+    },
+    "15718": {
+      "first": "2026-12-20",
+      "grade": "Excluded",
+      "hash": "b4c66e5af419fcbc094f1d53ba2e259f775b659be8271e807ac3d5ff871314a9",
+      "last": "2026-12-20",
+      "miss": 0,
+      "title": "הנדסת בניין לפיקוח על פרוייקטי בנייה בפריסה ארצית לתל אביב",
+      "url": "https://careers.iec.co.il/order/15718/"
     },
     "15720": {
       "first": "2026-12-16",
@@ -9356,7 +9374,7 @@
     "020c7ce6-e22e-4999-ad1d-5c4816334ddd": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "96ce2df8226794204a468ce463ff7d359579aebcbc866e329aac143a567f5302",
+      "hash": "1128b1d0a9914134c87b6d74183435e1c82ea3bd1012595642b0d3b54c7a92ae",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Software Engineer - AI & Algorithm Validation",
@@ -9367,7 +9385,8 @@
       "grade": "Excluded",
       "hash": "a32a6271452265b7c7c599355ac269e370abafe6eaf51c43fad3d6e6c4f17ece",
       "last": "2026-12-20",
-      "miss": 0,
+      "miss": 1,
+      "miss_date": "2026-12-20",
       "title": "EHS specialist - Safety Officer",
       "url": "https://careers.mobileye.com/jobs/ehs-specialist-safety-officer/04c8ffeb-012c-4461-88a1-58acc073958b"
     },
@@ -9402,7 +9421,7 @@
     "07c5bebe-b37c-4ae9-bcd3-bbe727b75a6c": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "0e0dd1ac3750202f297ff32ae2a0d183a6eafcca08a24867e4adea4b05203843",
+      "hash": "5aa80c01b30002034c1d6fad99c80fdbddfd28d5524795985cb725fb96aa7c7f",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Data Engineering Developer",
@@ -9917,7 +9936,7 @@
     "65414a97-b739-474c-bbea-8785f6534f2a": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "d422bf8320affada1d3c7bf859ca0545d8935eb9e0f74af849b97af66bd64500",
+      "hash": "dde7271476b555fcb6542e5c1ea8bc406b7109fd5029abf0a41adae188c62049",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Reliability Testing Expert Engineer",
@@ -10522,7 +10541,7 @@
     "d32309a5-c166-4289-ba2b-1a23c07f1b9c": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "e80216c0599e2d690839cd40e61489c207696107ba30bcc984c127d6edc20523",
+      "hash": "1316f95e912ad74bb37b1154a6e880642767d884b0c6ecda805b7e5785668a24",
       "last": "2026-12-20",
       "miss": 0,
       "title": "IT Support Specialist",
@@ -11255,7 +11274,7 @@
     "02d4e100-510c-4614-a671-9bd1720b2b73": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "6b6e4850e804cea7e38202ce8eae3a4fd2790bcb46b623cb8cc18e2d11649ebe",
+      "hash": "d876390ff96ac91f6e0149730bd5e5df5d2b7083eba7510e02a98d1f7dcd1305",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Enterprise Account Manager - South Africa",
@@ -11264,7 +11283,7 @@
     "07fdf8f9-6bf4-4718-a6ec-b728364210b6": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "6bc37e27f0870c68d99348a5c03cb4d24525e878cdcc3fea86afa756ba42d0f7",
+      "hash": "86d88d553a7ec0f0f4b7416050a3ceab6934790a1acd30b395dfddf9f9c4d6cf",
       "last": "2026-12-20",
       "miss": 0,
       "title": "AI Context & Data Engineering Manager, BigBrain",
@@ -11300,7 +11319,7 @@
     "1f7fb90d-036a-4cd0-bb85-4b4db66f912e": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "f3e5fa5002d21b6e30dec4cb4aa34b9cb782fc0c28e71ff44854857e6834e190",
+      "hash": "b971e29aeaf702479d6c7f1c71797713f9bfb26ce5547989d6da63835409da43",
       "last": "2026-12-20",
       "miss": 0,
       "title": "AI Enablement & Sales Solutions Architect",
@@ -11309,7 +11328,7 @@
     "23ffcb8e-5ca5-48f5-8cb4-6a21baf27c66": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "0390556f6b23c74149af6f68e0ea2f17b64d56815e5c2b5761cf828eca0419e6",
+      "hash": "331b089f4f6c10a7a747baa88b6052563e1c395172147c54a0b4b5a7839ca866",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Technical Support Engineer",
@@ -11318,7 +11337,7 @@
     "26d533de-1cd7-403d-a1ec-7424252b025f": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "f67b1b51ec275847d96591a50189e759b2039ff61cf5bc6b5fde813cc545e18f",
+      "hash": "d38f0ceea36a2c7039a599c5e400e5c45e0781a4fce2028a2747bfa960dc6647",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior Marketing Analytics",
@@ -11336,7 +11355,7 @@
     "356f3223-798f-4f54-84a5-bac75f869ef7": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "80d10530d5a0bb231192dd19194c0067a94bf01691433749945d51ef6bb00589",
+      "hash": "b99d75909df2b091c045bfb6e457d88ba8803edff283b06568042b4e23ac3b9a",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior AI Software Engineer - AI Engineering",
@@ -11345,7 +11364,7 @@
     "37e52aff-e766-4cd0-b220-8c87a04ca8a9": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "71bfab460c12dd4672b6f63ab592ca8a21c963c308846f31145c2ba5c1531d42",
+      "hash": "9d1df5955ed09d54224d333b2b29ad017ce8721947f733c1949ce8fc03e6c5d5",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior Product Manager BigBrain AI Foundations",
@@ -11354,7 +11373,7 @@
     "41f2ee29-d734-44ba-9e7f-2b587ac34d2d": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "f318fd3d36f8bf1340947bfee978d22cecd1d64e0a75e8c4d5dec3248cf09c52",
+      "hash": "498090998bbdf15b6dd116b31861e765593f5383a0aa114a6f18debe136455b2",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Enterprise Account Executive - UAE",
@@ -11363,7 +11382,7 @@
     "4543af91-161f-4302-a0a4-97ffd020cc1b": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "14c7511c4ea501a43c44c3358454ddeb3de2c6b9b8d64ae59f7be09e10eb71da",
+      "hash": "9f8694ef3d9c90dc51f9015b97c29d8e6b73e3970fb78c81454a5f7702b8ba6e",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior Software Engineer, Funnel Fighters",
@@ -11372,7 +11391,7 @@
     "510f75b9-2775-4b53-89c6-7316c2fded75": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "e4c0d2839f7c83ef6eb2d30848b037f489c8b0087c11f66fe4f73ccf428a42cb",
+      "hash": "9ed63db411c8e85e675d791ffbb5996729ffad4f002c340e8233831b433c4fbe",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Personal Assistant - CEO's office",
@@ -11390,7 +11409,7 @@
     "539d48bf-1a78-4585-bc58-e55e11375f42": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "d9e895da1ad7af9aebb86779f439fe4271bd19be6be6730fcb84bc71018955e1",
+      "hash": "68dd173a7fc1db7b9a9ee293060a98be77954b9f41719ad5e7a066a9b88968eb",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Communications Manager, Social (Maternity leave cover)",
@@ -11408,7 +11427,7 @@
     "5ddaa1ce-c550-4e7f-bd22-4603d364e587": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "805a3dbdc8c156be72f62b2603dcd2cb7409bd2234bb80d770f086e290ba7bd8",
+      "hash": "25c4ddb8cb49e67c13adfad292bab586f615a52ea0e6af834e8a86c103e019bc",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior Product Manager - monday agents",
@@ -11417,7 +11436,7 @@
     "5ecc498e-a92f-46fe-ab8c-5669c64f5ff2": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "33671c3b90ff6cb63d7476213bf683896a4812cb347903306067cf405de0bbf1",
+      "hash": "cf1c670a0733e4b6f43a2eb4a53a9a5347ac7c3c02a8270305ae96afd644bb0c",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior AI Software Engineer- People & Interactions",
@@ -11444,7 +11463,7 @@
     "6f3c83a1-31c2-4ad8-938a-64b7ebfbd92f": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "b428ae78bcf6e877b59fefcc0ef93351aa4c208940a353e427a1d5ae724b79c8",
+      "hash": "057740cfa0b7dd7d542976c236ed5b8e56cbe071439a5d0181016e86ef77c7ef",
       "last": "2026-12-20",
       "miss": 0,
       "title": "AI Senior Software Engineer - Platform Engineering, Foundations",
@@ -11462,7 +11481,7 @@
     "71b6d5a7-0d18-4de1-87a9-05d049b0cbc6": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "ebe698087b752c4ec739e3225e8b5a6c96e5fbd178866a6f3c2631bfef0d19d2",
+      "hash": "cfd32bfb27521a5dc480c19f85b4499c0e2b66b6e12a55cfae53c820b4576568",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Customer Success Manager - Israel Market",
@@ -11480,7 +11499,7 @@
     "74eda9ed-79ad-4859-bf8e-54ffd6931fe0": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "85d83eae36eaa4aae28054f27c2be836d5f1f1cb23d1f75ab052890e7fb655c2",
+      "hash": "ad07c91161a6b9f80036eb9044c3c0fcffada4d2031a1ad95fe07b208eccd9e1",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Product Lead - External Agents",
@@ -11489,7 +11508,7 @@
     "7dfc9f36-1eab-42aa-b9c8-56e1d7b7bbb6": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "f6ac86182de21c83a302d664e844fa174d3b395fa3f44d351f971d6e7d253542",
+      "hash": "f31167aeb6209496c530fad42427aaee4f41b9c37ca34a510fd1a4a9f2e0fd30",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Equity manager",
@@ -11498,7 +11517,7 @@
     "7ee5ff16-c36f-4653-87e7-859f87173e60": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "88d655ae6bd4ecc87f28508cda76be80c223820145f17acf2faf61f0632b2ecd",
+      "hash": "08c8cdff6da595e4ab7c1f11194f1047eb78e1394bc2bbcbce07c2b110999cdf",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Enterprise Account Executive - Israel Market",
@@ -11507,7 +11526,7 @@
     "87b62362-41f4-4db6-8578-f5b8ac8a2a64": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "dadae8263accd6d14b65789a8d7593b1965abeddce7392cc15acba050e6fd472",
+      "hash": "c3594e7cfcd2b30de36a4593e44a3e8a744bff0dabbcfeea650b1d5e6f6be9b7",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Software Engineer (Harmony)",
@@ -11534,7 +11553,7 @@
     "92872fcc-c237-4488-92dc-a2cdd5d33dff": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "7e52147a6b201a50ca38d10760c9618e32c5798b1d9ef4d55f677263869b6d77",
+      "hash": "8b6c58e3597f1f09ef9c21cfe07d9213e322200dbb0f64a1d3c6af1d7eb28844",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior AI Software Engineer - Authorization",
@@ -11552,7 +11571,7 @@
     "a16f46fb-a42f-4b67-9761-9f5979f446a1": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "f1729b7771dd18c8b955945506a783e4e424fdc5e6a69a469bb8d5c5a85a8daa",
+      "hash": "ab217c009eb3a417880f31df9501a3ebd3240b3d022866dc368e33355009ef4b",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior DevOps Engineer - Delivery Experience",
@@ -11570,7 +11589,7 @@
     "b378473a-715e-441c-8401-24cf857b88b8": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "df4ce80b8e4f9d25f4e89ce4fc3d7296c6d78ce45f4448e2daf5d11d9ce1a6ba",
+      "hash": "c0f66c6902a1c39d6dbb78e65c05bd362fb0dbed0eab54042132c3972285c773",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Creative Manager (Maternity leave cover)",
@@ -11579,7 +11598,7 @@
     "b5e0982d-0913-40e3-8de1-c4b518a29f54": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "e7ab5491b0a41795422e2bc8926cf2ff0f446915860eb14c766e396f985709c2",
+      "hash": "86ba9b51e4c4cf1090352aa1f0fa6989aad1e04bce4958194f2797a70c110d99",
       "last": "2026-12-20",
       "miss": 0,
       "title": "DevOps Tech Lead - Production Engineering",
@@ -11588,7 +11607,7 @@
     "c8fc01c2-a7b2-4b44-babf-697e2227bdc1": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "062f1601e813949da2136a549ff98139909c2a13bedae15b892ec85103f8fd3f",
+      "hash": "f103c09efc3eab7093846b93b34c0cdef98e20e5ea224e09a182f0fb99ead7e7",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior IT Security Engineer",
@@ -11597,7 +11616,7 @@
     "d1dda5b9-f544-41de-928d-96735f8b28bb": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "e14583dfbc6cf7507fab0d161c09937b4867cfd7fb1f666e1db8a6b582b613c3",
+      "hash": "84887f1854ebf8f0470d7d5aa324c05f788bc706213d881037aaea915bd04067",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior Software Engineer, AI Foundations- BigBrain",
@@ -11606,7 +11625,7 @@
     "d2048fbf-6fdf-43a6-adbf-66586f6eeaf2": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "ac1e4f5fa649f91a06c03dd91cdac05884137b7375bf896a4ae2c4e2cffaf4c3",
+      "hash": "37bad9dfa94af18d999f029262dec27a4260db93173283cf8214c63d0229a09b",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior Product Manager – CRM Sales",
@@ -11615,7 +11634,7 @@
     "d6e04c63-8846-48ca-b931-b8641b2d7533": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "7ca5fa6bf161beeba4011d77a56eeeb78b99d4fe4a100fbbfafd39ab37be07da",
+      "hash": "46e61532b0221cfef0b6a9831dd0e80b25b6fffc4a236548c8b1679958b34998",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Partner Sales Executive - Middle East",
@@ -11624,7 +11643,7 @@
     "d8e1cd08-bd82-4045-a8c0-a64a30f771e2": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "44a90104feebeb7c761ac1e1ab289d93a2e0bed9948fcf44a618e4553e354ff7",
+      "hash": "e749500f14b10ecfd0d2dc87ad5289a94d9332fa243adb8b95a3ae20f22f693a",
       "last": "2026-12-20",
       "miss": 0,
       "title": "MM Account Executive - Israel Market",
@@ -11633,7 +11652,7 @@
     "db8fac75-7d90-4a2a-82af-db7cca37b0fc": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "7500020e98ab0ad204529de7627f527e7131a91a43f1f850832230310ade1541",
+      "hash": "b96eca3fe366fd3e2d95a42f7f15271d38ed7a9576a9d1f34695eba74ee43ded",
       "last": "2026-12-20",
       "miss": 0,
       "title": "AI and Product Legal Counsel",
@@ -11669,7 +11688,7 @@
     "eb69464c-c8da-4a01-a775-56426cbfed94": {
       "first": "2026-12-20",
       "grade": "Excluded",
-      "hash": "d52807b36bcbd6ba8b5756f8acaf8765d339e454fd83a1946832ce6a20f29d02",
+      "hash": "c2b9c490c635bdcf1c0b7aed02a72173900c6ad205c6e1972f904fc1ab7e966c",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior Product Analyst",
@@ -11687,7 +11706,7 @@
     "f3fb357d-22d5-4eb3-badc-436b19b8a5a9": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "af611993795fe1fa9a256579df2aeac62f7cb4acb69ad962e70b56e4af4bdb8f",
+      "hash": "640056aba9ce59406e83c6aec35ca9114ac60f8f4f6b29618263914c3e414b11",
       "last": "2026-12-20",
       "miss": 0,
       "title": "DevOps Team Lead (BigBrain)",
@@ -11696,7 +11715,7 @@
     "f584b569-eb43-43ac-9e0e-bde34f423174": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "d41b880193de89926b6fce53b424ff8bc47113d3edbb8ad43246de656003eff9",
+      "hash": "f13a169d83b3e75848defbad1067c3595ae57b2a462e4aee74bd21dbf7979837",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Senior AI Software Engineer - Payments Group",
@@ -11705,7 +11724,7 @@
     "fab62353-d868-4ef1-8dd8-9dff2454b409": {
       "first": "2026-12-16",
       "grade": "Excluded",
-      "hash": "fc10dd9097c1efb87820557b00190cc31eda40de38ea63b37469bea9f4575949",
+      "hash": "f093df8279f9e15f420f99cbe0f88d492e7ce5d470bfa9b5c457cb04961060e9",
       "last": "2026-12-20",
       "miss": 0,
       "title": "Forward Deployed Consultant",
