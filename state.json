@@ -9968,13 +9968,10 @@
   "Israel Electric Corporation": {
     "14822": {
       "first": "2026-12-21",
-      "grade": "Review",
-      "hash": "c36726db0e81b7df5c1865a3ff38d4a1ca8b04490c0ce5a0202f9d0d97b16da5",
+      "grade": "Excluded",
+      "hash": "0e980f1b407b93b2e5b7b20a1639d2187c13a2f98eb91ba489707122de1b7753",
       "last": "2027-01-02",
       "miss": 0,
-      "section": "Report only",
-      "sent": true,
-      "shown_date": "2027-01-02",
       "title": "עובד.ת אדמיניסטרטיבית למחלקת תכנון וסיוע טכני – המשרה מיועדת לאנשים עם מוגבלות",
       "url": "https://careers.iec.co.il/order/14822/"
     },
@@ -13145,659 +13142,6 @@
       "url": "https://careers.wix.com/position/oracle-f9f9d5ad-229a-56f7-9b30-d5296de9c974-T1798462399-744000169243375"
     }
   },
-  "_reminder_date": "2026-12-27",
-  "monday.com": {
-    "02d4e100-510c-4614-a671-9bd1720b2b73": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "6b6e4850e804cea7e38202ce8eae3a4fd2790bcb46b623cb8cc18e2d11649ebe",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Enterprise Account Manager - South Africa",
-      "url": "https://monday.com/careers/02d4e100-510c-4614-a671-9bd1720b2b73"
-    },
-    "07fdf8f9-6bf4-4718-a6ec-b728364210b6": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "6bc37e27f0870c68d99348a5c03cb4d24525e878cdcc3fea86afa756ba42d0f7",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "AI Context & Data Engineering Manager, BigBrain",
-      "url": "https://monday.com/careers/07fdf8f9-6bf4-4718-a6ec-b728364210b6"
-    },
-    "0b0b653c-2d75-4bbb-aea1-1a805620b740": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "f1c91d3f967ebf6135be66adcf54a436d84a2b40907bcccf604adc92027238ff",
-      "last": "2026-12-28",
-      "miss": 5,
-      "miss_date": "2027-01-02",
-      "title": "Agent Engineer, Luna",
-      "url": "https://monday.com/careers/0b0b653c-2d75-4bbb-aea1-1a805620b740"
-    },
-    "11914b7f-cc0f-4290-a1b5-c25f4e52ab80": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "2a79fbf923f5d2168b09c05072d8cf9d3675889a408f15284aff6aea90c16092",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior Platform Engineer - Infra Platform",
-      "url": "https://monday.com/careers/11914b7f-cc0f-4290-a1b5-c25f4e52ab80"
-    },
-    "124de3f6-da44-43de-9772-7354e09aa6bd": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "ad5671e573c28b318820f9be0a1a27d4ba6699cb704f6bef6dfd530a0640f990",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Engineering Team Lead- Boards Group",
-      "url": "https://monday.com/careers/124de3f6-da44-43de-9772-7354e09aa6bd"
-    },
-    "1f7fb90d-036a-4cd0-bb85-4b4db66f912e": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "b971e29aeaf702479d6c7f1c71797713f9bfb26ce5547989d6da63835409da43",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "AI Enablement & Sales Solutions Architect",
-      "url": "https://monday.com/careers/1f7fb90d-036a-4cd0-bb85-4b4db66f912e"
-    },
-    "23ffcb8e-5ca5-48f5-8cb4-6a21baf27c66": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "0390556f6b23c74149af6f68e0ea2f17b64d56815e5c2b5761cf828eca0419e6",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Technical Support Engineer",
-      "url": "https://monday.com/careers/23ffcb8e-5ca5-48f5-8cb4-6a21baf27c66"
-    },
-    "26d533de-1cd7-403d-a1ec-7424252b025f": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "d38f0ceea36a2c7039a599c5e400e5c45e0781a4fce2028a2747bfa960dc6647",
-      "last": "2026-12-20",
-      "miss": 13,
-      "miss_date": "2027-01-02",
-      "title": "Senior Marketing Analytics",
-      "url": "https://monday.com/careers/26d533de-1cd7-403d-a1ec-7424252b025f"
-    },
-    "34f4e8f4-59a7-412b-b540-f9fc44c0916f": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "e63541593d86edecc1f9c2b2c83b170bf630aa23ac638cfbea3b87ee08c1dbef",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "GTM Engineer - RevAI",
-      "url": "https://monday.com/careers/34f4e8f4-59a7-412b-b540-f9fc44c0916f"
-    },
-    "356f3223-798f-4f54-84a5-bac75f869ef7": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "80d10530d5a0bb231192dd19194c0067a94bf01691433749945d51ef6bb00589",
-      "last": "2026-12-27",
-      "miss": 6,
-      "miss_date": "2027-01-02",
-      "title": "Senior AI Software Engineer - AI Engineering",
-      "url": "https://monday.com/careers/356f3223-798f-4f54-84a5-bac75f869ef7"
-    },
-    "35d8c783-c44a-4e98-aaa9-dd18e4c0015e": {
-      "first": "2026-12-28",
-      "grade": "Excluded",
-      "hash": "a6a254bbf0adeb5fcfe15c83d5bb4ed7fa9111b22b20272300bd8295bacc2c14",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "AI Senior Software Engineer– Omnichannel, CRM Group",
-      "url": "https://monday.com/careers/35d8c783-c44a-4e98-aaa9-dd18e4c0015e"
-    },
-    "37e52aff-e766-4cd0-b220-8c87a04ca8a9": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "71bfab460c12dd4672b6f63ab592ca8a21c963c308846f31145c2ba5c1531d42",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior Product Manager BigBrain AI Foundations",
-      "url": "https://monday.com/careers/37e52aff-e766-4cd0-b220-8c87a04ca8a9"
-    },
-    "3b4087a9-aa85-43fb-b9d0-12d2a65f2a04": {
-      "first": "2026-12-28",
-      "grade": "Excluded",
-      "hash": "a625732c30dde7edb999d65ac82ffcc6b9df169aa2d15fe816a5576c0e4d4005",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior AI Software Engineer- People & Interactions",
-      "url": "https://monday.com/careers/3b4087a9-aa85-43fb-b9d0-12d2a65f2a04"
-    },
-    "3c2dfacf-9fa0-4a9c-beca-25a4e341e034": {
-      "first": "2026-12-24",
-      "grade": "Excluded",
-      "hash": "8a171ab4ea7097efde79df50daa4a731f7f73468fea6d77c882b0d5f2a32b6fc",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Bookkeeper",
-      "url": "https://monday.com/careers/3c2dfacf-9fa0-4a9c-beca-25a4e341e034"
-    },
-    "41f2ee29-d734-44ba-9e7f-2b587ac34d2d": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "f318fd3d36f8bf1340947bfee978d22cecd1d64e0a75e8c4d5dec3248cf09c52",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Enterprise Account Executive - UAE",
-      "url": "https://monday.com/careers/41f2ee29-d734-44ba-9e7f-2b587ac34d2d"
-    },
-    "4236d57a-4d9e-4ea2-b878-39a1c06d3185": {
-      "first": "2026-12-23",
-      "grade": "Excluded",
-      "hash": "e1517f98b00935b2b9e3c9a21da8776e0a9b6e34b93affb892679e65dca8a64b",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "GTM FP&A Director",
-      "url": "https://monday.com/careers/4236d57a-4d9e-4ea2-b878-39a1c06d3185"
-    },
-    "453905b9-39a3-4e68-8645-56d8ae3d266c": {
-      "first": "2026-12-23",
-      "grade": "Excluded",
-      "hash": "843799f172e043c2931f094eaf34f40d4690c987a2601209a5633c5e3983972d",
-      "last": "2026-12-27",
-      "miss": 6,
-      "miss_date": "2027-01-02",
-      "title": "AI Senior Software Engineer– Omnichannel, CRM Group",
-      "url": "https://monday.com/careers/453905b9-39a3-4e68-8645-56d8ae3d266c"
-    },
-    "4543af91-161f-4302-a0a4-97ffd020cc1b": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "9f8694ef3d9c90dc51f9015b97c29d8e6b73e3970fb78c81454a5f7702b8ba6e",
-      "last": "2026-12-28",
-      "miss": 5,
-      "miss_date": "2027-01-02",
-      "title": "Senior Software Engineer, Funnel Fighters",
-      "url": "https://monday.com/careers/4543af91-161f-4302-a0a4-97ffd020cc1b"
-    },
-    "510f75b9-2775-4b53-89c6-7316c2fded75": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "9ed63db411c8e85e675d791ffbb5996729ffad4f002c340e8233831b433c4fbe",
-      "last": "2026-12-21",
-      "miss": 12,
-      "miss_date": "2027-01-02",
-      "title": "Personal Assistant - CEO's office",
-      "url": "https://monday.com/careers/510f75b9-2775-4b53-89c6-7316c2fded75"
-    },
-    "526bbd9d-2c2a-454a-821c-9fe1c7826f45": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "6d3cbf6a0d2e2bfcc503ac716917c137bd8519f83db90cfcd6a7f51fbabfa008",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Director of Global IT",
-      "url": "https://monday.com/careers/526bbd9d-2c2a-454a-821c-9fe1c7826f45"
-    },
-    "539d48bf-1a78-4585-bc58-e55e11375f42": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "e14b95b1ef58a26ae256d6184f8e6064c6cf765175a6a64cb1bd415020d639dc",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Communications Manager - Social",
-      "url": "https://monday.com/careers/539d48bf-1a78-4585-bc58-e55e11375f42"
-    },
-    "558c0289-be2f-4bd5-b6d5-71f09bc7c394": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "f4d4600d5116522cf0d4d02d1f0d6f27ed5c4ccc9af6eeef780fe25e0c719642",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Renewal Manager",
-      "url": "https://monday.com/careers/558c0289-be2f-4bd5-b6d5-71f09bc7c394"
-    },
-    "5ddaa1ce-c550-4e7f-bd22-4603d364e587": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "736d1b1cc473e8d2c5540838c1baeff686c1c516db27752acfd26347b43b1208",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior Product Manager - Monday Agents",
-      "url": "https://monday.com/careers/5ddaa1ce-c550-4e7f-bd22-4603d364e587"
-    },
-    "5ecc498e-a92f-46fe-ab8c-5669c64f5ff2": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "4d0722353418e614531a4bc6682e5c3b6a5629aad2d9937ce54db59ae88178a5",
-      "last": "2026-12-27",
-      "miss": 6,
-      "miss_date": "2027-01-02",
-      "title": "Senior AI Software Engineer- People & Interactions",
-      "url": "https://monday.com/careers/5ecc498e-a92f-46fe-ab8c-5669c64f5ff2"
-    },
-    "6707c169-a14d-4179-8bd0-736af4cced47": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "312969fe2b001e199d4ee01209f1f8e4c1e30c495b19eb632ec62df00c360caf",
-      "last": "2026-12-23",
-      "miss": 10,
-      "miss_date": "2027-01-02",
-      "title": "AI Engineer - Agentic Solutions (CCO)",
-      "url": "https://monday.com/careers/6707c169-a14d-4179-8bd0-736af4cced47"
-    },
-    "6b945ea6-f095-42b4-a83d-b9b5f407feae": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "c92ef8d98144554a7bc37bf27acda27e3dc495411fde5fa062f89f5936d3e85f",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "DevOps Tech Lead (BigBrain)",
-      "url": "https://monday.com/careers/6b945ea6-f095-42b4-a83d-b9b5f407feae"
-    },
-    "6f3c83a1-31c2-4ad8-938a-64b7ebfbd92f": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "057740cfa0b7dd7d542976c236ed5b8e56cbe071439a5d0181016e86ef77c7ef",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "AI Senior Software Engineer - Platform Engineering, Foundations",
-      "url": "https://monday.com/careers/6f3c83a1-31c2-4ad8-938a-64b7ebfbd92f"
-    },
-    "70a5729c-99c1-4285-8f78-ec9395c39b63": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "bf5155d1072a4e65b4878f6d3ba8b962f8d7a36662578ca84f4f504484e4745e",
-      "last": "2026-12-27",
-      "miss": 6,
-      "miss_date": "2027-01-02",
-      "title": "Senior AI Software Engineer- Work Experience",
-      "url": "https://monday.com/careers/70a5729c-99c1-4285-8f78-ec9395c39b63"
-    },
-    "71b6d5a7-0d18-4de1-87a9-05d049b0cbc6": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "cfd32bfb27521a5dc480c19f85b4499c0e2b66b6e12a55cfae53c820b4576568",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Customer Success Manager - Israel Market",
-      "url": "https://monday.com/careers/71b6d5a7-0d18-4de1-87a9-05d049b0cbc6"
-    },
-    "7216eb5a-5ac3-44aa-bae1-1f61bbdba554": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "5be0d5949f06935a34dc89376523d35c9c987f50763f8876787038d012176add",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior DevOps Engineer - Production Engineering",
-      "url": "https://monday.com/careers/7216eb5a-5ac3-44aa-bae1-1f61bbdba554"
-    },
-    "74eda9ed-79ad-4859-bf8e-54ffd6931fe0": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "7aac705c1b67381cf8325b1fb55fe5e7c618a123eb273cbd07e71290295667d2",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Product Lead - External Agents",
-      "url": "https://monday.com/careers/74eda9ed-79ad-4859-bf8e-54ffd6931fe0"
-    },
-    "7dfc9f36-1eab-42aa-b9c8-56e1d7b7bbb6": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "f6ac86182de21c83a302d664e844fa174d3b395fa3f44d351f971d6e7d253542",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Equity manager",
-      "url": "https://monday.com/careers/7dfc9f36-1eab-42aa-b9c8-56e1d7b7bbb6"
-    },
-    "7ee5ff16-c36f-4653-87e7-859f87173e60": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "88d655ae6bd4ecc87f28508cda76be80c223820145f17acf2faf61f0632b2ecd",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Enterprise Account Executive - Israel Market",
-      "url": "https://monday.com/careers/7ee5ff16-c36f-4653-87e7-859f87173e60"
-    },
-    "7f0c45ff-81c7-44e1-aded-b4389c784179": {
-      "first": "2026-12-25",
-      "grade": "Excluded",
-      "hash": "5a18bfa765d80099ff348181e8d41f904949bee3f1ad0017b1cda50c89dc147e",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior Product Manager - AI Work Platform, Core Products",
-      "url": "https://monday.com/careers/7f0c45ff-81c7-44e1-aded-b4389c784179"
-    },
-    "7f83500a-9ee1-4247-bc11-d4a8908e409e": {
-      "first": "2026-12-23",
-      "grade": "Excluded",
-      "hash": "74ae7d398419265487c13605f7574922b7e65509d7fb7980f3796b36d2fabc0f",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Talent Acquisition Partner",
-      "url": "https://monday.com/careers/7f83500a-9ee1-4247-bc11-d4a8908e409e"
-    },
-    "87b62362-41f4-4db6-8578-f5b8ac8a2a64": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "dadae8263accd6d14b65789a8d7593b1965abeddce7392cc15acba050e6fd472",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Software Engineer (Harmony)",
-      "url": "https://monday.com/careers/87b62362-41f4-4db6-8578-f5b8ac8a2a64"
-    },
-    "88de297d-b518-4d76-9f7d-bb5de315111a": {
-      "first": "2026-12-28",
-      "grade": "Excluded",
-      "hash": "89ed3291c318cbf25d5d10a56a3f73aa29e0bfc53fcc69a136c43f69c9bf0cff",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior AI Software Engineer - Authorization",
-      "url": "https://monday.com/careers/88de297d-b518-4d76-9f7d-bb5de315111a"
-    },
-    "8b40e96c-9bd8-469d-b862-a9489e69c148": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "76c3c649f5b22b549d7e84aed0b0832ae531ed627c79473f04e4b088bb8bccaf",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "People Tech Product Manager",
-      "url": "https://monday.com/careers/8b40e96c-9bd8-469d-b862-a9489e69c148"
-    },
-    "8be91a6f-c9d1-41e2-83c5-b38aab9a51ea": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "94a8f1c1a1ca0fd99024296c4138e7fb21e0b10ee174a279b61785e25291b07c",
-      "last": "2026-12-27",
-      "miss": 6,
-      "miss_date": "2027-01-02",
-      "title": "Senior AI Software Engineer- monday Service",
-      "url": "https://monday.com/careers/8be91a6f-c9d1-41e2-83c5-b38aab9a51ea"
-    },
-    "8e9fafa1-894d-41f4-b59f-b08d6f74da63": {
-      "first": "2026-12-25",
-      "grade": "Excluded",
-      "hash": "e9c155f1b1ae2c91d3e2564ad3dc5cdf1e3cd7b35904fc2d065f66548610f576",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Business System Engineer - Financial Business Applications",
-      "url": "https://monday.com/careers/8e9fafa1-894d-41f4-b59f-b08d6f74da63"
-    },
-    "92872fcc-c237-4488-92dc-a2cdd5d33dff": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "7e52147a6b201a50ca38d10760c9618e32c5798b1d9ef4d55f677263869b6d77",
-      "last": "2026-12-27",
-      "miss": 6,
-      "miss_date": "2027-01-02",
-      "title": "Senior AI Software Engineer - Authorization",
-      "url": "https://monday.com/careers/92872fcc-c237-4488-92dc-a2cdd5d33dff"
-    },
-    "9b0ac730-cce6-402d-bf3d-3713bcaf9488": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "ace90147c3fdec76679e0e259135d7c11d4e135db88fc206fdf84238fe191545",
-      "last": "2026-12-27",
-      "miss": 6,
-      "miss_date": "2027-01-02",
-      "title": "Senior AI Software Engineer - Internal AI",
-      "url": "https://monday.com/careers/9b0ac730-cce6-402d-bf3d-3713bcaf9488"
-    },
-    "a16f46fb-a42f-4b67-9761-9f5979f446a1": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "f1729b7771dd18c8b955945506a783e4e424fdc5e6a69a469bb8d5c5a85a8daa",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior DevOps Engineer - Delivery Experience",
-      "url": "https://monday.com/careers/a16f46fb-a42f-4b67-9761-9f5979f446a1"
-    },
-    "a5c19ab6-01da-4b19-a7fd-2bc7650f6d7a": {
-      "first": "2026-12-21",
-      "grade": "Excluded",
-      "hash": "68b3589a430bfbdbaa6253deb1300733e3f0e9ede23250e3bd42746faf9f39c8",
-      "last": "2026-12-27",
-      "miss": 6,
-      "miss_date": "2027-01-02",
-      "title": "Software Engineering Team Lead- AI Engineering",
-      "url": "https://monday.com/careers/a5c19ab6-01da-4b19-a7fd-2bc7650f6d7a"
-    },
-    "a8cf65ef-eebc-49ed-a39e-56bcc1073f3e": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "c8551a4bcf7ca9076a151d9b87a57dd55d7ea10f6885b1e18f975169950b6ca1",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Account Manager - Israel market",
-      "url": "https://monday.com/careers/a8cf65ef-eebc-49ed-a39e-56bcc1073f3e"
-    },
-    "ab1283d5-0317-495f-858b-b08b8afa41b7": {
-      "first": "2026-12-28",
-      "grade": "Excluded",
-      "hash": "85cf388f3e3547dbc7cbb09c7907c2a3e6a5cde9c7242d846bc301e66b093ad4",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior AI Software Engineer - Internal AI",
-      "url": "https://monday.com/careers/ab1283d5-0317-495f-858b-b08b8afa41b7"
-    },
-    "b378473a-715e-441c-8401-24cf857b88b8": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "c0f66c6902a1c39d6dbb78e65c05bd362fb0dbed0eab54042132c3972285c773",
-      "last": "2026-12-20",
-      "miss": 13,
-      "miss_date": "2027-01-02",
-      "title": "Creative Manager (Maternity leave cover)",
-      "url": "https://monday.com/careers/b378473a-715e-441c-8401-24cf857b88b8"
-    },
-    "b3d8978e-c818-48e5-b654-325d166ca504": {
-      "first": "2026-12-28",
-      "grade": "Excluded",
-      "hash": "8af0c728bc7ed9b3b07cb4711b36fc202e62f1ff54c79e37af33f7076cb65fe1",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior AI Software Engineer - AI Engineering",
-      "url": "https://monday.com/careers/b3d8978e-c818-48e5-b654-325d166ca504"
-    },
-    "b5e0982d-0913-40e3-8de1-c4b518a29f54": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "86ba9b51e4c4cf1090352aa1f0fa6989aad1e04bce4958194f2797a70c110d99",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "DevOps Tech Lead - Production Engineering",
-      "url": "https://monday.com/careers/b5e0982d-0913-40e3-8de1-c4b518a29f54"
-    },
-    "b7d7e7b5-ebea-4d35-88a4-260b41710ac3": {
-      "first": "2026-12-28",
-      "grade": "Excluded",
-      "hash": "0c7464536b2033391bacbdb752cb645dd5ac7a4f04daf2ee8333b427eac9a60a",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior AI Software Engineer- Work Experience",
-      "url": "https://monday.com/careers/b7d7e7b5-ebea-4d35-88a4-260b41710ac3"
-    },
-    "c001d437-7f8e-4c97-a64a-016d639084b7": {
-      "first": "2026-12-22",
-      "grade": "Excluded",
-      "hash": "f9ca4a52eb41782275b346e6fda7957a06f0a130ebca40e011d10c283999ca29",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Product Design Lead (render.ai)",
-      "url": "https://monday.com/careers/c001d437-7f8e-4c97-a64a-016d639084b7"
-    },
-    "c8fc01c2-a7b2-4b44-babf-697e2227bdc1": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "062f1601e813949da2136a549ff98139909c2a13bedae15b892ec85103f8fd3f",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior IT Security Engineer",
-      "url": "https://monday.com/careers/c8fc01c2-a7b2-4b44-babf-697e2227bdc1"
-    },
-    "d1dda5b9-f544-41de-928d-96735f8b28bb": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "d7abb20cc13d4dcebf734a8b89cd88be77fa71e8e6bb009b41ca1b8b153ee39e",
-      "last": "2026-12-21",
-      "miss": 12,
-      "miss_date": "2027-01-02",
-      "title": "Senior Software Engineer, AI Foundations- BigBrain",
-      "url": "https://monday.com/careers/d1dda5b9-f544-41de-928d-96735f8b28bb"
-    },
-    "d2048fbf-6fdf-43a6-adbf-66586f6eeaf2": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "37bad9dfa94af18d999f029262dec27a4260db93173283cf8214c63d0229a09b",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior Product Manager – CRM Sales",
-      "url": "https://monday.com/careers/d2048fbf-6fdf-43a6-adbf-66586f6eeaf2"
-    },
-    "d2335cb6-492d-4473-bd85-b3177bc66ef6": {
-      "first": "2026-12-28",
-      "grade": "Excluded",
-      "hash": "d4767dd368ced50aec9280d8ef64434a8d276d7ccd48ed134ce15f283799657e",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior AI Software Engineer- monday Service",
-      "url": "https://monday.com/careers/d2335cb6-492d-4473-bd85-b3177bc66ef6"
-    },
-    "d3b553d9-c29e-467c-8df9-a0c2bda4056a": {
-      "first": "2026-12-23",
-      "grade": "Excluded",
-      "hash": "12583b7cc89e8810c43764d94ed2f47eb9f630fb99a7f6bc9d75f1792118cc3b",
-      "last": "2026-12-26",
-      "miss": 7,
-      "miss_date": "2027-01-02",
-      "title": "Product Manager – CRM Sales",
-      "url": "https://monday.com/careers/d3b553d9-c29e-467c-8df9-a0c2bda4056a"
-    },
-    "d6e04c63-8846-48ca-b931-b8641b2d7533": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "46e61532b0221cfef0b6a9831dd0e80b25b6fffc4a236548c8b1679958b34998",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Partner Sales Executive - Middle East",
-      "url": "https://monday.com/careers/d6e04c63-8846-48ca-b931-b8641b2d7533"
-    },
-    "d8e1cd08-bd82-4045-a8c0-a64a30f771e2": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "a9485022929ae4ce81181c60df2a6fa849bbb277b64917ac732b5a63783508b4",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Account Executive - Israel Market",
-      "url": "https://monday.com/careers/d8e1cd08-bd82-4045-a8c0-a64a30f771e2"
-    },
-    "db8fac75-7d90-4a2a-82af-db7cca37b0fc": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "b96eca3fe366fd3e2d95a42f7f15271d38ed7a9576a9d1f34695eba74ee43ded",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "AI and Product Legal Counsel",
-      "url": "https://monday.com/careers/db8fac75-7d90-4a2a-82af-db7cca37b0fc"
-    },
-    "dc6dd137-7acd-4648-8c96-798f97c96a1a": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "61c0a655d58904fcd72fe01cbc3634bc9ce7d25e54a3b6a8743debf36407a310",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Pre-Sales Solution Engineer- EMEA",
-      "url": "https://monday.com/careers/dc6dd137-7acd-4648-8c96-798f97c96a1a"
-    },
-    "dfab343e-d642-4d82-962d-8bceed316453": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "61ead33b3364925ffa9823f0ef34980427203ea867201e72f68919aa40c4bbe1",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Product Marketing Manager, AI Builder",
-      "url": "https://monday.com/careers/dfab343e-d642-4d82-962d-8bceed316453"
-    },
-    "e1d11734-5707-43ef-b0d2-b682a273791c": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "156ec27ae9679982c6c49b52780716d038f436f4a00aa4f8080c4c7d3e79b44e",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Head of Data Science",
-      "url": "https://monday.com/careers/e1d11734-5707-43ef-b0d2-b682a273791c"
-    },
-    "eb69464c-c8da-4a01-a775-56426cbfed94": {
-      "first": "2026-12-20",
-      "grade": "Excluded",
-      "hash": "c2b9c490c635bdcf1c0b7aed02a72173900c6ad205c6e1972f904fc1ab7e966c",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior Product Analyst",
-      "url": "https://monday.com/careers/eb69464c-c8da-4a01-a775-56426cbfed94"
-    },
-    "ee992d8d-635c-4ee7-ac06-7b945d4da54a": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "01c9ecf06121275f4975d98bf67e1debece9ccf94e739a564887b9bce3012a86",
-      "last": "2026-12-30",
-      "miss": 3,
-      "miss_date": "2027-01-02",
-      "title": "Applied AI Engineer – Sidekick",
-      "url": "https://monday.com/careers/ee992d8d-635c-4ee7-ac06-7b945d4da54a"
-    },
-    "f28a8043-edae-4633-a078-66c41db0f2b5": {
-      "first": "2026-12-28",
-      "grade": "Excluded",
-      "hash": "0339b507a65d7975f40f3400b5e6548ab4d42b8d0321b328e9ea6cd857f0b6a0",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Senior AI Software Engineer - Payments Group",
-      "url": "https://monday.com/careers/f28a8043-edae-4633-a078-66c41db0f2b5"
-    },
-    "f3fb357d-22d5-4eb3-badc-436b19b8a5a9": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "640056aba9ce59406e83c6aec35ca9114ac60f8f4f6b29618263914c3e414b11",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "DevOps Team Lead (BigBrain)",
-      "url": "https://monday.com/careers/f3fb357d-22d5-4eb3-badc-436b19b8a5a9"
-    },
-    "f584b569-eb43-43ac-9e0e-bde34f423174": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "195a8af8fc0621307e34eeb36852550f20f5e6ab6bd5817fc5bbec02e184992f",
-      "last": "2026-12-27",
-      "miss": 6,
-      "miss_date": "2027-01-02",
-      "title": "Senior AI Software Engineer - Payments Group",
-      "url": "https://monday.com/careers/f584b569-eb43-43ac-9e0e-bde34f423174"
-    },
-    "fab62353-d868-4ef1-8dd8-9dff2454b409": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "fc10dd9097c1efb87820557b00190cc31eda40de38ea63b37469bea9f4575949",
-      "last": "2027-01-02",
-      "miss": 0,
-      "title": "Forward Deployed Consultant",
-      "url": "https://monday.com/careers/fab62353-d868-4ef1-8dd8-9dff2454b409"
-    },
-    "fd555fbd-9527-43cf-affb-cb053ce2fc25": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "724ad9adeaef6d720b391e721a0925519e975a52150c628ec0e0e7bf5d03b348",
-      "last": "2026-12-16",
-      "miss": 18,
-      "miss_date": "2027-01-02",
-      "title": "Lead Product Designer - CRM",
-      "url": "https://monday.com/careers/fd555fbd-9527-43cf-affb-cb053ce2fc25"
-    },
-    "fee48786-19a6-452e-afef-9301f26bf4f2": {
-      "first": "2026-12-16",
-      "grade": "Excluded",
-      "hash": "4d7ef1db8486cead5b94d8386fe750d329e4e45610ee9f5b7dd2b51b3ea4fd9f",
-      "last": "2026-12-16",
-      "miss": 18,
-      "miss_date": "2027-01-02",
-      "title": "Lead Product Designer - AI Workflows",
-      "url": "https://monday.com/careers/fee48786-19a6-452e-afef-9301f26bf4f2"
-    }
-  },
   "_iec_snapshot": {
     "date": "2027-01-02",
     "rows": [
@@ -13984,5 +13328,658 @@
         "url": "https://careers.iec.co.il/order/15499/"
       }
     ]
+  },
+  "_reminder_date": "2026-12-27",
+  "monday.com": {
+    "02d4e100-510c-4614-a671-9bd1720b2b73": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "d876390ff96ac91f6e0149730bd5e5df5d2b7083eba7510e02a98d1f7dcd1305",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Enterprise Account Manager - South Africa",
+      "url": "https://monday.com/careers/02d4e100-510c-4614-a671-9bd1720b2b73"
+    },
+    "07fdf8f9-6bf4-4718-a6ec-b728364210b6": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "86d88d553a7ec0f0f4b7416050a3ceab6934790a1acd30b395dfddf9f9c4d6cf",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "AI Context & Data Engineering Manager, BigBrain",
+      "url": "https://monday.com/careers/07fdf8f9-6bf4-4718-a6ec-b728364210b6"
+    },
+    "0b0b653c-2d75-4bbb-aea1-1a805620b740": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "f1c91d3f967ebf6135be66adcf54a436d84a2b40907bcccf604adc92027238ff",
+      "last": "2026-12-28",
+      "miss": 5,
+      "miss_date": "2027-01-02",
+      "title": "Agent Engineer, Luna",
+      "url": "https://monday.com/careers/0b0b653c-2d75-4bbb-aea1-1a805620b740"
+    },
+    "11914b7f-cc0f-4290-a1b5-c25f4e52ab80": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "2a79fbf923f5d2168b09c05072d8cf9d3675889a408f15284aff6aea90c16092",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior Platform Engineer - Infra Platform",
+      "url": "https://monday.com/careers/11914b7f-cc0f-4290-a1b5-c25f4e52ab80"
+    },
+    "124de3f6-da44-43de-9772-7354e09aa6bd": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "20d584be05cd239cf4c4a0dfd39433e69834169590d6025635741b3046bd7a1d",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Engineering Team Lead- Boards Group",
+      "url": "https://monday.com/careers/124de3f6-da44-43de-9772-7354e09aa6bd"
+    },
+    "1f7fb90d-036a-4cd0-bb85-4b4db66f912e": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "b971e29aeaf702479d6c7f1c71797713f9bfb26ce5547989d6da63835409da43",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "AI Enablement & Sales Solutions Architect",
+      "url": "https://monday.com/careers/1f7fb90d-036a-4cd0-bb85-4b4db66f912e"
+    },
+    "23ffcb8e-5ca5-48f5-8cb4-6a21baf27c66": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "331b089f4f6c10a7a747baa88b6052563e1c395172147c54a0b4b5a7839ca866",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Technical Support Engineer",
+      "url": "https://monday.com/careers/23ffcb8e-5ca5-48f5-8cb4-6a21baf27c66"
+    },
+    "26d533de-1cd7-403d-a1ec-7424252b025f": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "d38f0ceea36a2c7039a599c5e400e5c45e0781a4fce2028a2747bfa960dc6647",
+      "last": "2026-12-20",
+      "miss": 13,
+      "miss_date": "2027-01-02",
+      "title": "Senior Marketing Analytics",
+      "url": "https://monday.com/careers/26d533de-1cd7-403d-a1ec-7424252b025f"
+    },
+    "34f4e8f4-59a7-412b-b540-f9fc44c0916f": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "5ac5ef10e983ac72d7c33e5c3af516263c48efbb3c136cd576575cbb5b1ede56",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "GTM Engineer - RevAI",
+      "url": "https://monday.com/careers/34f4e8f4-59a7-412b-b540-f9fc44c0916f"
+    },
+    "356f3223-798f-4f54-84a5-bac75f869ef7": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "80d10530d5a0bb231192dd19194c0067a94bf01691433749945d51ef6bb00589",
+      "last": "2026-12-27",
+      "miss": 6,
+      "miss_date": "2027-01-02",
+      "title": "Senior AI Software Engineer - AI Engineering",
+      "url": "https://monday.com/careers/356f3223-798f-4f54-84a5-bac75f869ef7"
+    },
+    "35d8c783-c44a-4e98-aaa9-dd18e4c0015e": {
+      "first": "2026-12-28",
+      "grade": "Excluded",
+      "hash": "5035885d9120b13f753e3eec210469b1db77123ee19a3c610add907f6ce90ea9",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "AI Senior Software Engineer– Omnichannel, CRM Group",
+      "url": "https://monday.com/careers/35d8c783-c44a-4e98-aaa9-dd18e4c0015e"
+    },
+    "37e52aff-e766-4cd0-b220-8c87a04ca8a9": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "9d1df5955ed09d54224d333b2b29ad017ce8721947f733c1949ce8fc03e6c5d5",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior Product Manager BigBrain AI Foundations",
+      "url": "https://monday.com/careers/37e52aff-e766-4cd0-b220-8c87a04ca8a9"
+    },
+    "3b4087a9-aa85-43fb-b9d0-12d2a65f2a04": {
+      "first": "2026-12-28",
+      "grade": "Excluded",
+      "hash": "f58ce20f2d515986416493c391f1bc2f97a4b266ee944864f49feebc315aef3f",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior AI Software Engineer- People & Interactions",
+      "url": "https://monday.com/careers/3b4087a9-aa85-43fb-b9d0-12d2a65f2a04"
+    },
+    "3c2dfacf-9fa0-4a9c-beca-25a4e341e034": {
+      "first": "2026-12-24",
+      "grade": "Excluded",
+      "hash": "8a171ab4ea7097efde79df50daa4a731f7f73468fea6d77c882b0d5f2a32b6fc",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Bookkeeper",
+      "url": "https://monday.com/careers/3c2dfacf-9fa0-4a9c-beca-25a4e341e034"
+    },
+    "41f2ee29-d734-44ba-9e7f-2b587ac34d2d": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "498090998bbdf15b6dd116b31861e765593f5383a0aa114a6f18debe136455b2",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Enterprise Account Executive - UAE",
+      "url": "https://monday.com/careers/41f2ee29-d734-44ba-9e7f-2b587ac34d2d"
+    },
+    "4236d57a-4d9e-4ea2-b878-39a1c06d3185": {
+      "first": "2026-12-23",
+      "grade": "Excluded",
+      "hash": "e1517f98b00935b2b9e3c9a21da8776e0a9b6e34b93affb892679e65dca8a64b",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "GTM FP&A Director",
+      "url": "https://monday.com/careers/4236d57a-4d9e-4ea2-b878-39a1c06d3185"
+    },
+    "453905b9-39a3-4e68-8645-56d8ae3d266c": {
+      "first": "2026-12-23",
+      "grade": "Excluded",
+      "hash": "843799f172e043c2931f094eaf34f40d4690c987a2601209a5633c5e3983972d",
+      "last": "2026-12-27",
+      "miss": 6,
+      "miss_date": "2027-01-02",
+      "title": "AI Senior Software Engineer– Omnichannel, CRM Group",
+      "url": "https://monday.com/careers/453905b9-39a3-4e68-8645-56d8ae3d266c"
+    },
+    "4543af91-161f-4302-a0a4-97ffd020cc1b": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "9f8694ef3d9c90dc51f9015b97c29d8e6b73e3970fb78c81454a5f7702b8ba6e",
+      "last": "2026-12-28",
+      "miss": 5,
+      "miss_date": "2027-01-02",
+      "title": "Senior Software Engineer, Funnel Fighters",
+      "url": "https://monday.com/careers/4543af91-161f-4302-a0a4-97ffd020cc1b"
+    },
+    "510f75b9-2775-4b53-89c6-7316c2fded75": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "9ed63db411c8e85e675d791ffbb5996729ffad4f002c340e8233831b433c4fbe",
+      "last": "2026-12-21",
+      "miss": 12,
+      "miss_date": "2027-01-02",
+      "title": "Personal Assistant - CEO's office",
+      "url": "https://monday.com/careers/510f75b9-2775-4b53-89c6-7316c2fded75"
+    },
+    "526bbd9d-2c2a-454a-821c-9fe1c7826f45": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "0321349012e54a32a19f420679e0c163875ed221062b8fa11a9b3453ba9e2aa2",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Director of Global IT",
+      "url": "https://monday.com/careers/526bbd9d-2c2a-454a-821c-9fe1c7826f45"
+    },
+    "539d48bf-1a78-4585-bc58-e55e11375f42": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "e14b95b1ef58a26ae256d6184f8e6064c6cf765175a6a64cb1bd415020d639dc",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Communications Manager - Social",
+      "url": "https://monday.com/careers/539d48bf-1a78-4585-bc58-e55e11375f42"
+    },
+    "558c0289-be2f-4bd5-b6d5-71f09bc7c394": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "f4d4600d5116522cf0d4d02d1f0d6f27ed5c4ccc9af6eeef780fe25e0c719642",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Renewal Manager",
+      "url": "https://monday.com/careers/558c0289-be2f-4bd5-b6d5-71f09bc7c394"
+    },
+    "5ddaa1ce-c550-4e7f-bd22-4603d364e587": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "03a849bbd2420a19e5fb4f08a36c17f1d3c080b9cafb0c0527023559d7085410",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior Product Manager - Monday Agents",
+      "url": "https://monday.com/careers/5ddaa1ce-c550-4e7f-bd22-4603d364e587"
+    },
+    "5ecc498e-a92f-46fe-ab8c-5669c64f5ff2": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "4d0722353418e614531a4bc6682e5c3b6a5629aad2d9937ce54db59ae88178a5",
+      "last": "2026-12-27",
+      "miss": 6,
+      "miss_date": "2027-01-02",
+      "title": "Senior AI Software Engineer- People & Interactions",
+      "url": "https://monday.com/careers/5ecc498e-a92f-46fe-ab8c-5669c64f5ff2"
+    },
+    "6707c169-a14d-4179-8bd0-736af4cced47": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "312969fe2b001e199d4ee01209f1f8e4c1e30c495b19eb632ec62df00c360caf",
+      "last": "2026-12-23",
+      "miss": 10,
+      "miss_date": "2027-01-02",
+      "title": "AI Engineer - Agentic Solutions (CCO)",
+      "url": "https://monday.com/careers/6707c169-a14d-4179-8bd0-736af4cced47"
+    },
+    "6b945ea6-f095-42b4-a83d-b9b5f407feae": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "c92ef8d98144554a7bc37bf27acda27e3dc495411fde5fa062f89f5936d3e85f",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "DevOps Tech Lead (BigBrain)",
+      "url": "https://monday.com/careers/6b945ea6-f095-42b4-a83d-b9b5f407feae"
+    },
+    "6f3c83a1-31c2-4ad8-938a-64b7ebfbd92f": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "b428ae78bcf6e877b59fefcc0ef93351aa4c208940a353e427a1d5ae724b79c8",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "AI Senior Software Engineer - Platform Engineering, Foundations",
+      "url": "https://monday.com/careers/6f3c83a1-31c2-4ad8-938a-64b7ebfbd92f"
+    },
+    "70a5729c-99c1-4285-8f78-ec9395c39b63": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "bf5155d1072a4e65b4878f6d3ba8b962f8d7a36662578ca84f4f504484e4745e",
+      "last": "2026-12-27",
+      "miss": 6,
+      "miss_date": "2027-01-02",
+      "title": "Senior AI Software Engineer- Work Experience",
+      "url": "https://monday.com/careers/70a5729c-99c1-4285-8f78-ec9395c39b63"
+    },
+    "71b6d5a7-0d18-4de1-87a9-05d049b0cbc6": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "ebe698087b752c4ec739e3225e8b5a6c96e5fbd178866a6f3c2631bfef0d19d2",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Customer Success Manager - Israel Market",
+      "url": "https://monday.com/careers/71b6d5a7-0d18-4de1-87a9-05d049b0cbc6"
+    },
+    "7216eb5a-5ac3-44aa-bae1-1f61bbdba554": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "5be0d5949f06935a34dc89376523d35c9c987f50763f8876787038d012176add",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior DevOps Engineer - Production Engineering",
+      "url": "https://monday.com/careers/7216eb5a-5ac3-44aa-bae1-1f61bbdba554"
+    },
+    "74eda9ed-79ad-4859-bf8e-54ffd6931fe0": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "85d83eae36eaa4aae28054f27c2be836d5f1f1cb23d1f75ab052890e7fb655c2",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Product Lead - External Agents",
+      "url": "https://monday.com/careers/74eda9ed-79ad-4859-bf8e-54ffd6931fe0"
+    },
+    "7dfc9f36-1eab-42aa-b9c8-56e1d7b7bbb6": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "f6ac86182de21c83a302d664e844fa174d3b395fa3f44d351f971d6e7d253542",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Equity manager",
+      "url": "https://monday.com/careers/7dfc9f36-1eab-42aa-b9c8-56e1d7b7bbb6"
+    },
+    "7ee5ff16-c36f-4653-87e7-859f87173e60": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "08c8cdff6da595e4ab7c1f11194f1047eb78e1394bc2bbcbce07c2b110999cdf",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Enterprise Account Executive - Israel Market",
+      "url": "https://monday.com/careers/7ee5ff16-c36f-4653-87e7-859f87173e60"
+    },
+    "7f0c45ff-81c7-44e1-aded-b4389c784179": {
+      "first": "2026-12-25",
+      "grade": "Excluded",
+      "hash": "5a18bfa765d80099ff348181e8d41f904949bee3f1ad0017b1cda50c89dc147e",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior Product Manager - AI Work Platform, Core Products",
+      "url": "https://monday.com/careers/7f0c45ff-81c7-44e1-aded-b4389c784179"
+    },
+    "7f83500a-9ee1-4247-bc11-d4a8908e409e": {
+      "first": "2026-12-23",
+      "grade": "Excluded",
+      "hash": "74ae7d398419265487c13605f7574922b7e65509d7fb7980f3796b36d2fabc0f",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Talent Acquisition Partner",
+      "url": "https://monday.com/careers/7f83500a-9ee1-4247-bc11-d4a8908e409e"
+    },
+    "87b62362-41f4-4db6-8578-f5b8ac8a2a64": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "c3594e7cfcd2b30de36a4593e44a3e8a744bff0dabbcfeea650b1d5e6f6be9b7",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Software Engineer (Harmony)",
+      "url": "https://monday.com/careers/87b62362-41f4-4db6-8578-f5b8ac8a2a64"
+    },
+    "88de297d-b518-4d76-9f7d-bb5de315111a": {
+      "first": "2026-12-28",
+      "grade": "Excluded",
+      "hash": "313e0793dd9b8b5f0bd5b7827761b2c1c5a56c38af4e0876c6dc52a98285d6dc",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior AI Software Engineer - Authorization",
+      "url": "https://monday.com/careers/88de297d-b518-4d76-9f7d-bb5de315111a"
+    },
+    "8b40e96c-9bd8-469d-b862-a9489e69c148": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "76c3c649f5b22b549d7e84aed0b0832ae531ed627c79473f04e4b088bb8bccaf",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "People Tech Product Manager",
+      "url": "https://monday.com/careers/8b40e96c-9bd8-469d-b862-a9489e69c148"
+    },
+    "8be91a6f-c9d1-41e2-83c5-b38aab9a51ea": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "94a8f1c1a1ca0fd99024296c4138e7fb21e0b10ee174a279b61785e25291b07c",
+      "last": "2026-12-27",
+      "miss": 6,
+      "miss_date": "2027-01-02",
+      "title": "Senior AI Software Engineer- monday Service",
+      "url": "https://monday.com/careers/8be91a6f-c9d1-41e2-83c5-b38aab9a51ea"
+    },
+    "8e9fafa1-894d-41f4-b59f-b08d6f74da63": {
+      "first": "2026-12-25",
+      "grade": "Excluded",
+      "hash": "791e380b3aee27055e6d4225e41fa4d0d3a463e91ed35f58b7af0410b36072e9",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Business System Engineer - Financial Business Applications",
+      "url": "https://monday.com/careers/8e9fafa1-894d-41f4-b59f-b08d6f74da63"
+    },
+    "92872fcc-c237-4488-92dc-a2cdd5d33dff": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "7e52147a6b201a50ca38d10760c9618e32c5798b1d9ef4d55f677263869b6d77",
+      "last": "2026-12-27",
+      "miss": 6,
+      "miss_date": "2027-01-02",
+      "title": "Senior AI Software Engineer - Authorization",
+      "url": "https://monday.com/careers/92872fcc-c237-4488-92dc-a2cdd5d33dff"
+    },
+    "9b0ac730-cce6-402d-bf3d-3713bcaf9488": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "ace90147c3fdec76679e0e259135d7c11d4e135db88fc206fdf84238fe191545",
+      "last": "2026-12-27",
+      "miss": 6,
+      "miss_date": "2027-01-02",
+      "title": "Senior AI Software Engineer - Internal AI",
+      "url": "https://monday.com/careers/9b0ac730-cce6-402d-bf3d-3713bcaf9488"
+    },
+    "a16f46fb-a42f-4b67-9761-9f5979f446a1": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "ab217c009eb3a417880f31df9501a3ebd3240b3d022866dc368e33355009ef4b",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior DevOps Engineer - Delivery Experience",
+      "url": "https://monday.com/careers/a16f46fb-a42f-4b67-9761-9f5979f446a1"
+    },
+    "a5c19ab6-01da-4b19-a7fd-2bc7650f6d7a": {
+      "first": "2026-12-21",
+      "grade": "Excluded",
+      "hash": "68b3589a430bfbdbaa6253deb1300733e3f0e9ede23250e3bd42746faf9f39c8",
+      "last": "2026-12-27",
+      "miss": 6,
+      "miss_date": "2027-01-02",
+      "title": "Software Engineering Team Lead- AI Engineering",
+      "url": "https://monday.com/careers/a5c19ab6-01da-4b19-a7fd-2bc7650f6d7a"
+    },
+    "a8cf65ef-eebc-49ed-a39e-56bcc1073f3e": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "c8551a4bcf7ca9076a151d9b87a57dd55d7ea10f6885b1e18f975169950b6ca1",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Account Manager - Israel market",
+      "url": "https://monday.com/careers/a8cf65ef-eebc-49ed-a39e-56bcc1073f3e"
+    },
+    "ab1283d5-0317-495f-858b-b08b8afa41b7": {
+      "first": "2026-12-28",
+      "grade": "Excluded",
+      "hash": "85cf388f3e3547dbc7cbb09c7907c2a3e6a5cde9c7242d846bc301e66b093ad4",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior AI Software Engineer - Internal AI",
+      "url": "https://monday.com/careers/ab1283d5-0317-495f-858b-b08b8afa41b7"
+    },
+    "b378473a-715e-441c-8401-24cf857b88b8": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "c0f66c6902a1c39d6dbb78e65c05bd362fb0dbed0eab54042132c3972285c773",
+      "last": "2026-12-20",
+      "miss": 13,
+      "miss_date": "2027-01-02",
+      "title": "Creative Manager (Maternity leave cover)",
+      "url": "https://monday.com/careers/b378473a-715e-441c-8401-24cf857b88b8"
+    },
+    "b3d8978e-c818-48e5-b654-325d166ca504": {
+      "first": "2026-12-28",
+      "grade": "Excluded",
+      "hash": "52f01aba0884edbc3b58595140bca8f7d237065dbde092a16a7cf67f03413273",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior AI Software Engineer - AI Engineering",
+      "url": "https://monday.com/careers/b3d8978e-c818-48e5-b654-325d166ca504"
+    },
+    "b5e0982d-0913-40e3-8de1-c4b518a29f54": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "86ba9b51e4c4cf1090352aa1f0fa6989aad1e04bce4958194f2797a70c110d99",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "DevOps Tech Lead - Production Engineering",
+      "url": "https://monday.com/careers/b5e0982d-0913-40e3-8de1-c4b518a29f54"
+    },
+    "b7d7e7b5-ebea-4d35-88a4-260b41710ac3": {
+      "first": "2026-12-28",
+      "grade": "Excluded",
+      "hash": "0c7464536b2033391bacbdb752cb645dd5ac7a4f04daf2ee8333b427eac9a60a",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior AI Software Engineer- Work Experience",
+      "url": "https://monday.com/careers/b7d7e7b5-ebea-4d35-88a4-260b41710ac3"
+    },
+    "c001d437-7f8e-4c97-a64a-016d639084b7": {
+      "first": "2026-12-22",
+      "grade": "Excluded",
+      "hash": "f9ca4a52eb41782275b346e6fda7957a06f0a130ebca40e011d10c283999ca29",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Product Design Lead (render.ai)",
+      "url": "https://monday.com/careers/c001d437-7f8e-4c97-a64a-016d639084b7"
+    },
+    "c8fc01c2-a7b2-4b44-babf-697e2227bdc1": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "f103c09efc3eab7093846b93b34c0cdef98e20e5ea224e09a182f0fb99ead7e7",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior IT Security Engineer",
+      "url": "https://monday.com/careers/c8fc01c2-a7b2-4b44-babf-697e2227bdc1"
+    },
+    "d1dda5b9-f544-41de-928d-96735f8b28bb": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "d7abb20cc13d4dcebf734a8b89cd88be77fa71e8e6bb009b41ca1b8b153ee39e",
+      "last": "2026-12-21",
+      "miss": 12,
+      "miss_date": "2027-01-02",
+      "title": "Senior Software Engineer, AI Foundations- BigBrain",
+      "url": "https://monday.com/careers/d1dda5b9-f544-41de-928d-96735f8b28bb"
+    },
+    "d2048fbf-6fdf-43a6-adbf-66586f6eeaf2": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "37bad9dfa94af18d999f029262dec27a4260db93173283cf8214c63d0229a09b",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior Product Manager – CRM Sales",
+      "url": "https://monday.com/careers/d2048fbf-6fdf-43a6-adbf-66586f6eeaf2"
+    },
+    "d2335cb6-492d-4473-bd85-b3177bc66ef6": {
+      "first": "2026-12-28",
+      "grade": "Excluded",
+      "hash": "17e392641d02d0b6b8841316462f8801043edd7d108d7f0174fa86dd2bfe3e0a",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior AI Software Engineer- monday Service",
+      "url": "https://monday.com/careers/d2335cb6-492d-4473-bd85-b3177bc66ef6"
+    },
+    "d3b553d9-c29e-467c-8df9-a0c2bda4056a": {
+      "first": "2026-12-23",
+      "grade": "Excluded",
+      "hash": "12583b7cc89e8810c43764d94ed2f47eb9f630fb99a7f6bc9d75f1792118cc3b",
+      "last": "2026-12-26",
+      "miss": 7,
+      "miss_date": "2027-01-02",
+      "title": "Product Manager – CRM Sales",
+      "url": "https://monday.com/careers/d3b553d9-c29e-467c-8df9-a0c2bda4056a"
+    },
+    "d6e04c63-8846-48ca-b931-b8641b2d7533": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "46e61532b0221cfef0b6a9831dd0e80b25b6fffc4a236548c8b1679958b34998",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Partner Sales Executive - Middle East",
+      "url": "https://monday.com/careers/d6e04c63-8846-48ca-b931-b8641b2d7533"
+    },
+    "d8e1cd08-bd82-4045-a8c0-a64a30f771e2": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "d4513167edeeac193fbca1fe247482bd7fb8124f7f44b0f4abdb7ea183483c8e",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Account Executive - Israel Market",
+      "url": "https://monday.com/careers/d8e1cd08-bd82-4045-a8c0-a64a30f771e2"
+    },
+    "db8fac75-7d90-4a2a-82af-db7cca37b0fc": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "b96eca3fe366fd3e2d95a42f7f15271d38ed7a9576a9d1f34695eba74ee43ded",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "AI and Product Legal Counsel",
+      "url": "https://monday.com/careers/db8fac75-7d90-4a2a-82af-db7cca37b0fc"
+    },
+    "dc6dd137-7acd-4648-8c96-798f97c96a1a": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "61c0a655d58904fcd72fe01cbc3634bc9ce7d25e54a3b6a8743debf36407a310",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Pre-Sales Solution Engineer- EMEA",
+      "url": "https://monday.com/careers/dc6dd137-7acd-4648-8c96-798f97c96a1a"
+    },
+    "dfab343e-d642-4d82-962d-8bceed316453": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "61ead33b3364925ffa9823f0ef34980427203ea867201e72f68919aa40c4bbe1",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Product Marketing Manager, AI Builder",
+      "url": "https://monday.com/careers/dfab343e-d642-4d82-962d-8bceed316453"
+    },
+    "e1d11734-5707-43ef-b0d2-b682a273791c": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "156ec27ae9679982c6c49b52780716d038f436f4a00aa4f8080c4c7d3e79b44e",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Head of Data Science",
+      "url": "https://monday.com/careers/e1d11734-5707-43ef-b0d2-b682a273791c"
+    },
+    "eb69464c-c8da-4a01-a775-56426cbfed94": {
+      "first": "2026-12-20",
+      "grade": "Excluded",
+      "hash": "c2b9c490c635bdcf1c0b7aed02a72173900c6ad205c6e1972f904fc1ab7e966c",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior Product Analyst",
+      "url": "https://monday.com/careers/eb69464c-c8da-4a01-a775-56426cbfed94"
+    },
+    "ee992d8d-635c-4ee7-ac06-7b945d4da54a": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "01c9ecf06121275f4975d98bf67e1debece9ccf94e739a564887b9bce3012a86",
+      "last": "2026-12-30",
+      "miss": 3,
+      "miss_date": "2027-01-02",
+      "title": "Applied AI Engineer – Sidekick",
+      "url": "https://monday.com/careers/ee992d8d-635c-4ee7-ac06-7b945d4da54a"
+    },
+    "f28a8043-edae-4633-a078-66c41db0f2b5": {
+      "first": "2026-12-28",
+      "grade": "Excluded",
+      "hash": "d7d724698aff48b942a197e63f082bb50d6f9e127b02eb83b6ca7c81acda4d21",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Senior AI Software Engineer - Payments Group",
+      "url": "https://monday.com/careers/f28a8043-edae-4633-a078-66c41db0f2b5"
+    },
+    "f3fb357d-22d5-4eb3-badc-436b19b8a5a9": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "640056aba9ce59406e83c6aec35ca9114ac60f8f4f6b29618263914c3e414b11",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "DevOps Team Lead (BigBrain)",
+      "url": "https://monday.com/careers/f3fb357d-22d5-4eb3-badc-436b19b8a5a9"
+    },
+    "f584b569-eb43-43ac-9e0e-bde34f423174": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "195a8af8fc0621307e34eeb36852550f20f5e6ab6bd5817fc5bbec02e184992f",
+      "last": "2026-12-27",
+      "miss": 6,
+      "miss_date": "2027-01-02",
+      "title": "Senior AI Software Engineer - Payments Group",
+      "url": "https://monday.com/careers/f584b569-eb43-43ac-9e0e-bde34f423174"
+    },
+    "fab62353-d868-4ef1-8dd8-9dff2454b409": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "f093df8279f9e15f420f99cbe0f88d492e7ce5d470bfa9b5c457cb04961060e9",
+      "last": "2027-01-02",
+      "miss": 0,
+      "title": "Forward Deployed Consultant",
+      "url": "https://monday.com/careers/fab62353-d868-4ef1-8dd8-9dff2454b409"
+    },
+    "fd555fbd-9527-43cf-affb-cb053ce2fc25": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "724ad9adeaef6d720b391e721a0925519e975a52150c628ec0e0e7bf5d03b348",
+      "last": "2026-12-16",
+      "miss": 18,
+      "miss_date": "2027-01-02",
+      "title": "Lead Product Designer - CRM",
+      "url": "https://monday.com/careers/fd555fbd-9527-43cf-affb-cb053ce2fc25"
+    },
+    "fee48786-19a6-452e-afef-9301f26bf4f2": {
+      "first": "2026-12-16",
+      "grade": "Excluded",
+      "hash": "4d7ef1db8486cead5b94d8386fe750d329e4e45610ee9f5b7dd2b51b3ea4fd9f",
+      "last": "2026-12-16",
+      "miss": 18,
+      "miss_date": "2027-01-02",
+      "title": "Lead Product Designer - AI Workflows",
+      "url": "https://monday.com/careers/fee48786-19a6-452e-afef-9301f26bf4f2"
+    }
   }
 }
