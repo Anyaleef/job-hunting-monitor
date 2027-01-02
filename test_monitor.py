@@ -569,3 +569,88 @@ class TestMatch(unittest.TestCase):
         reminder(state, "2026-12-20", sent.append)
         self.assertEqual(len(sent), 1)
         self.assertEqual(state["_reminder_date"], "2026-12-20")
+
+
+class TestLiveRuns(unittest.TestCase):
+    def test_daily_failure_groups_only_mark_after_success(self):
+        import os
+        from unittest.mock import patch, Mock
+        from alerts import alert_once
+
+        state, sent = {}, []
+        with patch.dict(os.environ, GITHUB_REPOSITORY="test/repo", GITHUB_RUN_ID="123"):
+            alerts = [
+                "Tower · 3 unchecked",
+                "Tower #42 (unreadable) https://example.org/job",
+            ]
+            with self.assertRaises(TimeoutError):
+                alert_once(alerts, state, "2027-01-02", Mock(side_effect=TimeoutError))
+            self.assertNotIn("_failure_notices", state)
+            alert_once(alerts, state, "2027-01-02", sent.append)
+            self.assertIn("Tower #42", sent[0])
+            alert_once(["Tower · HTTP rejected"], state, "2027-01-02", sent.append)
+            self.assertEqual(len(sent), 1)
+            alert_once(alerts + ["IBM · Timeout"], state, "2027-01-02", sent.append)
+            self.assertEqual(len(sent), 2)
+            self.assertIn("IBM", sent[-1])
+            self.assertNotIn("Tower", sent[-1])
+            alert_once(alerts, state, "2027-01-03", sent.append)
+            self.assertEqual(len(sent), 3)
+            alert_once([], state, "2027-01-03", sent.append)
+            alert_once(alerts, state, "2027-01-03", sent.append)
+            self.assertEqual(len(sent), 4)
+
+    def test_push_is_read_only_and_scheduled_alerts_persist(self):
+        from unittest.mock import patch
+        import os, json, tempfile, contextlib
+        from pathlib import Path
+        from monitor import main
+        from collectors import SourceError
+
+        def broken():
+            raise SourceError("Broken page")
+
+        sources = {
+            "Tower": broken,
+            "Amazon": lambda: [vacancy("2 days per week", "Planner")],
+        }
+        with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), patch.dict(
+            os.environ,
+            {
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_EVENT_NAME": "push",
+                "GITHUB_OUTPUT": str(Path(tmp) / "out"),
+                "GITHUB_STEP_SUMMARY": str(Path(tmp) / "report"),
+                "RUNNER_TEMP": tmp,
+                "GITHUB_RUN_ID": "42",
+                "GITHUB_REPOSITORY": "test/repo",
+                "TELEGRAM_BOT_TOKEN": "test",
+                "TELEGRAM_CHAT_ID": "test",
+            },
+        ), patch("monitor.SOURCES", sources), patch("monitor.notify") as send, patch(
+            "monitor.time.sleep"
+        ), contextlib.redirect_stdout(
+            None
+        ):
+            Path("state.json").write_text("{}")
+            self.assertEqual(main(), 1)
+            send.assert_not_called()
+            self.assertEqual(Path("state.json").read_text(), "{}")
+            self.assertFalse(Path("job-errors.txt").exists())
+            self.assertIn("Broken page", Path("report").read_text())
+            os.environ["GITHUB_EVENT_NAME"] = "schedule"
+            self.assertEqual(main(), 1)
+            self.assertIn(
+                "Tower", json.loads(Path("state.json").read_text())["_failure_notices"]
+            )
+            self.assertIn("alert_handled=true", Path("out").read_text())
+            self.assertTrue(
+                any("Planner" in call.args[0] for call in send.call_args_list)
+            )
+            self.assertEqual(
+                sum("Broken page" in call.args[0] for call in send.call_args_list), 1
+            )
+            send.reset_mock()
+            os.environ["GITHUB_EVENT_NAME"] = "workflow_dispatch"
+            self.assertEqual(main(), 1)
+            send.assert_not_called()

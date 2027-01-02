@@ -29,20 +29,26 @@ jobs:
           python -m unittest
       - name: Install Chromium for rendered careers pages
         run: python -m playwright install --only-shell chromium
+      - name: Preview employers without notifications or history updates
+        if: github.event_name == 'push'
+        run: python monitor.py
       - name: Check employers
+        if: github.event_name != 'push'
+        id: check
         env:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python monitor.py
       - name: Persist results even if an employer failed
-        if: always() && hashFiles('state.json') != ''
+        id: persist
+        if: always() && github.event_name != 'push' && hashFiles('state.json') != ''
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add state.json
           git diff --cached --quiet || (git commit -m 'Update job history' && git push)
       - name: Alert on incomplete scans or workflow errors
-        if: failure()
+        if: failure() && github.event_name != 'push' && (steps.check.outputs.alert_handled != 'true' || steps.persist.outcome == 'failure')
         env:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

@@ -103,8 +103,17 @@ class CoverageTests(TestCase):
             raise IECBlocked("HTTP 403")
 
         blocked = {IEC: refused}
-        self.assertTrue(scan(blocked, state)[1])
+        report, errors = scan(blocked, state)
+        self.assertFalse(errors)
+        self.assertIn("Not scanned (HTTP 403)", report)
+        self.assertNotIn("0 checked", report)
+        weekly = []
+        reminder(state, "2027-01-03", weekly.append)
+        self.assertIn(PAGES[IEC], weekly[0])
         self.assertFalse(scan({IEC: lambda: [row]}, state, sent.append)[1])
+        self.assertNotIn("_iec_blocked", state)
+        reminder(state, "2027-01-10", weekly.append)
+        self.assertNotIn(PAGES[IEC], weekly[1])
         state[IEC]["another"] = {"miss": 1}
         report, errors = scan(blocked, state, sent.append)
         self.assertFalse(errors)
@@ -114,7 +123,12 @@ class CoverageTests(TestCase):
         self.assertIn(row["url"], report)
         self.assertTrue(scan({IEC: lambda: []}, state)[1])
         state["_iec_snapshot"]["date"] = "2000-01-01"
-        self.assertTrue(scan(blocked, state)[1])
+        report, errors = scan(blocked, state, sent.append)
+        self.assertFalse(errors)
+        self.assertIn("Not scanned", report)
+        self.assertNotIn(row["url"], report)
+        self.assertEqual(state[IEC]["another"]["miss"], 1)
+        self.assertEqual(len(sent), 1)
 
     @patch("collectors.read")
     def test_amazon_description(self, read):

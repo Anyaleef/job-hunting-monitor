@@ -7,7 +7,7 @@ from match import rate, needs_review_alert
 from sources import SOURCES, PAGES, WEEKLY, MONTHLY
 from concurrent.futures import ThreadPoolExecutor
 from collectors import IECBlocked, SourceError, describe_error
-from alerts import notify, rating, card, deliver
+from alerts import notify, rating, card, deliver, alert_once
 
 RETRY_DELAYS = (10, 30)
 IEC = "Israel Electric Corporation"
@@ -239,6 +239,7 @@ def scan(sources, state, send=None):
                 continue
             if name == IEC:
                 state["_iec_snapshot"] = {"date": today, "rows": listings}
+                state.pop("_iec_blocked", None)
             for key, row in records.items():
                 if key not in seen and row.get("miss_date") != today:
                     row["miss"] += 1
@@ -247,6 +248,17 @@ def scan(sources, state, send=None):
                 f"- {name} · {unverified} links only · eligibility unknown"
                 if unverified
                 else f"- {name} · {len(seen)} checked · {count} matches"
+            )
+        except IECBlocked:
+            # The public site denied access. Keep all previous job records
+            # untouched and include IEC in the next Sunday manual check.
+            state["_iec_blocked"] = today
+            summary.append(
+                f"- ⚠ [{IEC}]({PAGES[IEC]}) · Not scanned (HTTP 403). Manual check needed."
+            )
+            print(
+                "::warning::IEC blocked this scan (HTTP 403). No fresh results available.",
+                flush=True,
             )
         except Exception as exc:
             errors.append(
@@ -284,45 +296,62 @@ def reminder(state, today, send):
         "These sites need a manual check. Openings are unconfirmed.",
         links(WEEKLY),
     ]
+    if state.get("_iec_blocked"):
+        sections.append("<b>Automatic access blocked</b>\n" + links([IEC]))
     if day.day <= 7:
         sections.append("<b>📅 Monthly check</b>\n" + links(MONTHLY))
     send("\n\n".join(sections))
     state["_reminder_date"] = today
 
 
-if __name__ == "__main__":
-    # Clearing the Telegram chat does not clear the job history stored here.
+def main():
     db = Path("state.json")
     state = json.loads(db.read_text(encoding="utf8")) if db.exists() else {}
-    configured = all(os.getenv(s) for s in ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"])
-    reminder_failed = False
-    if configured:
-        try:
-            reminder(
-                state,
-                datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat(),
-                notify,
-            )
-        except Exception:
-            reminder_failed = True
+    preview = os.getenv("GITHUB_EVENT_NAME") == "push"
+    configured = not preview and all(
+        os.getenv(s) for s in ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"]
+    )
     report, errors = scan(
         collect(SOURCES, state), state, notify if configured else None
     )
-    if reminder_failed:
-        errors.append("Telegram weekly reminder failed")
-        report += "\nTelegram weekly reminder failed.\n"
-    if not configured:
+    today = datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()
+    if configured:
+        try:
+            reminder(state, today, notify)
+        except Exception:
+            errors.append("Telegram weekly reminder failed")
+            report += "\nTelegram weekly reminder failed.\n"
+    else:
         report += "\nTelegram disabled. See README.\n"
-    if os.getenv("GITHUB_ACTIONS") and errors:
-        Path(os.environ["RUNNER_TEMP"], "job-errors.txt").write_text(
-            "\n".join(errors), encoding="utf8"
-        )
     print(report)
     Path(os.getenv("GITHUB_STEP_SUMMARY", "report.md")).write_text(
         report, encoding="utf8"
     )
+    if preview:
+        print("Preview only. Telegram and job history unchanged.")
+        return int(bool(errors))
+
+    handled = False
+    if os.getenv("GITHUB_ACTIONS"):
+        if errors:
+            Path(os.environ["RUNNER_TEMP"], "job-errors.txt").write_text(
+                "\n".join(errors), encoding="utf8"
+            )
+        if configured:
+            try:
+                alert_once(errors, state, today, notify)
+                handled = True
+            except Exception:
+                print("Could not send scan warning. The workflow will retry.")
     Path("state.tmp").write_text(
         json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf8"
     )
     Path("state.tmp").replace(db)
-    sys.exit(int(bool(errors)))
+    if errors and handled and os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as out:
+            print("alert_handled=true", file=out)
+    return int(bool(errors))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

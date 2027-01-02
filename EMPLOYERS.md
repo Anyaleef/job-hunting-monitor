@@ -17,7 +17,7 @@ The [Workday availability check](https://github.com/Anyaleef/job-hunting-monitor
 | [Elbit Systems](https://elbitsystemscareer.com/jobs/) | Daily | All public Israeli job cards, including Cyclone. The bot resolves city codes and checks the listings against the rendered total. If the counts disagree, it keeps readable positions and flags the scan as incomplete. |
 | [Google](https://www.google.com/about/careers/applications/jobs/results/?location=Israel) | Daily | Israel search and qualifications from individual postings. |
 | [IBM](https://www.ibm.com/us-en/careers/search?field_keyword_05%5B0%5D=Israel) | Daily | Rendered Israel search and job descriptions. |
-| [Israel Electric Corporation](https://careers.iec.co.il/) | Daily | Hebrew job cards and direct application links. Chromium retries the public page if the direct request is rejected or returns no cards. A blocked rerun can reuse a verified same-day result. |
+| [Israel Electric Corporation](https://careers.iec.co.il/) | Daily | Hebrew job cards and direct application links. Chromium retries the public page if the direct request is rejected or returns no cards. A blocked rerun can reuse a verified same-day result. Without one, the report marks the site as unscanned and the Sunday reminder includes it until access returns. |
 | [Mobileye](https://careers.mobileye.com/jobs) | Daily | Israeli locations on the global job board. |
 | [monday.com](https://monday.com/careers/) | Daily | Israel listings across the global results. |
 | [Tower](https://careers.towersemi.com/search-jobs/) | Daily | Israeli vacancies and descriptions. |

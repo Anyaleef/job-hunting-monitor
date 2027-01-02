@@ -135,6 +135,26 @@ def failure_message(details, run):
     return f'🔴 <b>Job monitor failed or incomplete</b>\n{notes}\n<a href="{escape(run)}">View workflow run</a>'
 
 
+def alert_once(errors, state, today, send):
+    """Send each failed source once per Israeli day. A recovery resets it."""
+    last = state.get("_failure_notices", {})
+    current = {}
+    pending = []
+    for line in errors:
+        # All detail rows for the same source belong to the same alert.
+        source = line.partition(" · ")[0].partition(" #")[0]
+        current[source] = today
+        if last.get(source) != today:
+            pending.append(line)
+    if pending:
+        run = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+        send(failure_message("\n".join(pending), run))
+    if current:
+        state["_failure_notices"] = current
+    else:
+        state.pop("_failure_notices", None)
+
+
 if __name__ == "__main__":
     path = Path(os.environ["RUNNER_TEMP"], "job-errors.txt")
     details = (
