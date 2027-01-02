@@ -86,6 +86,36 @@ class CoverageTests(TestCase):
         with self.assertRaisesRegex(SourceError, "No IEC job cards"):
             list(iec())
 
+    def test_iec_only_reuses_verified_same_day_cards_on_403(self):
+        from monitor import IEC
+        from collectors import IECBlocked
+
+        row = dict(
+            id="12345",
+            title="Analyst",
+            location="Haifa",
+            description="2 days per week " * 6,
+            url="https://careers.iec.co.il/order/12345/",
+        )
+        state, sent = {}, []
+
+        def refused():
+            raise IECBlocked("HTTP 403")
+
+        blocked = {IEC: refused}
+        self.assertTrue(scan(blocked, state)[1])
+        self.assertFalse(scan({IEC: lambda: [row]}, state, sent.append)[1])
+        state[IEC]["another"] = {"miss": 1}
+        report, errors = scan(blocked, state, sent.append)
+        self.assertFalse(errors)
+        self.assertIn("HTTP 403 on recheck", report)
+        self.assertEqual(state[IEC]["another"]["miss"], 1)
+        self.assertEqual(len(sent), 1)
+        self.assertIn(row["url"], report)
+        self.assertTrue(scan({IEC: lambda: []}, state)[1])
+        state["_iec_snapshot"]["date"] = "2000-01-01"
+        self.assertTrue(scan(blocked, state)[1])
+
     @patch("collectors.read")
     def test_amazon_description(self, read):
         read.return_value = json.dumps(

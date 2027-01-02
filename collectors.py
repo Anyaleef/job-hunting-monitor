@@ -151,6 +151,10 @@ def mobileye():
         )
 
 
+class IECBlocked(SourceError):
+    """The public IEC site explicitly denied the browser request."""
+
+
 def iec_cards(url):
     try:
         cards = doc(read(url)).select(".job_item")
@@ -168,6 +172,8 @@ def iec_cards(url):
         browser = pw.chromium.launch()
         page = browser.new_page()
         response = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        if response is not None and response.status == 403:
+            raise IECBlocked("IEC careers page returned HTTP 403 in Chromium")
         if response is not None and response.status >= 400:
             raise SourceError(
                 f"IEC careers page returned HTTP {response.status} in Chromium"

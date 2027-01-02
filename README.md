@@ -46,6 +46,8 @@ Open the workflow, select **Run workflow**, and choose the default branch.
 
 When an employer check fails or returns incomplete results, the bot retries that employer after 10 seconds and again after another 30 seconds. The workflow log records each failed attempt. If all three attempts fail, the bot reports the problem in Telegram and keeps the most complete results it received.
 
+The bot saves the latest complete Israel Electric Corporation job cards in `state.json`. If the site denies a repeat check with HTTP 403, the report identifies the earlier results used that day. After midnight in Israel, the bot requires a fresh check.
+
 A listing must be absent from two complete checks on separate days before the bot treats it as closed. A failed check leaves missing listings unconfirmed. Results from other employers are still saved.
 
 ## Configuration

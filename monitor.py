@@ -6,10 +6,11 @@ from pathlib import Path
 from match import rate, needs_review_alert
 from sources import SOURCES, PAGES, WEEKLY, MONTHLY
 from concurrent.futures import ThreadPoolExecutor
-from collectors import SourceError, describe_error
+from collectors import IECBlocked, SourceError, describe_error
 from alerts import notify, rating, card, deliver
 
 RETRY_DELAYS = (10, 30)
+IEC = "Israel Electric Corporation"
 
 
 def validate_count(name, count, records):
@@ -86,6 +87,18 @@ def collect(sources, state=None):
         return {name: replay(task.result()) for name, task in futures.items()}
 
 
+def iec_snapshot(reader, state, today):
+    """Use a complete same-day snapshot only for an explicit IEC refusal."""
+    try:
+        return list(reader()), False
+    except IECBlocked:
+        cache = state.get("_iec_snapshot", {})
+        if cache.get("date") != today or not cache.get("rows"):
+            raise
+        print("IEC: HTTP 403, using verified listings from earlier today", flush=True)
+        return cache["rows"], True
+
+
 def scan(sources, state, send=None):
     today = datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()
     summary = [
@@ -115,7 +128,11 @@ def scan(sources, state, send=None):
         unverified = 0
         failed = []
         try:
-            for j in reader():
+            if name == IEC:
+                listings, cached = iec_snapshot(reader, state, today)
+            else:
+                listings, cached = reader(), False
+            for j in listings:
                 key = j["id"]
                 if key in seen:
                     continue
@@ -215,6 +232,13 @@ def scan(sources, state, send=None):
             if failed:
                 continue
             validate_count(name, len(seen), records)
+            if cached:
+                summary.append(
+                    f"- {name} · HTTP 403 on recheck · {len(seen)} listings from earlier today · {count} matches"
+                )
+                continue
+            if name == IEC:
+                state["_iec_snapshot"] = {"date": today, "rows": listings}
             for key, row in records.items():
                 if key not in seen and row.get("miss_date") != today:
                     row["miss"] += 1
