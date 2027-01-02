@@ -61,6 +61,31 @@ class CoverageTests(TestCase):
         self.assertEqual(item["title"], "סטודנט")
         self.assertTrue(item["url"].endswith("/12345/"))
 
+    @patch("playwright.sync_api.sync_playwright")
+    @patch("collectors.read")
+    def test_iec_browser_fallback(self, read, playwright):
+        from collectors import SourceError
+        import subprocess
+
+        read.side_effect = subprocess.CalledProcessError(22, "curl")
+        page = (
+            playwright.return_value.__enter__.return_value.chromium.launch.return_value.new_page.return_value
+        )
+        page.goto.return_value.status = 200
+        page.content.return_value = (
+            '<div class="job_item"><div class="job_item_main_part_title">משרה 12345 סטודנט</div><p class="career_location">מיקום חיפה</p>'
+            + ("הנדסת תעשייה וניהול " * 6)
+            + "</div>"
+        )
+        self.assertEqual([j["id"] for j in iec()], ["12345"])
+        page.goto.return_value.status = 403
+        with self.assertRaisesRegex(SourceError, "HTTP 403"):
+            list(iec())
+        page.goto.return_value.status = 200
+        page.content.return_value = "<html></html>"
+        with self.assertRaisesRegex(SourceError, "No IEC job cards"):
+            list(iec())
+
     @patch("collectors.read")
     def test_amazon_description(self, read):
         read.return_value = json.dumps(

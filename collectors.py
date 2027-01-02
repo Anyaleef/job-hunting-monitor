@@ -151,8 +151,37 @@ def mobileye():
         )
 
 
+def iec_cards(url):
+    try:
+        cards = doc(read(url)).select(".job_item")
+        if cards:
+            return cards
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode != 22:
+            raise
+    # The public index sometimes rejects plain HTTP clients on Actions.
+    # Use the same Chromium setup as the other rendered employer pages.
+    from playwright.sync_api import sync_playwright
+
+    print("IEC: checking careers page in Chromium", flush=True)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page()
+        response = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        if response is not None and response.status >= 400:
+            raise SourceError(
+                f"IEC careers page returned HTTP {response.status} in Chromium"
+            )
+        page.locator(".job_item").first.wait_for(state="attached", timeout=12000)
+        cards = doc(page.content()).select(".job_item")
+        browser.close()
+    if not cards:
+        raise SourceError("No IEC job cards found in Chromium")
+    return cards
+
+
 def iec():
-    for r in doc(read(PAGES["Israel Electric Corporation"])).select(".job_item"):
+    for r in iec_cards(PAGES["Israel Electric Corporation"]):
         text = plain(r.select_one(".job_item_main_part_title"))
         m = re.search(r"\d{4,}", text)
         key = m[0]
