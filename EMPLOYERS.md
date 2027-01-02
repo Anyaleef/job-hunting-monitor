@@ -10,11 +10,11 @@ The [Workday availability check](https://github.com/Anyaleef/job-hunting-monitor
 
 | Employer | Schedule | Coverage |
 | --- | --- |
-| [ADAMA](https://careers.adama.com/search/?q=&locationsearch=Israel) | Daily | Israel-filtered results across all pages. |
+| [ADAMA](https://careers.adama.com/search/?q=&locationsearch=Israel) | Daily | Israel-filtered results across all pages. An empty search requires an explicit zero count and the Israel filter. |
 | [Amazon](https://www.amazon.jobs/en/search?country=ISR) | Daily | Israeli postings, including basic and preferred qualifications. |
 | [Amdocs](https://jobs.amdocs.com/careers?location=Israel) | Daily | Israel results with job descriptions. |
 | [Apple](https://jobs.apple.com/en-il/search?location=israel-ISR) | Daily | Israel search results and individual job descriptions. |
-| [Elbit Systems](https://elbitsystemscareer.com/jobs/) | Daily | All public Israeli job cards, including Cyclone. Counts are checked against the rendered index. |
+| [Elbit Systems](https://elbitsystemscareer.com/jobs/) | Daily | All public Israeli job cards, including Cyclone. The bot resolves city codes and checks the listings against the rendered total. If the counts disagree, it keeps readable positions and flags the scan as incomplete. |
 | [Google](https://www.google.com/about/careers/applications/jobs/results/?location=Israel) | Daily | Israel search and qualifications from individual postings. |
 | [IBM](https://www.ibm.com/us-en/careers/search?field_keyword_05%5B0%5D=Israel) | Daily | Rendered Israel search and job descriptions. |
 | [Israel Electric Corporation](https://careers.iec.co.il/) | Daily | Hebrew job cards and direct application links. |

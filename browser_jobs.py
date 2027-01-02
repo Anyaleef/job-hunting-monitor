@@ -1,10 +1,11 @@
 """Render official public job pages when listings require JavaScript."""
 
+import json
 import re
 from urllib.parse import urlsplit, parse_qs
 from playwright.sync_api import sync_playwright
 from employers import PAGES
-from collectors import details, SourceError, describe_error
+from collectors import details, SourceError, describe_error, read
 
 
 def rendered(name):
@@ -102,7 +103,7 @@ def rendered(name):
 def elbit():
     """Read the public job cards delivered by the Elbit careers page."""
 
-    jobs = []
+    snapshots = []
 
     def receive(response):
         host = urlsplit(response.url).hostname or ""
@@ -123,7 +124,7 @@ def elbit():
                 and {"jobId", "jobTitle", "requirements", "description"}
                 <= rows[0].keys()
             ):
-                jobs.extend(rows)
+                snapshots.append(rows)
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -131,18 +132,135 @@ def elbit():
         page.on("response", receive)
         page.goto(PAGES["Elbit Systems"], wait_until="commit")
         page.get_by_text(re.compile("זיהוי דרישה")).first.wait_for(timeout=25000)
-        page.wait_for_timeout(1100)
-        total = int(
-            re.search(r"מתוך\s+([\d,]+)\s+משרות", page.locator("body").inner_text())[
-                1
-            ].replace(",", "")
-        )
+        # Wait for the visible total and a complete JSON response from the
+        # same page load. Never combine responses from different revisions.
+        total = None
+        for _ in range(16):
+            match = re.search(
+                r"מתוך\s+([\d,]+)\s+משרות", page.locator("body").inner_text()
+            )
+            if match:
+                total = int(match[1].replace(",", ""))
+                if total and any(len(rows) == total for rows in snapshots):
+                    break
+            page.wait_for_timeout(400)
         browser.close()
-    unique = {str(j["jobId"]): j for j in jobs}
-    if len(unique) != total:
-        raise SourceError("Elbit listing count mismatch")
-    for key, row in unique.items():
+    if not total or not any(len(rows) == total for rows in snapshots):
+        try:
+            snapshots.append(
+                json.loads(read("https://elbitsystemscareer.com/cron/jobs.json"))
+            )
+        except Exception:
+            if not snapshots:
+                raise
+    yield from elbit_rows(snapshots, total)
+
+
+def elbit_rows(snapshots, total):
+    best = {}
+    complete = False
+    for rows in reversed(snapshots):
+        if not isinstance(rows, list) or not rows:
+            continue
+        unique = {}
+        valid = True
+        for row in rows:
+            if not isinstance(row, dict) or not str(row.get("jobId")).isdecimal():
+                valid = False
+                continue
+            key = str(row["jobId"])
+            if key in unique and unique[key] != row:
+                valid = False
+            unique[key] = row
+        if valid and total and total in (len(unique), len(rows)):
+            best, complete = unique, True
+            break
+        if len(unique) > len(best):
+            best = unique
+    for key, row in best.items():
         yield elbit_job(key, row)
+    if not complete:
+        raise SourceError(
+            f"Elbit listing count mismatch or invalid rows ({len(best)} unique, expected {total or 'unknown'})"
+        )
+
+
+# City codes from Elbit's public careers page and site names in its postings.
+ELBIT_CITIES = {
+    "2191": "Nazareth Illit",
+    "416": "Haifa",
+    "104": "Kiryat Shmona",
+    "524": "Karmiel",
+    "106": "Bar Lev",
+    "966": "Ramat HaSharon",
+    "975": "Ramla",
+    "109": "Airport City",
+    "816": "Netanya",
+    "1137": "Tel Aviv",
+    "1203": "Yavne",
+    "134": "Beer Sheva",
+    "443": "Hatzerim",
+    "812": "Nes Ziona",
+    "992": "Rehovot",
+    "1008": "Rosh Haayin",
+    "960": "Raanana",
+    "467": "Holon",
+    "72": "Arad",
+    "149": "Bnei Brak",
+    "1050": "Sderot",
+    "878": "Ofakim",
+    "85": "Ashdod",
+    "628": "Lod",
+    "935": "Caesarea",
+    "7": "Relocation",
+    "129": "Tel Hai",
+    "964": "Ramat Gan",
+    "770": "Modiin",
+    "1227": "Yokneam",
+    "1228": "Yokneam",
+    "868": "Nof HaGalil",
+    "799": "Nof HaGalil",
+    "952": "Tel Hai / Kiryat Shmona",
+    "493": "Jerusalem",
+    "447": "Hatzor Airbase",
+}
+
+
+def elbit_location(row, desc):
+    codes = [
+        code
+        for prop in row.get("extendedProperties") or []
+        if prop.get("PropertyName") == "Cities"
+        for code in re.split(r"[,;|\s]+", str(prop.get("Value")))
+    ]
+    cities = [ELBIT_CITIES[c] for c in codes if c in ELBIT_CITIES]
+    place = str(row.get("locationAddress") or row.get("area") or "Israel").strip()
+    if cities:
+        if re.search(r"\b(?:remote|hybrid)\b|היברידי|עבודה מהבית", place, re.I):
+            cities.append(place)
+        return " / ".join(dict.fromkeys(cities))
+    if place.casefold() == "datamigration":
+        place = str(row.get("area") or "Israel")
+        if place.casefold() == "datamigration":
+            place = "Israel"
+    # Some cards only identify the site in their introductory sentence.
+    if place.casefold() in {
+        "north",
+        "צפון",
+        "israel",
+        "sharon",
+        "שרון",
+        "center",
+        "מרכז",
+    }:
+        site = re.search(
+            r"\b(?:site in |based in |for our )(Haifa|Yokneam|Karmiel|Netanya|Ramat Hasharon|Tel Aviv|Ramat Gan|Beer Sheva|Holon)\b|\bלאתר (?:החברה|אלביט מערכות) ב(חיפה|יוקנעם|יקנעם|כרמיאל|נתניה|רמת השרון|נוף הגליל|תל אביב|באר שבע|חולון)\b",
+            desc[:230],
+            re.I,
+        )
+        if site:
+            return site[1] or site[2]
+    return place
 
 
 def elbit_job(key, row):
@@ -154,12 +272,11 @@ def elbit_job(key, row):
     url = "https://elbitsystemscareer.com/job/?jid=" + key
     title = unescape(str(row.get("jobTitle") or ""))
     try:
-        place = row.get("locationAddress") or row.get("area") or "Israel"
         desc = " ".join(
             clean(unescape(str(row.get(k) or "")))
             for k in ("employmentType", "description", "requirements", "skills")
         )
-        return listing(key, title, str(place), url, desc)
+        return listing(key, title, elbit_location(row, desc), url, desc)
     except Exception as exc:
         return dict(id=key, url=url, title=title, failed=describe_error(exc))
 

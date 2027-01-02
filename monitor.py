@@ -13,6 +13,10 @@ RETRY_DELAYS = (10, 30)
 
 
 def validate_count(name, count, records):
+    # ADAMA checks the explicit zero-results message, filter and pagination
+    # against the employer's own total before returning a complete result.
+    if name == "ADAMA":
+        return
     if not count and name != "SAP":
         raise SourceError("No job listings returned")
     previous = sum(row["miss"] == 0 for row in records.values())
@@ -174,6 +178,16 @@ def scan(sources, state, send=None):
                     j["title"] + " " + j.get("description", ""), why
                 ):
                     section = "Report only"
+                # Keep edits to low-priority listings in the report. A new
+                # listing, a reopening or a promotion still gets an alert.
+                if (
+                    section in ("Report only", "Unverified links")
+                    and old.get("section") == section
+                    and old.get("sent")
+                    and old.get("miss", 0) < 2
+                ):
+                    item["sent"] = True
+                    item["shown_date"] = old.get("shown_date")
                 item["section"] = section
                 groups[section].append(
                     f"- {label} · {name} · [{html.escape(title)}]({j['url']}) · {html.escape(loc)}  \n  {html.escape(why)}"
@@ -182,11 +196,9 @@ def scan(sources, state, send=None):
                 if rank != 5:
                     count += 1
                 if send and item.get("shown_date") != today:
-                    if item.get("sent") or section in (
-                        "Report only",
-                        "Unverified links",
-                    ):
-                        pending.append((rank, item, None))
+                    if section in ("Report only", "Unverified links"):
+                        if not item.get("sent"):
+                            pending.append((rank, item, None))
                         continue
                     text = card(
                         emoji,
@@ -197,6 +209,8 @@ def scan(sources, state, send=None):
                         why,
                         j["url"],
                     )
+                    if item.get("sent"):
+                        text += "\n\n🤖 <b>Previously Notified</b>"
                     pending.append((rank, item, text))
             if failed:
                 continue

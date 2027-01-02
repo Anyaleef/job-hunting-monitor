@@ -118,18 +118,13 @@ def fully_remote(job):
 
 def location_status(job, profile):
     place = job["location"]
-    preferred = profile["preferred_locations"]
+    local = profile["preferred_locations"]
     nearby = profile.get("nearby_locations", [])
     manual = profile.get("manual_locations", [])
     distant = profile.get("distant_locations", [])
     regions = profile.get("distant_regions", [])
     # Prefer a concrete local option in multi-office postings. A region alone
     # ("North") must not override an explicit distant city ("North Tel Aviv").
-    local = [
-        s
-        for s in preferred
-        if s not in ("North", "Northern Israel", "Northern District", "צפון", "הצפון")
-    ]
     if preferred_location(place, local + nearby):
         return "local"
     if fully_remote(job):
@@ -149,11 +144,9 @@ def location_status(job, profile):
         return "local"
     if preferred_location(title, manual):
         return "manual"
-    if preferred_location(title, distant) or area in {
-        location_name(s) for s in regions
-    }:
+    if preferred_location(title, distant) or preferred_location(area, regions):
         return "distant"
-    return "local" if preferred_location(place, preferred) else "unknown"
+    return "unknown"
 
 
 def workload(t):

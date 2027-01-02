@@ -55,7 +55,7 @@ def send_digest(pending, send, today):
     header = (
         "😶‍🌫️ <b>Manual review</b>"
         if len(pending) == 1
-        else f"😶‍🌫️ <b>Manual review · {len(pending)} new or updated positions</b>"
+        else f"😶‍🌫️ <b>Manual review · {len(pending)} positions</b>"
     )
     batch = []
 
@@ -81,22 +81,8 @@ def send_digest(pending, send, today):
         flush()
 
 
-def report_summary(previous, quiet):
-    sections = []
-    if previous:
-        matches = sum(rank != 5 for rank, _ in previous)
-        report_only = sum(
-            rank == 5 and item.get("section") in ("Report only", "Unverified links")
-            for rank, item in previous
-        )
-        reviews = len(previous) - matches - report_only
-        sections.append(
-            f"🤖 <b>Previously Notified</b>\n• Matching positions: {matches}\n• Positions for review: {reviews}\n• Report only: {report_only}"
-        )
-    if quiet:
-        sections.append(
-            f"📋 <b>Report only</b>\n• New or updated positions: {len(quiet)}"
-        )
+def report_summary(quiet):
+    sections = [f"📋 <b>Report only</b>\n• New or reopened positions: {len(quiet)}"]
     repo = os.getenv("GITHUB_REPOSITORY", "Anyaleef/job-hunting-monitor")
     run = os.getenv("GITHUB_RUN_ID")
     path = f"runs/{run}" if run else "workflows/daily.yml"
@@ -110,13 +96,12 @@ def report_summary(previous, quiet):
 
 
 def deliver(pending, send, today, errors):
-    review, previous, quiet = [], [], []
+    review, quiet = [], []
     position = 0
     for rank, item, text in sorted(pending, key=lambda row: row[0]):
-        if item.get("sent"):
-            previous.append((rank, item))
-        elif text is None:
-            quiet.append(item)
+        if text is None:
+            if not item.get("sent"):
+                quiet.append(item)
         elif rank == 5:
             review.append((item, text))
         else:
@@ -132,14 +117,12 @@ def deliver(pending, send, today, errors):
             send_digest(review, send, today)
         except Exception:
             errors.append("Telegram manual review delivery failed")
-    if previous or quiet:
+    if quiet:
         try:
-            send(report_summary(previous, quiet))
+            send(report_summary(quiet))
         except Exception:
             errors.append("Telegram report link delivery failed")
         else:
-            for _, item in previous:
-                item["shown_date"] = today
             for item in quiet:
                 item["sent"] = True
                 item["shown_date"] = today

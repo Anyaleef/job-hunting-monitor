@@ -1,7 +1,7 @@
 max_days = 3
 max_study_months = 18
 preferred_locations = [
-  "Haifa", "Hefa", "חיפה", "North", "Northern Israel", "Northern District", "צפון", "הצפון",
+  "Haifa", "Hefa", "חיפה",
   "Migdal HaEmek", "Migdal HaEmeq", "Migdal Ha Emeq", "Migdal HaEmek Industrial Park", "Migdal Ha Emek", "Migdal Emek", "מגדל העמק",
   "Yokneam", "Yokneam Illit", "Yokneam Ilit", "Yoqneam", "Yokne'am", "Yoknaam", "Yokne Am", "יקנעם", "יוקנעם",
   "Yoqne am", "Yoqneam Illit", "Yokneam Elite",
@@ -43,10 +43,12 @@ distant_locations = [
   "Airport City", "איירפורט סיטי", "Modiin", "Modi in", "מודיעין", "Jerusalem", "ירושלים", "Beit Shemesh", "בית שמש",
   "Ashdod", "אשדוד", "Ashkelon", "אשקלון", "Kiryat Gat", "קרית גת", "קריית גת", "Sderot", "שדרות",
   "Beer Sheva", "Beersheva", "Be er Sheva", "Ber Sheva", "Beer Sheba", "Beersheba", "Be er Sheba", "באר שבע", "בארשבע", "ב״ש",
+  "Tel Hai", "תל חי", "Arad", "ערד", "Hatzerim", "חצרים", "Hatzor Airbase", "בסיס חצור", "Ramat Ha Sharon",
   "Negev", "נגב", "Dimona", "דימונה", "Eilat", "אילת", "Ofakim", "אופקים", "Netivot", "נתיבות",
   "Kiryat Shmona", "Kiryat Shemona", "קריית שמונה", "קרית שמונה", "Golan Heights", "רמת הגולן"
 ]
 distant_regions = [
+  "Sharon", "HaSharon", "שרון", "השרון", "Jerusalem Area", "Relocation", "רילוקיישן",
   "Center", "Centre", "Central", "Central District", "Central Israel", "מרכז", "המרכז", "אזור המרכז",
   "South", "Southern District", "Southern Israel", "דרום", "הדרום", "Shfela", "Shefela", "שפלה", "השפלה"
 ]

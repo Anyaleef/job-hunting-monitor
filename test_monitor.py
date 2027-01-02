@@ -190,7 +190,7 @@ class TestMatch(unittest.TestCase):
             for _ in range(2):
                 self.assertFalse(scan(feed, state, sent.append)[1])
         self.assertEqual(len(sent), 2)
-        self.assertIn("New or updated positions: 1", sent[-1])
+        self.assertIn("New or reopened positions: 1", sent[-1])
         self.assertIn("https://github.com/test/repo/actions/runs/123", sent[-1])
         self.assertNotIn("example.org", sent[-1])
 
@@ -335,6 +335,10 @@ class TestMatch(unittest.TestCase):
             "באר שבע",
             "ב״ש",
             "Ra’anana",
+            "Sharon",
+            "שרון",
+            "מרכז, השרון",
+            "Ramat HaSharon",
             "Jerusalem Area",
             "South",
             "Center",
@@ -364,7 +368,6 @@ class TestMatch(unittest.TestCase):
             "Kiryat Haim",
             "עתלית",
             "IL, Tel Aviv / Haifa",
-            "North",
             "Nesher",
             "Haifa Center",
         ]:
@@ -451,27 +454,30 @@ class TestMatch(unittest.TestCase):
         self.assertIn("career.rafael.co.il/", sent[0])
         self.assertIn("myworkdayjobs.com", sent[0])
 
-    def test_previous_review_and_report_counts(self):
-        from alerts import deliver, report_summary
+    def test_regional_and_remote_locations(self):
+        job = vacancy("Part-time", "Planner")
+        for loc in ("North", "צפון", "Israel"):
+            self.assertEqual(rate(dict(job, location=loc))[0], "Review")
+        self.assertEqual(
+            rate(dict(job, location="Sharon - Fully Remote"))[0], "Potential"
+        )
+        self.assertEqual(rate(dict(job, location="Sharon - Hybrid"))[0], "Excluded")
 
-        pending = [
-            (2, dict(section="Potential", sent=True), None),
-            (5, dict(section="Review", sent=True), None),
-        ]
-        pending.extend(
-            (5, dict(section="Report only", sent=True), None) for _ in range(68)
-        )
-        messages, errors = [], []
-        deliver(pending, messages.append, "2026-12-20", errors)
-        self.assertFalse(errors)
+    def test_report_only_is_quiet_after_first_alert(self):
+        rows = [dict(vacancy("Schedule unknown", "Analyst"), id="1")]
+        feed = {"Tower": lambda: rows}
+        messages, state = [], {}
+        scan(feed, state, messages.append)
+        self.assertIn("Report only", messages[0])
+        state["Tower"]["1"]["shown_date"] = "2020-01-01"
+        scan(feed, state, messages.append)
+        rows[0]["location"] = "Yokneam"
+        scan(feed, state, messages.append)
         self.assertEqual(len(messages), 1)
-        self.assertIn(
-            "Matching positions: 1\n• Positions for review: 1\n• Report only: 68",
-            messages[0],
-        )
-        self.assertIn(
-            "Report only: 1", report_summary([(5, {"section": "Unverified links"})], [])
-        )
+        rows.append(dict(rows[0], id="2"))
+        scan(feed, state, messages.append)
+        self.assertEqual(len(messages), 2)
+        self.assertIn("New or reopened positions: 1", messages[1])
 
     def test_ranked_messages(self):
         rows = [
@@ -510,14 +516,13 @@ class TestMatch(unittest.TestCase):
             item["shown_date"] = "2020-01-01"
         scan(feed, state, sent.append)
         scan(feed, state, sent.append)
-        self.assertEqual(len(sent), 6)
-        self.assertTrue(sent[-1].startswith("🤖 <b>Previously Notified</b>"))
-        self.assertIn("Matching positions: 4", sent[-1])
-        self.assertIn("Positions for review: 1", sent[-1])
-        self.assertNotIn("example.org", sent[-1])
+        self.assertEqual(len(sent), 10)
+        for first, repeat in zip(sent[:5], sent[5:]):
+            self.assertEqual(repeat, first + "\n\n🤖 <b>Previously Notified</b>")
+            self.assertNotIn("full report", repeat)
         rows[0]["description"] = "2 days a week"
         scan(feed, state, sent.append)
-        self.assertEqual(len(sent), 7)
+        self.assertEqual(len(sent), 11)
         self.assertTrue(sent[-1].startswith("🥰"))
 
     def test_reminder_and_failure_styles(self):

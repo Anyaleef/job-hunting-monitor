@@ -15,10 +15,10 @@ I kept opening the same career pages and trying to remember which jobs I’d alr
 
 | Alert | When the bot sends it |
 | --- | --- |
-| (🥰) Strong · (😊) Potential · (🧐) %-based · (🫪) Borderline | A matching position appears, changes or reopens. Each alert links to the original posting. |
-| 😶‍🌫️ Manual review | A separate digest links to openings worth checking individually. |
-| 🤖 Previously Notified | The daily summary counts unchanged matches, manual reviews and report-only listings separately. It links to the full report. |
-| 📋 Report only | The summary counts new or updated openings that appear only in the linked report. |
+| (🥰) Strong · (😊) Potential · (🧐) %-based · (🫪) Borderline | Each active match gets its own daily message with a direct link. A same-day rerun skips unchanged matches. |
+| 😶‍🌫️ Manual review | A separate daily digest links to openings worth checking individually. |
+| 🤖 Previously Notified | This label marks unchanged positions in the individual alerts and review digest. |
+| 📋 Report only | A separate link appears only when the report has new or reopened listings to flag. The full report is always available in the run summary. |
 | 👀 Weekly job check reminder | Every Sunday, the bot reminds me to check selected career pages it can’t monitor automatically. The first Sunday of each month includes a separate monthly list. |
 | 🔴 Failed or incomplete check | A check fails or leaves positions unchecked. The alert links to the workflow run and includes missed listings when available. |
 

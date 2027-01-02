@@ -100,6 +100,8 @@ def paginated(fetch):
         count, page = fetch(len(rows))
         if total is None:
             total = int(count)
+        elif int(count) != total:
+            raise SourceError("Listing total changed during pagination")
         old = len(rows)
         rows.update((r[0], r) for r in page)
         if len(rows) == total:
@@ -338,10 +340,25 @@ def successfactors(name):
         d = doc(read(base + ("&" if "?" in base else "?") + "startrow=" + str(offset)))
         text = plain(d)
         if "There are currently no open positions matching" in text:
+            if (
+                offset
+                or d.select_one("tr.data-row")
+                or (
+                    name == "ADAMA"
+                    and not (
+                        d.select_one('input[name="locationsearch"][value="Israel"]')
+                        and re.search(r"\b0 most recent jobs posted by ADAMA\b", text)
+                    )
+                )
+            ):
+                raise SourceError("Unverified empty search results")
             return 0, []
-        count = int(
-            re.search(r"Results [\d,]+ . [\d,]+ of ([\d,]+)", text)[1].replace(",", "")
-        )
+        total = re.search(r"Results [\d,]+ . [\d,]+ of ([\d,]+)", text)
+        if not total or not d.select_one("tr.data-row"):
+            raise SourceError("Missing search total or listing rows")
+        count = int(total[1].replace(",", ""))
+        if not count:
+            raise SourceError("Inconsistent search total")
         rows = []
         for r in d.select("tr.data-row"):
             a = r.select_one("a.jobTitle-link")

@@ -115,6 +115,101 @@ class CoverageTests(TestCase):
         self.assertIn("1", state["employer"])
         self.assertTrue(errors)
 
+    @patch("collectors.time.sleep")
+    @patch("collectors.read")
+    def test_adama_verified_counts(self, read, sleep):
+        from collectors import successfactors, SourceError
+
+        empty = (
+            '<input name="locationsearch" value="Israel">'
+            "There are currently no open positions matching Israel. "
+            "The 0 most recent jobs posted by ADAMA Agricultural Solutions Ltd"
+        )
+        state = {"ADAMA": {str(i): {"miss": 0} for i in range(13)}}
+        feed = {"ADAMA": lambda: successfactors("ADAMA")}
+        for html in [
+            "",
+            empty.replace("Israel", "Spain"),
+            empty.replace("0 most", "10 most"),
+            empty + '<table><tr class="data-row"></tr></table>',
+            "Results 1 - 2 of 2",
+        ]:
+            read.return_value = html
+            with self.assertRaises(SourceError):
+                list(successfactors("ADAMA"))
+        read.side_effect = [
+            'Results 1 - 1 of 1 <table><tr class="data-row"><td class="jobLocation">Haifa</td><td><a class="jobTitle-link" href="/job/0/">Planner</a></td></tr></table>',
+            '<div class="jobdescription">' + "2 days per week " * 6 + "</div>",
+        ]
+        report, errors = scan(collect(feed, state), state)
+        self.assertFalse(errors)
+        self.assertIn("ADAMA · 1 checked", report)
+        read.side_effect = None
+        read.return_value = empty
+        report, errors = scan(collect(feed, state), state)
+        self.assertFalse(errors)
+        self.assertIn("ADAMA · 0 checked", report)
+        self.assertEqual(state["ADAMA"]["0"]["miss"], 1)
+        read.return_value = "<html>Site unavailable</html>"
+        self.assertTrue(scan(feed, state)[1])
+        self.assertEqual(state["ADAMA"]["0"]["miss"], 1)
+
+    def test_elbit_city_and_region(self):
+        from browser_jobs import elbit_job
+        from match import rate
+
+        for area, code, city, grade in [
+            ("Sharon", "816", "Netanya", "Excluded"),
+            ("DataMigration", 966, "Ramat HaSharon", "Excluded"),
+            ("North", "524", "Karmiel", "Review"),
+            ("Sharon", "1227", "Yokneam", "Strong"),
+            ("North", "416", "Haifa", "Strong"),
+            ("North", "unknown", "North", "Review"),
+        ]:
+            row = elbit_job(
+                "3",
+                dict(
+                    jobTitle="Planner",
+                    area=area,
+                    description="2 days per week " * 6,
+                    extendedProperties=[dict(PropertyName="Cities", Value=code)],
+                ),
+            )
+            self.assertEqual(row["location"], city)
+            self.assertEqual(rate(row)[0], grade, city)
+        row = elbit_job(
+            "4",
+            dict(
+                jobTitle="Planner",
+                area="North",
+                description="For our site in Netanya, " + "2 days per week " * 6,
+            ),
+        )
+        self.assertEqual(rate(row)[0], "Excluded")
+
+    def test_elbit_consistent_snapshot_and_partial_scan(self):
+        from browser_jobs import elbit_rows
+        from collectors import SourceError
+
+        first = dict(
+            jobId=1,
+            jobTitle="Planner",
+            area="Haifa",
+            description="2 days per week " * 6,
+        )
+        second = dict(first, jobId=2)
+        self.assertEqual(len(list(elbit_rows([[first, second], [first]], 2))), 2)
+        self.assertEqual(len(list(elbit_rows([[first, first]], 2))), 1)
+        with self.assertRaises(SourceError):
+            list(elbit_rows([[first, dict(first, jobTitle="Changed")]], 2))
+        feed = {"Elbit Systems": lambda: elbit_rows([[first]], 2)}
+        state = {"Elbit Systems": {"2": {"miss": 0}}}
+        sent = []
+        report, errors = scan(feed, state, sent.append)
+        self.assertIn("1 unique, expected 2", errors[0])
+        self.assertIn("jid=1", sent[0])
+        self.assertEqual(state["Elbit Systems"]["2"]["miss"], 0)
+
     def test_elbit_missing_fields(self):
         from browser_jobs import elbit_job
 
